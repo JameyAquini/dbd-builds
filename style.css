@@ -206,6 +206,7 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:480px){.set button{font-size:13px;letter-spacing:-.02em}.duo .go{flex:1;padding:0 14px;font-size:20px;white-space:nowrap}}
 
+.bhow{max-width:62ch;margin:10px 0 0;color:var(--dim)}
 .party{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;overflow:hidden;pointer-events:none;animation:pout .45s 3.8s ease-in forwards}.party::before{content:"";position:absolute;inset:0;background:#050507;opacity:.62;animation:pin .3s backwards}
 .pband{position:absolute;inset:50% -4vw auto;height:min(46vh,30vw);min-height:190px;translate:0 -50%;rotate:-3deg;background:linear-gradient(90deg,#0c0c0f,color-mix(in oklab,var(--c) 26%,#0c0c0f) 50%,#0c0c0f);border:solid var(--c);border-width:5px 0;animation:pband .38s cubic-bezier(.2,.9,.2,1) backwards}
 .pword{position:relative;display:flex;gap:.03em;font:800 clamp(92px,21vw,330px)/.86 var(--show);color:var(--c);rotate:-3deg}.pword b{font-weight:inherit;text-shadow:0 .035em 0 color-mix(in oklab,var(--c) 45%,#000);animation:pslam .42s calc(.22s + var(--n)*.1s) cubic-bezier(.3,0,.2,1.25) backwards,phop .5s calc(1.35s + var(--n)*.07s) cubic-bezier(.3,0,.3,1)}
