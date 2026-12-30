@@ -5,6 +5,8 @@ const slug=n=>norm(n).replace(/[^a-z]+/g,'-'),kall=Object.entries(kbuilds).flatM
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’'‘]/g,'');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const perks=Object.keys(info),press=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+// Old perk names still work: was = the names a perk used to have, now = today's name, aka = everything to search by
+const was=p=>Object.keys(renamed).filter(o=>renamed[o]==p&&!o.includes(' / ')),now=p=>renamed[p]||p,spelt={'Barbecue & Chili':'Barbecue & Chilli BBQ','Hex: Blood Favor':'Hex: Blood Favour'},aka=p=>[p,...was(p),spelt[p]||''].join(' ');
 // Pictures are cells of big sheets
 const files={perk:'perks',char:'killers',surv:'survivors',...Object.fromEntries([...Array(16).keys()].map(n=>['add'+n,'addons-'+n]))};
 document.head.append(Object.assign(document.createElement('style'),{textContent:Object.entries(sheets).map(([k,[c,r]])=>`.${k}{background-size:${c*100}% ${r*100}%}`).join('')+Object.entries(files).map(([k,f])=>`.${k}{background-image:url(${f}.webp)}`).join('')}));
@@ -16,11 +18,13 @@ const gown=Object.fromEntries([...Object.entries(killers).flatMap(([k,l])=>l.map
 const adb=x=>`<button data-a="${x[2]}" aria-label="${esc(x[0])}">${ad(x)}</button>`;
 const ad=x=>x[2]?sp('add',x[2]):`<i class="letter" aria-hidden="true">${esc(x[0].replace(/[^A-Za-z]/g,'')[0])}</i>`;
 const face=n=>sp('char',kface[n]);
+// Portrait for a banner: sized so the head fits and the shoulders run into the corner
+const bust=(k,i)=>{const [t,b,e]=fits[k][i],r=Math.max(e,.75),s=1/(b-t+.06);return sp(k,i).replace('class="sp','class="bust sp').replace('style="',`style="--s:${s.toFixed(3)};--y:${((.05-t)*s).toFixed(3)};--x:${((r-1)*s).toFixed(3)};`)};
 const st=l=>l.map((h,i)=>h.replace(/^<(\w+)/,`<$1 style="--i:${Math.min(i,14)}"`)).join('');
 const svg=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,I={dice:svg('<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/>'),again:svg('<path d="M20 11a8 8 0 0 0-14.300-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.300 4l2.700-2.500M21 20v-5.500h-5.500"/>'),lock:svg('<rect x="5" y="11" width="14" height="9.500" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>'),free:svg('<rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 7.600-1.700"/>'),undo:svg('<path d="M8 5 3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-3"/>'),copy:svg('<rect x="9" y="9" width="11.500" height="11.500" rx="2"/><path d="M5.500 15H4.500a1 1 0 0 1-1-1V4.500a1 1 0 0 1 1-1H14a1 1 0 0 1 1 1v1"/>'),pic:svg('<rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="m4 17 5-5 4 4 2.500-2.500L20 18"/><circle cx="15.500" cy="9" r="1.200"/>'),pen:svg('<path d="m4 20 1-4.500L16.500 4 20 7.500 8.500 19 4 20ZM14 6.500l3.500 3.500"/>'),bin:svg('<path d="M4 6.500h16M9 6.500V4h6v2.500M6.500 6.500 7.500 20h9l1-13.500M10 10.500v6M14 10.500v6"/>'),tick:svg('<path d="m5 12.500 4.500 4.500L19 7.500"/>'),plus:svg('<path d="M12 5v14M5 12h14"/>'),heart:svg('<path d="M12 20S3.500 15 3.500 9.200A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2.200C20.500 15 12 20 12 20Z"/>')};
 // Saved builds stay in this browser. A build is [name, perks, styles, item and add-ons, tip, killer, survivor, id]; the last two only on builds you made or generated
 const bkey=b=>b[7]||(b[5]||'s')+'|'+b[0],okb=b=>Array.isArray(b)&&typeof b[0]=='string'&&Array.isArray(b[1])&&b[1].length>0&&b[1].length<5&&b[1].every(p=>info[p])&&Array.isArray(b[2])&&Array.isArray(b[3])&&b[3].every(x=>gi(x))&&(!b[5]||killers[b[5]])&&(!b[6]||b[6]in sface);
-let mine=[];try{mine=JSON.parse(localStorage.getItem('mybuilds')||'[]').filter(okb)}catch{}
+let mine=[];try{mine=JSON.parse(localStorage.getItem('mybuilds')||'[]').map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(okb)}catch{}
 const keepAll=()=>{try{localStorage.setItem('mybuilds',JSON.stringify(mine));return true}catch{toast('This browser would not save it');return false}};
 const kept=k=>mine.some(b=>bkey(b)==k),heart=b=>{const k=bkey(b),y=kept(k);return `<button data-save="${esc(k)}" aria-pressed="${y}" aria-label="Save ${esc(b[0])}" title="${y?'Remove from My builds':'Save to My builds'}">${I.heart}</button>`};
 const gone={},byKey=k=>mine.find(b=>bkey(b)==k)||gone[k]||builds.find(b=>bkey(b)==k)||kall.find(b=>bkey(b)==k);
@@ -31,7 +35,7 @@ const mdraw=()=>{const of=v=>mine.filter(b=>!v||(v=='k')==!!b[5]),l=of(mside);$(
  $('mine').innerHTML=st(l.map(b=>card(b,'','mine')))||`<div class="none">${mine.length?'Nothing saved here yet.':'No builds yet. Make your own, or press the heart on any build to keep it here.'}</div>`};
 // Builds
 let side='s',cat='',bk='',sk='';
-const card=(b,q,solo)=>{const [n,ps,,k,tip,who]=b,my=solo=='mine',kc=!!who,g=k.map(x=>gi(x,kc?killers[who]:gear));return `<article>${my?'':`<div class="keep">${heart(b)}<button data-pic="${esc(bkey(b))}" aria-label="Share ${esc(n)} as a picture" title="Share as a picture">${I.pic}</button></div>`}${who&&(!solo||my)?`<a class="by" href="#builds/${slug(who)}">${esc(who)}</a>`:''}${b[6]&&my?`<a class="by" href="#builds/${slug(b[6])}">${esc(b[6])}</a>`:''}<h3>${esc(n)}</h3><p class="meta">${esc(tip)}</p><div class="set">${ps.map(p=>`<button data-p="${esc(p)}"${q&&norm(p).includes(q)?' class="hit"':''}>${pk(p)}${esc(p.split(' / ')[0].replace('Scourge Hook: ','').replace('Thanato','Thanato\u00ad'))}</button>`).join('')}</div><div class="kit">${g.length?g.map(adb).join(''):'<i class="no"></i>'.repeat(3)}<p>${kc?`<b>Add-ons</b>${k.map(esc).join(', ')||'Any will do'}`:g.length?`<b>${esc(k[0])}</b>${k.slice(1).map(esc).join(', ')||'No add-ons'}`:'<b>No item</b>Any will do'}</p></div>${my?`<div class="mbtns"><button class="sm" data-edit="${esc(bkey(b))}">${I.pen}Edit</button><button class="sm" data-pic="${esc(bkey(b))}">${I.pic}Share</button><button class="sm" data-drop="${esc(bkey(b))}">${I.bin}Remove</button></div>`:''}</article>`};
+const card=(b,q,solo)=>{const [n,ps,,k,tip,who]=b,my=solo=='mine',kc=!!who,g=k.map(x=>gi(x,kc?killers[who]:gear));return `<article>${my?'':`<div class="keep">${heart(b)}<button data-pic="${esc(bkey(b))}" aria-label="Share ${esc(n)} as a picture" title="Share as a picture">${I.pic}</button></div>`}${who&&(!solo||my)?`<a class="by" href="#builds/${slug(who)}">${esc(who)}</a>`:''}${b[6]&&my?`<a class="by" href="#builds/${slug(b[6])}">${esc(b[6])}</a>`:''}<h3>${esc(n)}</h3><p class="meta">${esc(tip)}</p><div class="set">${ps.map(p=>`<button data-p="${esc(p)}"${q&&norm(aka(p)).includes(q)?' class="hit"':''}>${pk(p)}${esc(p.split(' / ')[0].replace('Scourge Hook: ','').replace('Thanato','Thanato\u00ad'))}</button>`).join('')}</div><div class="kit">${g.length?g.map(adb).join(''):'<i class="no"></i>'.repeat(3)}<p>${kc?`<b>Add-ons</b>${k.map(esc).join(', ')||'Any will do'}`:g.length?`<b>${esc(k[0])}</b>${k.slice(1).map(esc).join(', ')||'No add-ons'}`:'<b>No item</b>Any will do'}</p></div>${my?`<div class="mbtns"><button class="sm" data-edit="${esc(bkey(b))}">${I.pen}Edit</button><button class="sm" data-pic="${esc(bkey(b))}">${I.pic}Share</button><button class="sm" data-drop="${esc(bkey(b))}">${I.bin}Remove</button></div>`:''}</article>`};
 const kf=n=>`<a class="face" href="#builds/${slug(n)}">${face(n)}<b>${esc(n)}</b></a>`;
 const sf=n=>`<a class="face sv" href="#builds/${slug(n)}">${sp('surv',sface[n])}<b>${esc(n)}</b></a>`,ownP=n=>perks.filter(p=>info[p][0]==n);
 let limit=36,reel='';
@@ -39,10 +43,10 @@ let limit=36,reel='';
 const kmix=Object.keys(kface).reverse().flatMap(k=>kall.filter(b=>b[5]==k).map((b,i)=>[i,b])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const trip=(n,l)=>`<div class="trip">${l.map(p=>`<div>${pk(p)}<span><b>${esc(p)}</b><p>${esc(info[p][2])}</p></span></div>`).join('')}</div>`;
 const draw=more=>{if(more!==1)limit=36;const q=norm($('q').value.trim()),kill=side=='k',one=bk||sk,own=one?ownP(one):[],uses=b=>b[1].filter(p=>own.includes(p)).length,all=bk?kall.filter(b=>b[5]==bk):sk?builds.filter(uses).sort((a,b)=>uses(b)-uses(a)):kill?kmix:builds;press('bside',side);
- const l=all.filter(b=>(!cat||b[2].includes(cat))&&(!q||[b[0],b[5]||'',...b[1],...b[3]].some(x=>norm(x).includes(q)))),who=one?[]:Object.keys(kill?kface:sface).reverse().filter(n=>norm(n).includes(q));
+ const l=all.filter(b=>(!cat||b[2].includes(cat))&&(!q||[b[0],b[5]||'',...b[1].map(aka),...b[3]].some(x=>norm(x).includes(q)))),who=one?[]:Object.keys(kill?kface:sface).reverse().filter(n=>norm(n).includes(q));
  // the row of characters is only redrawn when it changes, so it keeps its place
  const now=side+q+one;$('sreel').hidden=!who.length;if(now!=reel){reel=now;$('sreel').innerHTML=who.map(kill?kf:sf).join('');$('sreel').scrollLeft=0;$('sreel').setAttribute('aria-label',kill?'Killers':'Survivors')}
- $('khead').hidden=!one;if(one)$('khead').innerHTML=`<div class="bio ${sk?'sv':''}"><div><a href="#builds" class="back">← All ${sk?'survivors':'killers'}</a><h2>${esc(one)}</h2></div>${sk?sp('surv',sface[sk]):face(bk)}</div>${trip(one,own)}${bk?`<details class="box2"><summary>All ${killers[bk].length} add-ons</summary><div class="adds">${killers[bk].map(a=>`<div>${ad(a)}<span>${esc(a[0])}<small>${rare[a[1]]||''}</small><em>${esc(a[3])}</em></span></div>`).join('')}</div></details>`:''}<h2 class="uses">${sk?`Builds with ${esc(sk)}’s perks`:`Builds for ${esc(bk.replace('The ','the '))}`}</h2>`;
+ $('khead').hidden=!one;if(one)$('khead').innerHTML=`<div class="bio ${sk?'sv':''}"><div><a href="#builds" class="back">← All ${sk?'survivors':'killers'}</a><h2>${esc(one)}</h2></div>${sk?bust('surv',sface[sk]):bust('char',kface[bk])}</div>${trip(one,own)}${bk?`<details class="box2"><summary>All ${killers[bk].length} add-ons</summary><div class="adds">${killers[bk].map(a=>`<div>${ad(a)}<span>${esc(a[0])}<small>${rare[a[1]]||''}</small><em>${esc(a[3])}</em></span></div>`).join('')}</div></details>`:''}<h2 class="uses">${sk?`Builds with ${esc(sk)}’s perks`:`Builds for ${esc(bk.replace('The ','the '))}`}</h2>`;
  $('n').textContent=l.length+(l.length==1?' build':' builds');
  $('grid').innerHTML=st(l.slice(0,limit).map(b=>card(b,q,!!bk)))||'<div class="none">No builds match that search.<br><button class="go" id="reset">Show all builds</button></div>';
  $('more').hidden=l.length<=limit;$('more').textContent=`Show more (${l.length-limit} left)`;
@@ -59,7 +63,7 @@ const pick=p=>{side=info[p][1];cat='';bk=sk='';$('q').value=p.split(' / ')[0];dr
 // Perks
 let ps='';
 const prow=p=>`<button data-p="${esc(p)}">${pk(p)}<span>${esc(p)}<small>${esc(info[p][0])}</small></span></button>`;
-const plist=()=>{const q=norm($('pq').value.trim()),of=k=>perks.filter(p=>info[p][1]==k&&(!q||[p,info[p][0],info[p][2]].some(x=>norm(x).includes(q)))).sort((a,b)=>a.localeCompare(b)),l={k:of('k'),s:of('s')};
+const plist=()=>{const q=norm($('pq').value.trim()),of=k=>perks.filter(p=>info[p][1]==k&&(!q||[aka(p),info[p][0],info[p][2]].some(x=>norm(x).includes(q)))).sort((a,b)=>a.localeCompare(b)),l={k:of('k'),s:of('s')};
  $('pside').innerHTML=[['','All',l.k.length+l.s.length],['k','Killer',l.k.length],['s','Survivor',l.s.length]].map(([k,t,n])=>`<button data-k="${k}" aria-pressed="${k==ps}">${t}<small>${n}</small></button>`).join('');
  $('perklist').innerHTML=[['k','Killer perks'],['s','Survivor perks']].map(([k,t])=>l[k].length&&(!ps||ps==k)?`<h2>${t}</h2><div class="plist">${l[k].map(prow).join('')}</div>`:'').join('')||'<div class="none">No perk matches that search.</div>'};
 $('pq').oninput=plist;chip('pside','k',v=>{ps=v;plist();scrollTo(0,0)});
@@ -72,7 +76,7 @@ $('who').onclick=e=>{if(e.target==$('who')||e.target.closest('.x'))$('who').clos
 $('who').addEventListener('scroll',()=>cur&&hide());
 // Shrine: the four perks and the reset time live in shrine.json, which is refreshed after every reset
 let shrine=[],shrineEnd=0,looked=0;const week=6048e5;
-const setShrine=d=>{const l=(d.perks||[]).filter(p=>info[p]),e=Date.parse(d.end);if(l.length!=4||!e||e<shrineEnd)return;shrineEnd=e;if(l.join()==shrine.join())return;shrine=l;
+const setShrine=d=>{const l=(d.perks||[]).map(now).filter(p=>info[p]),e=Date.parse(d.end);if(l.length!=4||!e||e<shrineEnd)return;shrineEnd=e;if(l.join()==shrine.join())return;shrine=l;
  $('hshrine').innerHTML=l.map(p=>`<button data-p="${esc(p)}">${pk(p)}${esc(p)}</button>`).join('');
  $('shrineperks').innerHTML=l.map(p=>`<button class="pk" data-p="${esc(p)}">${pk(p)}<b>${esc(p)}</b>${esc(info[p][0])}<span class="cost"><img src="ic-shard.webp" alt="" width="22" height="24">2,000 shards</span></button>`).join('')};
 setShrine({perks:['Last Stand','Distortion','Hex: Overture of Doom','Surge'],end:'2027-01-05T15:00:00Z'});
@@ -148,7 +152,7 @@ $('gen').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return
 let tgt=null;
 const choose=(k,g=gen)=>{hide();slotk=k;tgt=g;$('pn').hidden=g==gen||k=='m'&&isK(g);$('ph').textContent={c:'Choose a survivor',m:isK(g)?'Choose a killer':'Choose an item',a:'Choose an add-on',p:'Choose a perk'}[k[0]];$('pf').value='';$('picker').showModal();fill();$('picker').scrollTop=0;if(matchMedia('(hover:hover)').matches)$('pf').focus()};
 const fill=()=>{const g0=tgt,k=slotk,t=k[0],q=norm($('pf').value.trim()),faces=t=='c'||t=='m'&&isK(g0),now=t=='c'?g0.ch:t=='m'?g0.main:(t=='a'?g0.adds:g0.perks)[k[1]],used=t=='a'?g0.adds:t=='p'?g0.perks:[];
- const l=(t=='c'?Object.keys(sface).sort():t=='m'?mains(g0):t=='a'?adds(g0):pool(g0)).filter(x=>(x==now||!used.includes(x))&&(!q||norm(x+' '+(t=='p'?info[x][0]+info[x][2]:faces?'':(y=>y?rare[y[1]]+y[3]:'')(gi(x,t=='a'?addl(g0):gear)))).includes(q))).sort((a,b)=>q&&t=='p'?norm(b).includes(q)-norm(a).includes(q):0);
+ const l=(t=='c'?Object.keys(sface).sort():t=='m'?mains(g0):t=='a'?adds(g0):pool(g0)).filter(x=>(x==now||!used.includes(x))&&(!q||norm((t=='p'?aka(x):x)+' '+(t=='p'?info[x][0]+info[x][2]:faces?'':(y=>y?rare[y[1]]+y[3]:'')(gi(x,t=='a'?addl(g0):gear)))).includes(q))).sort((a,b)=>q&&t=='p'?norm(aka(b)).includes(q)-norm(aka(a)).includes(q):0);
  $('pl').className=faces?'f':'';const evs=x=>!faces&&t!='p'&&(t=='a'?gi(x,addl(g0)):gi(x))[1]=='e',fe=l.sort((a,b)=>evs(a)-evs(b)).find(evs);
  $('pl').innerHTML=l.map(x=>{const g=t=='a'?gi(x,addl(g0)):t=='m'&&!isK(g0)?gi(x):0;return `${x==fe?`<h3>Event ${t=='a'?'add-ons':'items'}</h3>`:''}<button data-v="${esc(x)}"${x==now?' aria-current="true"':''}>${t=='c'?sp('surv',sface[x]):faces?face(x):t=='p'?pk(x):ad(g)}<span><b>${esc(x)}</b>${t=='p'?`<small>${esc(info[x][0])}</small><p>${esc(info[x][2])}</p>`:g?`<small>${rare[g[1]]}</small><p>${esc(g[3])}</p>`:''}</span></button>`}).join('')||'<p>Nothing matches that search.</p>'};
 $('pf').oninput=fill;$('px').onclick=()=>$('picker').close();
@@ -228,7 +232,7 @@ const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;light()});io.
 let pinned=0,away,cur=null;
 const hide=()=>{$('tip').hidden=true;pinned=0;cur=null};
 const tip=(b,pin)=>{clearTimeout(away);const p=b.dataset.p,n=info[p]?blist[info[p][1]].filter(x=>x[1].includes(p)).length:0;const g=gown[b.dataset.a];if(!info[p]&&!g)return;pinned=pin;cur=b;const t=$('tip');($('who').open?$('who'):document.body).append(t);
- t.innerHTML=g?`<b>${esc(g[0][0])}</b><small>${rare[g[0][1]]} · ${esc(g[1])}</small><p>${esc(g[0][3])}</p>`:`<b>${esc(p)}</b><small>${esc(info[p][0])} · ${info[p][1]=='k'?'Killer':'Survivor'}</small><p>${esc(info[p][2])}</p>${n?`<button class="go" data-go="${esc(p)}">See ${n} build${n==1?'':'s'}</button>`:''}`;t.hidden=false;
+ t.innerHTML=g?`<b>${esc(g[0][0])}</b><small>${rare[g[0][1]]} · ${esc(g[1])}</small><p>${esc(g[0][3])}</p>`:`<b>${esc(p)}</b><small>${esc(info[p][0])} · ${info[p][1]=='k'?'Killer':'Survivor'}</small><p>${esc(info[p][2])}</p>${was(p)[0]?`<p class="dim">Also known as ${esc(was(p)[0])}</p>`:''}${n?`<button class="go" data-go="${esc(p)}">See ${n} build${n==1?'':'s'}</button>`:''}`;t.hidden=false;
  const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,r.bottom+h+10<innerHeight?r.bottom+8:r.top-h-8)+'px'};
 const at=e=>e.target.closest?.('button[data-p],button[data-a]');
 document.addEventListener('pointerover',e=>{if(e.pointerType=='touch')return;const b=at(e);if(b){if(b!=cur)tip(b,0)}else if(e.target.closest('#tip'))clearTimeout(away);else if(cur&&!pinned){clearTimeout(away);away=setTimeout(hide,180)}});
@@ -245,7 +249,7 @@ const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('
  $('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);underline();light()};
 ['grid','htop','hkill','hsurv','sreel','mine'].forEach(i=>$(i).classList.add('stag'));
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
-const start=d=>{if(d?.v==10){side=d.side;cat=d.cat;ps=d.ps;for(const i of['q','pq','cq'])$(i).value=d[i]||'';if(d.gen){gen=d.gen;gdraw()}if(d.ed)ed=d.ed}draw();plist();clist();show();ro.observe(cv);ro.observe($('nav'));document.fonts?.ready.then(underline)};
+const start=d=>{if(d?.v==11){side=d.side;cat=d.cat;ps=d.ps;for(const i of['q','pq','cq'])$(i).value=d[i]||'';if(d.gen){gen=d.gen;gdraw()}if(d.ed)ed=d.ed}draw();plist();clist();show();ro.observe(cv);ro.observe($('nav'));document.fonts?.ready.then(underline)};
 // Load the other icon sheets quietly once the page has settled, survivor gear first
 addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=[15,14,...Array(14).keys()].map(n=>`addons-${n}.webp`),next=()=>{const f=q.shift();if(!f)return;const i=new Image();i.onload=i.onerror=next;i.src=f};setTimeout(()=>{next();next();next()},600)});
 start();

@@ -9,7 +9,6 @@ const info={
 "Awakened Awareness":["The Mastermind", "k", "While you carry someone, you see the auras of other survivors within 20 metres.", 5],
 "Bamboozle":["The Clown", "k", "Vault windows 15% faster. Any window you vault is closed to survivors for 16 seconds.", 6],
 "Barbecue & Chili":["The Cannibal", "k", "After a hook, survivors at least 40 metres away have their auras shown to you for 5 seconds.", 7],
-"Batteries Included":["General perk", "k", "Same effect as Gaining Steam: 5% Haste near finished generators, lasting up to 5 seconds after you leave.", 8],
 "Beast of Prey":["The Huntress", "k", "Reaching Bloodlust makes you Undetectable for 40 seconds.", 9],
 "Bitter Murmur":["General perk", "k", "A finished generator shows you nearby survivors for 10 seconds. The last one shows everybody for 20 seconds.", 10],
 "Blood Echo":["The Oni", "k", "Hooking a survivor leaves every injured survivor Exhausted and Haemorrhaging for 30 seconds.", 11],
@@ -22,11 +21,10 @@ const info={
 "Coulrophobia":["The Clown", "k", "Survivors in your terror radius heal 30% slower and get skill checks that move 50% faster.", 18],
 "Coup de Grâce":["The Twins", "k", "Finished generators give tokens. Spend one to lengthen your next lunge by up to 80%.", 19],
 "Cruel Limits":["The Demogorgon", "k", "When a generator is finished, every window is blocked for 30 seconds and you see where they are.", 20],
-"Cull the Weak":["General perk", "k", "Hooking anyone but the Obsession adds a token. With the Obsession alive, the others act up to 33% slower.", 21],
+"Cull the Weak":["The Shape", "k", "Hooking anyone but the Obsession adds a token. With the Obsession alive, the others act up to 33% slower.", 21],
 "Dark Arrogance":["The Lich", "k", "Vault and recover from attacks 15% faster. You also recover from pallets 15% faster, but blinds last 15% longer.", 22],
 "Dark Devotion":["The Plague", "k", "Injuring the Obsession moves your terror radius onto them for 45 seconds and leaves you Undetectable.", 23],
 "Darkness Revealed":["The Dredge", "k", "Search a locker to see survivors within 8 metres of any locker for 8 seconds. 30-second cooldown.", 24],
-"Deadlock / No Holds Barred":["General perk", "k", "Finishing a generator blocks the next most repaired one for 25 seconds and highlights it for you.", 25],
 "Dead Man's Switch":["The Deathslinger", "k", "After a hook, the first generator a survivor lets go of is blocked for 40 seconds.", 26],
 "Deathbound":["The Executioner", "k", "A survivor who heals someone screams and gives away their position, then is Oblivious when over 4 metres from that person.", 27],
 "Deerstalker":["General perk", "k", "Anyone who reads your aura shows you theirs. Every 30 seconds, the least chased survivor sees you for 4 seconds.", 28],
@@ -35,7 +33,6 @@ const info={
 "Distressing":["General perk", "k", "Your terror radius is 30% larger, and survivors inside it repair 8% slower.", 31],
 "Dominance":["The Dark Lord", "k", "The first survivor to touch each totem finds it blocked for 25 seconds and is shown to you for 5 seconds.", 32],
 "Dragon's Grip":["The Blight", "k", "The first survivor to touch a generator you damaged screams, is shown for 4 seconds and is Exposed for 60 seconds.", 33],
-"Dying Light":["General perk", "k", "Same effect as Cull the Weak: tokens slow everyone except the Obsession by up to 33%.", 34],
 "Enduring":["The Hillbilly", "k", "Pallet stuns last half as long, unless you are carrying someone.", 35],
 "Eruption":["The Nemesis", "k", "Downing a survivor blows up generators you damaged, costing 10% progress and showing you who was repairing for 12 seconds.", 36],
 "Fire Up":["The Nightmare", "k", "Every finished generator speeds up your carrying, breaking and vaulting, up to 40% in total.", 37],
@@ -43,10 +40,9 @@ const info={
 "Forced Penance":["The Executioner", "k", "Survivors who take a protection hit are Broken for 80 seconds.", 39],
 "Forever Entwined":["The Ghoul", "k", "Each injury adds a token, up to 8. Each one makes you pick up, drop and hook survivors 4% faster.", 40],
 "Franklin's Demise":["The Cannibal", "k", "Basic attacks knock items out of survivors' hands. You see lost items within 64 metres.", 41],
-"Friends 'Til the End":["General perk", "k", "Hooking someone else leaves the Obsession Exposed. Hooking the Obsession passes the role to a survivor, who screams.", 42],
 "Funny Business":["The Terrifier", "k", "Damaging a generator gives you 10% Haste for 10 seconds plus a random effect. 40-second cooldown.", 43],
 "Furtive Chase":["The Ghost Face", "k", "Hooking the Obsession gives you Undetectable and 10% Haste for 18 seconds. Their rescuer is the next Obsession.", 44],
-"Gaining Steam":["General perk", "k", "Move 5% faster within 16 metres of a finished generator, and for up to 5 seconds after leaving.", 45],
+"Gaining Steam":["The Good Guy", "k", "Move 5% faster within 16 metres of a finished generator, and for up to 5 seconds after leaving.", 45],
 "Game Afoot":["The Skull Merchant", "k", "Hit the most chased survivor to make them the Obsession. Breaking things while chasing them gives 10% Haste for 10 seconds.", 46],
 "Gearhead":["The Deathslinger", "k", "For 30 seconds after an injury, good skill checks on generators show you the repairer for 8 seconds.", 47],
 "Genetic Limits":["The Singularity", "k", "Survivors are Exhausted for 8 seconds whenever they lose a health state.", 48],
@@ -64,13 +60,11 @@ const info={
 "Hex: Nothing But Misery":["The Ghoul", "k", "After four hits, each basic attack slows its victim's running and vaulting for 15 seconds.", 60],
 "Hex: Overture of Doom":["The Krasue", "k", "Curses the furthest generator. When repaired, your terror radius moves there and you go Undetectable for 30 seconds.", 61],
 "Hex: Pentimento":["The Artist", "k", "Rekindle cleansed totems to slow repairs and healing. With five tokens, those totems are blocked.", 62],
-"Hex: Plaything / Fortune's Fool":["The Cenobite", "k", "Each survivor's first hook curses them with Oblivious until their own totem is cleansed.", 63],
 "Hex: Retribution":["The Deathslinger", "k", "Cleansing or blessing a totem leaves survivors Oblivious for 60 seconds. Losing a hex totem shows you everyone for 20 seconds.", 64],
 "Hex: Ruin":["The Hag", "k", "Generators nobody is repairing lose progress at 150% speed.", 65],
 "Hex: Scared to Death":["The Slasher", "k", "After hooking three people, breaking a pallet mid-chase makes nearby survivors scream and slows them.", 66],
 "Hex: The Third Seal":["The Hag", "k", "Survivors you hit are Blinded for as long as the totem stands.", 67],
 "Hex: Thrill of the Hunt":["General perk", "k", "Each hook blocks every hex totem for a while, longer the more you have lit.", 68],
-"Hex: Two Can Play":["The Good Guy", "k", "Every second stun or blind lights a totem. Whoever does it while it's lit is blinded back.", 69],
 "Hex: Under Your Thumb":["The Judgment", "k", "Alerts you when nearby survivors gain Haste, and caps that Haste at 15%.", 70],
 "Hex: Undying":["The Blight", "k", "Takes the place of the next hex totem destroyed. Shows survivors who stand near dull totems.", 71],
 "Hex: Wretched Fate":["The Dark Lord", "k", "After the first generator, the Obsession repairs 33% slower.", 72],
@@ -106,7 +100,6 @@ const info={
 "Overcharge":["The Doctor", "k", "Generators you damage regress faster and faster, and the next repairer faces a hard skill check.", 102],
 "Overwhelming Presence":["The Doctor", "k", "Using an item within 32 metres of you Exhausts the survivor for 15 seconds.", 103],
 "Phantom Fear":["The Animatronic", "k", "Survivors who look at you inside your terror radius scream and are shown for 2 seconds.", 104],
-"Play With Your Food":["The Shape", "k", "Let the Obsession get away to earn 5% Haste, up to three times. Attacking spends it.", 105],
 "Pop Goes the Weasel":["The Clown", "k", "For 45 seconds after a hook, damaging a generator removes an extra 15%.", 106],
 "Predator":["The Wraith", "k", "When a chase ends, see that survivor for 4 seconds.", 107],
 "Rampage":["The Slasher", "k", "Breaking pallets and walls builds tokens. Being stunned turns them into up to 13% Haste.", 108],
@@ -114,9 +107,7 @@ const info={
 "Rapid Brutality":["The Xenomorph", "k", "Give up Bloodlust to gain 5% Haste for 10 seconds after every hit.", 110],
 "Ravenous":["The Krasue", "k", "Each new hook speeds up carrying and hooking. After four, everyone screams and is Exposed for 90 seconds.", 111],
 "Remember Me":["The Nightmare", "k", "Hurting the Obsession makes everyone else open the exits slower, up to five times.", 112],
-"Save the Best for Last":["The Shape", "k", "Hits on anyone but the Obsession shorten your attack recovery, up to 40%. Hitting the Obsession costs two stacks.", 113],
 "Scourge Hook: Floods of Rage":["The Onryō", "k", "A rescue from a scourge hook shows you every other survivor for 7 seconds.", 114],
-"Scourge Hook: Gift of Pain / Weeping Wounds":["The Cenobite", "k", "Survivors rescued from a scourge hook bleed for 90 seconds, then heal and repair 16% slower once healed.", 115],
 "Scourge Hook: Hangman's Trick":["The Pig", "k", "Warns you of sabotage and shows survivors near scourge hooks while you carry someone.", 116],
 "Scourge Hook: Jagged Compass":["The Houndmaster", "k", "Used hooks become scourge hooks. Each one shows you the most repaired generator for 10 seconds.", 117],
 "Scourge Hook: Monstrous Shrine":["General perk", "k", "Eight hooks become scourge hooks. Stay over 24 metres from someone hooked on one and generators regress 200% faster for 30 seconds after the rescue.", 118],
@@ -204,7 +195,6 @@ const info={
 "Dead Hard":["David King", "s", "After an unhook, trigger half a second of Endurance while running injured. Exhausts you for 40 seconds.", 200],
 "Deadline":["Alan Wake", "s", "While injured, skill checks are 10% likelier and appear in random places, but missing one costs half as much.", 201],
 "Deception":["Élodie Rakoto", "s", "Fake a locker entry to mislead the killer, and leave no tracks for 5 seconds.", 202],
-"Decisive Strike":["Laurie Strode", "s", "For 60 seconds after an unhook, hit a skill check when picked up to stun the killer for 4 seconds. Once per trial.", 203],
 "Deja Vu":["General perk", "s", "Shows the three generators closest together. You repair those ones 6% faster.", 204],
 "Deliverance":["Adam Francis", "s", "Rescue someone safely and you can unhook yourself once. You are then Broken for 2 minutes.", 205],
 "Desperate Measures":["Felix Richter", "s", "Heal and unhook 20% faster for every survivor who is hurt, down or hooked.", 206],
@@ -257,7 +247,6 @@ const info={
 "Moment of Glory":["Trevor Belmont", "s", "After you open or search a chest, your next injury leaves you Broken, then heals by itself after 60 seconds.", 253],
 "No Mither":["David King", "s", "You're Broken all trial, but silent, bloodless and able to pick yourself up.", 254],
 "No One Left Behind":["General perk", "s", "After the last generator, heal and unhook twice as fast and see all your teammates.", 255],
-"Object of Obsession":["Laurie Strode", "s", "As the Obsession, you and the killer see each other every 30 seconds. You work 10% faster while seen.", 256],
 "Off the Record":["Zarina Kassir", "s", "For 40 seconds after an unhook, gain Endurance, silence and immunity to aura reading.", 257],
 "One-Two-Three-Four!":["Vee Boonyasak", "s", "Perform for 15 seconds. If it goes well, survivors nearby get 20% more skill checks for 90 seconds.", 258],
 "Open-Handed":["Ace Visconti", "s", "Every survivor's aura-reading range is 16 metres longer. Doesn't stack.", 259],
@@ -295,7 +284,6 @@ const info={
 "Slippery Meat":["General perk", "s", "Teammates unhook you twice as fast and you leave with 5% more speed.", 291],
 "Small Game":["General perk", "s", "See totems within 12 metres.", 292],
 "Smash Hit":["Lee Yun-jin", "s", "Stunning the killer with a pallet gives 50% Haste for 4 seconds. Exhausts you for 20.", 293],
-"Sole Survivor":["Laurie Strode", "s", "Repairs and hooks earn up to six tokens that hide your aura and open exit gates faster. With three, the last survivor can open the hatch without a key.", 294],
 "Solidarity":["Jane Romero", "s", "Healing someone while you're hurt heals you too, at 75% speed.", 295],
 "Soul Guard":["Cheryl Mason", "s", "Gain Endurance for 8 seconds after getting up. While cursed, you can recover alone.", 296],
 "Specialist":["Lara Croft", "s", "Chests give tokens, up to six. A great skill check spends them to remove up to 24 charges from a generator.", 297],
@@ -330,7 +318,17 @@ const info={
 "Wiretap":["Ada Wong", "s", "After 40% of repairs, bug a generator for 2 minutes. Everyone sees the killer when they come near it.", 326],
 "Valkyrie's Rage":["Sienna Shaw", "s", "Once you've been chased for 30 seconds, your next pallet stun lasts 75% longer.", 327],
 "Shared Trauma":["Sienna Shaw", "s", "Take a protection hit and survivors within 12 metres recover from Exhausted while running for 40 seconds. You also see nearby Exhausted survivors.", 328],
-"Best Gift Ever":["Sienna Shaw", "s", "Drop each type of item once to trade it for a bonus that lasts all trial, such as blinding pallet stuns, longer aura reading or healing yourself while you heal others.", 329]
+"Best Gift Ever":["Sienna Shaw", "s", "Drop each type of item once to trade it for a bonus that lasts all trial, such as blinding pallet stuns, longer aura reading or healing yourself while you heal others.", 329],
+"Will to Live":["Laurie Strode", "s", "For 60 seconds after an unhook, hit a skill check when picked up to stun the killer for 4 seconds. Once per trial.", 203],
+"Keep Them Waiting":["The Shape", "k", "Hits on anyone but the Obsession shorten your attack recovery, up to 40%. Hitting the Obsession costs two stacks.", 113],
+"See How They Run":["The Shape", "k", "Let the Obsession get away to earn 5% Haste, up to three times. Attacking spends it.", 105],
+"Bound by Obsession":["Laurie Strode", "s", "As the Obsession, you and the killer see each other every 30 seconds. You work 10% faster while seen.", 256],
+"Down to the Last":["Laurie Strode", "s", "Repairs and hooks earn up to six tokens that hide your aura and open exit gates faster. With three, the last survivor can open the hatch without a key.", 294],
+"One-Track Mind":["The Good Guy", "k", "Hooking someone else leaves the Obsession Exposed. Hooking the Obsession passes the role to a survivor, who screams.", 42],
+"Hex: Eye for an Eye":["The Good Guy", "k", "Every second stun or blind lights a totem. Whoever does it while it's lit is blinded back.", 69],
+"No Holds Barred":["General perk", "k", "Finishing a generator blocks the next most repaired one for 25 seconds and highlights it for you.", 25],
+"Hex: Fortune's Fool":["The Cenobite", "k", "Each survivor's first hook curses them with Oblivious until their own totem is cleansed.", 63],
+"Scourge Hook: Weeping Wounds":["The Cenobite", "k", "Survivors rescued from a scourge hook bleed for 90 seconds, then heal and repair 16% slower once healed.", 115]
 };
 // Killers: name -> add-ons as [name, rarity, place in addons.webp, what it does]. Rarity: c, u, r, v, i (iridescent)
 const killers={
@@ -392,6 +390,10 @@ const items=[
 ];
 // Place of each portrait in killers.webp
 const kface={"The Trapper": 0, "The Wraith": 1, "The Hillbilly": 2, "The Nurse": 3, "The Shape": 4, "The Hag": 5, "The Doctor": 6, "The Cannibal": 7, "The Huntress": 8, "The Nightmare": 9, "The Pig": 10, "The Clown": 11, "The Spirit": 12, "The Legion": 13, "The Plague": 14, "The Ghost Face": 15, "The Demogorgon": 16, "The Oni": 17, "The Deathslinger": 18, "The Executioner": 19, "The Blight": 20, "The Twins": 21, "The Trickster": 22, "The Nemesis": 23, "The Cenobite": 24, "The Artist": 25, "The Onryo": 26, "The Dredge": 27, "The Mastermind": 28, "The Knight": 29, "The Skull Merchant": 30, "The Singularity": 31, "The Xenomorph": 32, "The Good Guy": 33, "The Unknown": 34, "The Lich": 35, "The Dark Lord": 36, "The Houndmaster": 37, "The Ghoul": 38, "The Animatronic": 39, "The Krasue": 40, "The First": 41, "The Slasher": 42, "The Judgment": 43, "The Terrifier": 44};
+// How each portrait sits in its picture: top of the head, bottom, right and left edges of the solid part
+const fits={"char": [[0.1, 0.801, 0.785, 0.32], [0.098, 0.809, 0.781, 0.191], [0.053, 0.801, 0.785, 0.25], [0.102, 0.809, 0.764, 0.191], [0.094, 0.811, 0.781, 0.195], [0.066, 0.791, 0.789, 0.201], [0.088, 0.809, 0.781, 0.197], [0.053, 0.809, 0.781, 0.191], [0.062, 0.797, 0.787, 0.396], [0.078, 0.809, 0.781, 0.199], [0.072, 0.809, 0.711, 0.191], [0.105, 0.811, 0.781, 0.191], [0.053, 0.799, 0.758, 0.193], [0.09, 0.809, 0.727, 0.191], [0.082, 0.811, 0.781, 0.199], [0.133, 0.809, 0.781, 0.191], [0.111, 0.785, 0.695, 0.225], [0.049, 0.811, 0.781, 0.191], [0.076, 0.811, 0.781, 0.205], [0.051, 0.809, 0.781, 0.191], [0.104, 0.811, 0.781, 0.191], [0.051, 0.809, 0.781, 0.232], [0.129, 0.648, 0.617, 0.273], [0.068, 0.811, 0.781, 0.191], [0.092, 0.811, 0.781, 0.195], [0.1, 0.805, 0.783, 0.189], [0.152, 0.809, 0.781, 0.271], [0.047, 0.652, 0.857, 0.283], [0.104, 0.809, 0.781, 0.225], [0.055, 0.811, 0.781, 0.191], [0.092, 0.795, 0.617, 0.188], [0.109, 0.795, 0.73, 0.24], [0.051, 0.787, 0.791, 0.188], [0.135, 0.795, 0.787, 0.449], [0.076, 0.811, 0.781, 0.277], [0.062, 0.809, 0.781, 0.201], [0.088, 0.809, 0.781, 0.191], [0.051, 0.809, 0.781, 0.191], [0.049, 0.799, 0.785, 0.346], [0.053, 0.809, 0.781, 0.254], [0.053, 0.807, 0.57, 0.238], [0.074, 0.799, 0.785, 0.188], [0.088, 0.797, 0.787, 0.318], [0.053, 0.797, 0.787, 0.188], [0.084, 0.809, 0.781, 0.219]], "surv": [[0.082, 0.809, 0.713, 0.191], [0.082, 0.809, 0.779, 0.227], [0.074, 0.799, 0.785, 0.348], [0.09, 0.811, 0.781, 0.238], [0.078, 0.807, 0.783, 0.27], [0.09, 0.809, 0.617, 0.191], [0.086, 0.811, 0.781, 0.291], [0.08, 0.807, 0.781, 0.254], [0.09, 0.809, 0.781, 0.27], [0.082, 0.811, 0.781, 0.191], [0.082, 0.811, 0.777, 0.191], [0.078, 0.809, 0.771, 0.191], [0.086, 0.805, 0.783, 0.316], [0.09, 0.807, 0.781, 0.377], [0.068, 0.809, 0.781, 0.191], [0.09, 0.809, 0.744, 0.191], [0.086, 0.811, 0.781, 0.258], [0.07, 0.799, 0.785, 0.465], [0.121, 0.809, 0.736, 0.213], [0.068, 0.811, 0.781, 0.215], [0.078, 0.809, 0.744, 0.275], [0.094, 0.809, 0.77, 0.191], [0.064, 0.809, 0.781, 0.283], [0.068, 0.797, 0.787, 0.506], [0.1, 0.648, 0.586, 0.221], [0.096, 0.797, 0.787, 0.367], [0.088, 0.793, 0.787, 0.436], [0.092, 0.809, 0.766, 0.195], [0.086, 0.811, 0.736, 0.191], [0.08, 0.795, 0.787, 0.432], [0.092, 0.652, 0.725, 0.203], [0.07, 0.809, 0.627, 0.191], [0.078, 0.803, 0.783, 0.271], [0.074, 0.809, 0.781, 0.191], [0.094, 0.811, 0.781, 0.279], [0.062, 0.809, 0.707, 0.191], [0.088, 0.811, 0.738, 0.191], [0.072, 0.65, 0.547, 0.324], [0.053, 0.809, 0.646, 0.191], [0.09, 0.811, 0.781, 0.191], [0.123, 0.801, 0.785, 0.277], [0.1, 0.809, 0.781, 0.191], [0.102, 0.801, 0.785, 0.338], [0.074, 0.809, 0.781, 0.229], [0.092, 0.811, 0.781, 0.203], [0.123, 0.809, 0.781, 0.277], [0.084, 0.809, 0.762, 0.209], [0.098, 0.809, 0.713, 0.191], [0.111, 0.811, 0.752, 0.238], [0.123, 0.809, 0.781, 0.227], [0.113, 0.809, 0.781, 0.203], [0.133, 0.809, 0.725, 0.191], [0.096, 0.809, 0.781, 0.195], [0.094, 0.809, 0.781, 0.205], [0.084, 0.811, 0.781, 0.234]]};
 
 // Place of each survivor in survivors.webp
 const sface={"Dwight Fairfield": 0, "Meg Thomas": 1, "Claudette Morel": 2, "Jake Park": 3, "Nea Karlsson": 4, "Laurie Strode": 5, "Ace Visconti": 6, "William \"Bill\" Overbeck": 7, "Feng Min": 8, "David King": 9, "Quentin Smith": 10, "Detective Tapp": 11, "Kate Denson": 12, "Adam Francis": 13, "Jeff Johansen": 14, "Jane Romero": 15, "Ashley J. Williams": 16, "Steve Harrington": 17, "Nancy Wheeler": 18, "Yui Kimura": 19, "Zarina Kassir": 20, "Cheryl Mason": 21, "Felix Richter": 22, "Élodie Rakoto": 23, "Lee Yun-jin": 24, "Jill Valentine": 25, "Leon S. Kennedy": 26, "Mikaela Reid": 27, "Jonah Vasquez": 28, "Yoichi Asakawa": 29, "Haddie Kaur": 30, "Ada Wong": 31, "Rebecca Chambers": 32, "Vittorio Toscano": 33, "Thalita Lyra": 34, "Renato Lyra": 35, "Gabriel Soma": 36, "Nicolas Cage": 37, "Ellen Ripley": 38, "Alan Wake": 39, "Sable Ward": 40, "The Troupe": 41, "Lara Croft": 42, "Trevor Belmont": 43, "Taurie Cain": 44, "Orela Rose": 45, "Rick Grimes": 46, "Michonne Grimes": 47, "Vee Boonyasak": 48, "Dustin Henderson": 49, "Eleven": 50, "Kwon Tae-young": 51, "Shane Wiigwaas": 52, "Aurora Stardotter": 53, "Sienna Shaw": 54};
+// Renamed perks: old name -> name in the game now. Old names still work in search, the shrine and saved builds
+const renamed={"Decisive Strike": "Will to Live", "Save the Best for Last": "Keep Them Waiting", "Play With Your Food": "See How They Run", "Dying Light": "Cull the Weak", "Object of Obsession": "Bound by Obsession", "Sole Survivor": "Down to the Last", "Batteries Included": "Gaining Steam", "Friends 'Til the End": "One-Track Mind", "Hex: Two Can Play": "Hex: Eye for an Eye", "Deadlock / No Holds Barred": "No Holds Barred", "Hex: Plaything / Fortune's Fool": "Hex: Fortune's Fool", "Scourge Hook: Gift of Pain / Weeping Wounds": "Scourge Hook: Weeping Wounds", "Deadlock": "No Holds Barred", "Hex: Plaything": "Hex: Fortune's Fool", "Scourge Hook: Gift of Pain": "Scourge Hook: Weeping Wounds"};
