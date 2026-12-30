@@ -34,10 +34,9 @@ Every line except the last needs a comma at the end.
 | --- | --- |
 | `index.html`, `style.css` | The page and its look |
 | `app.js` | Builds, perks, generator, build maker, shrine and codes |
-| `trainer.js` | Skill check trainer |
-| `data.js` | Perks, killers, items and add-ons |
+| `data.js` | Perks, killers, items and add-ons, with what they do |
 | `builds.js` | Every build |
-| `*.webp`, `*.mp3` | Pictures and sounds |
+| `*.webp` | Pictures |
 
 ## Try it on your computer
 
@@ -45,4 +44,4 @@ Opening `index.html` by double-clicking mostly works, but browsers block the cod
 
 ## Credits
 
-Unofficial fan site, not affiliated with or endorsed by Behaviour Interactive. Dead by Daylight artwork and sounds belong to Behaviour Interactive and its licensors. Game data comes from the [Dead by Daylight Wiki](https://deadbydaylight.wiki.gg/) and community datasets.
+Unofficial fan site, not affiliated with or endorsed by Behaviour Interactive. Dead by Daylight artwork belongs to Behaviour Interactive and its licensors. Game data comes from the [Dead by Daylight Wiki](https://deadbydaylight.wiki.gg/) and community datasets.
