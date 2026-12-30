@@ -4,10 +4,10 @@
 <meta name="description" content="Dead by Daylight fan site: over 700 builds for every killer and survivor, all perks and add-ons explained, a build generator and maker, the weekly Shrine of Secrets and reward codes.">
 <link rel="icon" href="ic-bp.webp?v=f5c1d485" type="image/webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=615d7877"></head><body>
+<link rel="stylesheet" href="style.css?v=95fa0ad8"></head><body>
 <header class="site"><div class="wrap"><span id="where">Home</span>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#builds">Builds</a><a href="#my-builds">My Builds</a><a href="#perks">Perks</a><a href="#generator">Generator</a><a href="#shrine">Shrine</a><a href="#codes">Codes</a><i id="bar" aria-hidden="true"></i></nav></div></header>
+<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#builds">Builds</a><a href="#my-builds">My Builds</a><a href="#perks">Perks</a><a href="#generator">Generator</a><a href="#challenges">Challenges</a><a href="#shrine">Shrine</a><a href="#codes">Codes</a><i id="bar" aria-hidden="true"></i></nav></div></header>
 <main>
 <section class="view" id="v-home">
 <div class="hero"><img src="killers-hero.webp?v=6953d7c2" alt="The Wraith, The Huntress and The Trapper" width="1920" height="1080"><div class="fog" aria-hidden="true"></div><div class="fog b" aria-hidden="true"></div><canvas id="embers" aria-hidden="true"></canvas>
@@ -19,7 +19,8 @@
 <div class="head"><h2>Choose your killer</h2><span class="arrows"><button data-by="-1" data-of="hkill" aria-label="Scroll left">←</button><button data-by="1" data-of="hkill" aria-label="Scroll right">→</button></span></div><div class="reel" id="hkill" tabindex="0" aria-label="Killers"></div>
 <div class="head"><h2>Choose your survivor</h2><span class="arrows"><button data-by="-1" data-of="hsurv" aria-label="Scroll left">←</button><button data-by="1" data-of="hsurv" aria-label="Scroll right">→</button></span></div><div class="reel" id="hsurv" tabindex="0" aria-label="Survivors"></div>
 <div class="trio"><a class="tile" href="#generator"><span class="art" id="tg"></span><b>Build generator</b><span>Lock what you like, reroll the rest.</span></a>
-<a class="tile" href="#codes"><span class="art"><img class="ch l" src="ic-crow.webp?v=75a22490" alt="" width="200" height="200"><img class="bp" src="ic-bp.webp?v=f5c1d485" alt="" width="300" height="272"><img class="ch r" src="ic-pup.webp?v=017859fb" alt="" width="200" height="200"></span><b>Codes</b><span id="tc"></span></a></div>
+<a class="tile" href="#challenges"><span class="art blue"><span class="scene"><img class="bl" src="bodyguard-back.webp?v=2d343c30" alt="" width="1300" height="780" loading="lazy"><img class="br" src="bodyguard-back.webp?v=2d343c30" alt="" width="1300" height="780" loading="lazy"><img class="fr" src="bodyguard-front.webp?v=23c16887" alt="" width="1300" height="780" loading="lazy"></span></span><b>Challenges</b><span>Bodyguard, Hardcore and bingo cards.</span></a>
+<a class="tile" href="#codes"><span class="art steel"><img class="ch l" src="ic-crow.webp?v=75a22490" alt="" width="200" height="200"><img class="bp" src="ic-bp.webp?v=f5c1d485" alt="" width="300" height="272"><img class="ch r" src="ic-pup.webp?v=017859fb" alt="" width="200" height="200"></span><b>Codes</b><span id="tc"></span></a></div>
 </div></section>
 
 <section class="view wrap" id="v-builds" hidden><h1>Builds</h1>
@@ -33,6 +34,16 @@
 
 <section class="view wrap" id="v-generator" hidden><h1>Build generator</h1><p class="lead">Click any part to choose it yourself, lock what you like and roll the rest.</p><div id="gen"></div></section>
 
+<section class="view wrap" id="v-challenges" hidden><h1>Challenges</h1><div class="cpick"><a class="tile" href="#bodyguard"><span class="art blue"><span class="scene"><img class="bl" src="bodyguard-back.webp?v=2d343c30" alt="" width="1300" height="780" loading="lazy"><img class="br" src="bodyguard-back.webp?v=2d343c30" alt="" width="1300" height="780" loading="lazy"><img class="fr" src="bodyguard-front.webp?v=23c16887" alt="" width="1300" height="780" loading="lazy"></span></span><div><b>Bodyguard</b><span id="cb"></span></div></a><a class="tile" href="#hardcore"><span class="art blue"><span class="scene"><img class="bl" src="hardcore-back.webp?v=ee070520" alt="" width="1300" height="780" loading="lazy"><img class="br" src="hardcore-back.webp?v=ee070520" alt="" width="1300" height="780" loading="lazy"><img class="fr" src="hardcore-front.webp?v=1a1e5661" alt="" width="1300" height="780" loading="lazy"></span></span><div><b>Hardcore</b><span id="ch"></span></div></a><a class="tile" href="#bingo"><span class="art both"><span class="scene"><img class="bl" src="bingo-back.webp?v=eaedc8d3" alt="" width="1300" height="780" loading="lazy"><img class="br" src="bingo-back.webp?v=eaedc8d3" alt="" width="1300" height="780" loading="lazy"><img class="fr" src="bingo-front.webp?v=7e0e1f68" alt="" width="1300" height="780" loading="lazy"></span></span><div><b>Bingo</b><span id="cn"></span></div></a></div></section>
+
+<section class="view wrap" id="v-bingo" hidden><div class="bhead"><div><a href="#challenges" class="back">← All challenges</a><h1>Bingo</h1></div><div class="seg" id="nside" role="group" aria-label="Role"><button data-v="s">Survivor</button><button data-v="k">Killer</button></div></div><div id="bn"></div></section>
+
+<section class="view wrap" id="v-hardcore" hidden><div class="bhead"><div><a href="#challenges" class="back">← All challenges</a><h1>Hardcore</h1></div></div><div id="hc"></div></section>
+
+<section class="view wrap" id="v-bodyguard" hidden><div class="bhead"><div><a href="#challenges" class="back">← All challenges</a><h1>Bodyguard</h1></div>
+<div class="zerbs"><p><b>Created by Zerbs</b></p><a class="go" href="https://www.youtube.com/@Zerbss" target="_blank" rel="noopener">Zerbs on YouTube</a><p><a href="https://www.youtube.com/watch?v=b_B_WgKg49c" target="_blank" rel="noopener">Episode one</a><a href="https://www.twitch.tv/zerbs" target="_blank" rel="noopener">Twitch</a><a href="https://zerbs.techibbie.com/" target="_blank" rel="noopener">Official tracker</a></p></div></div>
+<div id="bg"></div></section>
+
 <section class="view" id="v-shrine" hidden><div class="altar"><div class="wrap"><div><h1>Shrine of Secrets</h1><p>Four perks go on sale for Iridescent Shards each week. Buying one unlocks it without owning the character it belongs to.</p><p class="dim">New shrine in</p><div class="count big" data-count></div></div><img src="shrine.webp?v=91e2dffe" alt="Four mystery perks arranged in a diamond" width="1176" height="1176"></div></div><div class="wrap"><div class="head"><h2 id="sh">This week’s perks</h2></div><p id="stale" class="lead" hidden>The shrine has just reset. The new perks will appear here in a few minutes.</p><div class="four" id="shrineperks"></div></div></section>
 
 <section class="view wrap" id="v-codes" hidden><h1>Codes</h1><p class="lead">Press a code to copy it, then enter it in the in-game store.</p>
@@ -40,6 +51,7 @@
 </main>
 <footer><div class="wrap">Game data from the <a href="https://deadbydaylight.wiki.gg/">Dead by Daylight Wiki</a> and community datasets. Artwork © Behaviour Interactive and its licensors. Unofficial fan site, not affiliated with or endorsed by them.</div></footer>
 <dialog id="who" aria-label="Character"></dialog><dialog id="picker" aria-labelledby="ph"><div class="ptop"><h2 id="ph"></h2><label class="find"><span class="sr">Search</span><input id="pf" type="search" placeholder="Search" autocomplete="off"></label><button class="sm" id="pn">Leave empty</button><button class="sm" id="px">Close</button></div><div id="pl"></div></dialog>
+<dialog id="allb" aria-labelledby="abh"><div class="ptop"><h2 id="abh">Possible builds</h2><button class="sm" id="abx">Close</button></div><div id="abl"></div></dialog>
 <dialog id="pic" aria-labelledby="pich"><h2 id="pich">Share this build</h2><p id="pwait"></p><img id="pimg" alt="" hidden><div class="pbar"><p id="pmsg" role="status"></p><button class="sm" id="pclose">Close</button><button class="sm" id="psave" hidden>Save picture</button><button class="go" id="pcopy">Copy picture</button></div></dialog>
 <div id="tip" role="tooltip" hidden></div><div id="toast" role="status"></div>
-<script src="data.js?v=fad47e95"></script><script src="builds.js?v=5299075d"></script><script src="app.js?v=28cdf63d"></script></body></html>
+<script src="data.js?v=fad47e95"></script><script src="builds.js?v=a7616eb9"></script><script src="app.js?v=4f6ccc51"></script></body></html>

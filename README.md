@@ -33,9 +33,10 @@ Every line except the last needs a comma at the end.
 | File | What it holds |
 | --- | --- |
 | `index.html`, `style.css` | The page and its look |
-| `app.js` | Builds, perks, generator, build maker, shrine and codes |
+| `app.js` | Builds, perks, generator, build maker, shrine, codes and the challenges |
 | `data.js` | Perks, killers, items and add-ons, with what they do |
 | `builds.js` | Every build |
+| `peerjs.min.js` | [PeerJS](https://peerjs.com) (MIT licence), which connects players in bingo |
 | `*.webp` | Pictures |
 
 ## Try it on your computer
