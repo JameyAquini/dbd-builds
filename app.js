@@ -1,4 +1,6 @@
 {
+// Picture fingerprints, so a changed picture is never shown from an old copy
+const vers={"addons-0": "c5490165", "addons-1": "0a4e4c31", "addons-10": "887c76d9", "addons-11": "aefd2153", "addons-12": "13ee9563", "addons-13": "a085517d", "addons-14": "bb690e11", "addons-15": "b4e7da45", "addons-2": "780e6353", "addons-3": "7c7c6886", "addons-4": "402500c7", "addons-5": "b1be95a0", "addons-6": "bfff045f", "addons-7": "8db27f02", "addons-8": "258e2d1f", "addons-9": "9c547987", "ic-bp": "f5c1d485", "ic-crow": "75a22490", "ic-gen": "5bec239f", "ic-pup": "017859fb", "ic-shard": "02a7e8d7", "killers-hero": "6953d7c2", "killers": "e4e53f39", "perks": "474f8b5e", "shrine": "91e2dffe", "survivors": "98b086ab"},ver=f=>vers[f]?'?v='+vers[f]:'';
 // Build styles. Builds themselves live in builds.js
 const cats={Meta:'Popular',Beginner:'Beginner',Chase:'Chase',Heal:'Healing',Gen:'Gen Rush',Team:'Team play',Stealth:'Stealth',Endgame:'Endgame',Fun:'Fun'},kcats={Meta:'Popular',Chase:'Chase',Gen:'Gen slowdown',Info:'Auras and tracking',Stealth:'Stealth',Hex:'Hex',Heal:'Healing slowdown',Hook:'Hooks and carrying',Endgame:'Endgame'};
 const slug=n=>norm(n).replace(/[^a-z]+/g,'-'),kall=Object.entries(kbuilds).flatMap(([k,l])=>l.map(b=>[b[0],b[1],b[4],b[2],b[3],k])),blist={s:builds,k:kall};
@@ -9,7 +11,7 @@ const perks=Object.keys(info),press=(id,v)=>[...$(id).children].forEach(b=>b.set
 const was=p=>Object.keys(renamed).filter(o=>renamed[o]==p&&!o.includes(' / ')),now=p=>renamed[p]||p,spelt={'Barbecue & Chili':'Barbecue & Chilli BBQ','Hex: Blood Favor':'Hex: Blood Favour'},aka=p=>[p,...was(p),spelt[p]||''].join(' ');
 // Pictures are cells of big sheets
 const files={perk:'perks',char:'killers',surv:'survivors',...Object.fromEntries([...Array(16).keys()].map(n=>['add'+n,'addons-'+n]))};
-document.head.append(Object.assign(document.createElement('style'),{textContent:Object.entries(sheets).map(([k,[c,r]])=>`.${k}{background-size:${c*100}% ${r*100}%}`).join('')+Object.entries(files).map(([k,f])=>`.${k}{background-image:url(${f}.webp)}`).join('')}));
+document.head.append(Object.assign(document.createElement('style'),{textContent:Object.entries(sheets).map(([k,[c,r]])=>`.${k}{background-size:${c*100}% ${r*100}%}`).join('')+Object.entries(files).map(([k,f])=>`.${k}{background-image:url(${f}.webp${ver(f)})}`).join('')}));
 const pos=(k,i)=>{const [c,r]=sheets[k];i%=c*r;return `${i%c/(c-1)*100}% ${Math.floor(i/c)/(r-1)*100}%`};
 const sp=(k,i)=>`<i class="sp ${k}${k=='add'?' add'+(i>>6):''}" style="background-position:${pos(k,i)}"></i>`,pk=p=>sp('perk',info[p][2+1]);
 const gear=[...Object.values(killers).flat(),...items.flat(2)],gi=(n,l=gear)=>l.find(x=>x[0]==n);
@@ -78,7 +80,7 @@ $('who').addEventListener('scroll',()=>cur&&hide());
 let shrine=[],shrineEnd=0,looked=0;const week=6048e5;
 const setShrine=d=>{const l=(d.perks||[]).map(now).filter(p=>info[p]),e=Date.parse(d.end);if(l.length!=4||!e||e<shrineEnd)return;shrineEnd=e;if(l.join()==shrine.join())return;shrine=l;
  $('hshrine').innerHTML=l.map(p=>`<button data-p="${esc(p)}">${pk(p)}${esc(p)}</button>`).join('');
- $('shrineperks').innerHTML=l.map(p=>`<button class="pk" data-p="${esc(p)}">${pk(p)}<b>${esc(p)}</b>${esc(info[p][0])}<span class="cost"><img src="ic-shard.webp" alt="" width="22" height="24">2,000 shards</span></button>`).join('')};
+ $('shrineperks').innerHTML=l.map(p=>`<button class="pk" data-p="${esc(p)}">${pk(p)}<b>${esc(p)}</b>${esc(info[p][0])}<span class="cost"><img src="ic-shard.webp?v=02a7e8d7" alt="" width="22" height="24">2,000 shards</span></button>`).join('')};
 setShrine({perks:['Last Stand','Distortion','Hex: Overture of Doom','Surge'],end:'2027-01-05T15:00:00Z'});
 const loadShrine=()=>{looked=Date.now();fetch('shrine.json?t='+looked,{cache:'no-store'}).then(r=>r.ok?r.json():0).then(d=>{if(d){setShrine(d);tick()}}).catch(()=>{})};
 const clocks=[...document.querySelectorAll('[data-count]')];clocks.forEach(c=>c.innerHTML=['days','hours','mins','secs'].map(u=>`<div><b></b>${u}</div>`).join(''));
@@ -160,7 +162,7 @@ $('picker').onclick=e=>{const b=e.target.closest('[data-v]');if(e.target==$('pic
 addEventListener('keydown',e=>{if(e.key.toLowerCase()=='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!$('v-generator').hidden&&!document.querySelector('dialog[open]'))roll()});
 fresh('k');gdraw();
 // Share picture: draws a build on a 1200 x 630 card. Sheets are fetched as files so the canvas may be exported
-const bits={},sheet=k=>bits[k]??=fetch(files[k]+'.webp').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).catch(e=>{delete bits[k];throw e});
+const bits={},sheet=k=>bits[k]??=fetch(files[k]+'.webp'+ver(files[k])).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).catch(e=>{delete bits[k];throw e});
 let pblob=null,pname='';
 const share=async b=>{hide();const [n,ps,,k,,who,ch]=b,c=document.createElement('canvas'),x=c.getContext('2d'),css=getComputedStyle(document.documentElement),v=i=>css.getPropertyValue(i).trim();c.width=1200;c.height=630;pblob=null;
  $('pimg').hidden=true;$('pwait').hidden=false;$('pwait').textContent='Drawing your picture…';$('pcopy').disabled=$('psave').disabled=true;$('pic').showModal();
@@ -251,6 +253,6 @@ const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 const start=d=>{if(d?.v==11){side=d.side;cat=d.cat;ps=d.ps;for(const i of['q','pq','cq'])$(i).value=d[i]||'';if(d.gen){gen=d.gen;gdraw()}if(d.ed)ed=d.ed}draw();plist();clist();show();ro.observe(cv);ro.observe($('nav'));document.fonts?.ready.then(underline)};
 // Load the other icon sheets quietly once the page has settled, survivor gear first
-addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=[15,14,...Array(14).keys()].map(n=>`addons-${n}.webp`),next=()=>{const f=q.shift();if(!f)return;const i=new Image();i.onload=i.onerror=next;i.src=f};setTimeout(()=>{next();next();next()},600)});
+addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=[15,14,...Array(14).keys()].map(n=>`addons-${n}.webp${ver('addons-'+n)}`),next=()=>{const f=q.shift();if(!f)return;const i=new Image();i.onload=i.onerror=next;i.src=f};setTimeout(()=>{next();next();next()},600)});
 start();
 }
