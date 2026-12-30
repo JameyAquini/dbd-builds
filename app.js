@@ -324,61 +324,72 @@ const deal=r=>{const o=[];for(const[lv,n]of[[1,5],[2,11],[3,8]]){const l=btask[r
 let bn={role:'s',s:null,k:null},nsure=0,dealt=0;
 try{const o=JSON.parse(localStorage.getItem('bingo')||'null');if(o)for(const r of['s','k']){const b=o[r];if(b&&Array.isArray(b.c)&&b.c.length==25&&b.c.every((x,i)=>i==12||btask[r].some(t=>t[0]==x))&&Array.isArray(b.t))bn[r]={c:b.c,t:[...new Set([12,...b.t.filter(i=>i>=0&&i<25)])]}}if(o?.role=='k')bn.role='k'}catch{}
 const nkeep=()=>{try{localStorage.setItem('bingo',JSON.stringify(bn))}catch{toast('This browser won’t keep your card')}},won5=b=>blines.filter(l=>l.every(i=>b.t.includes(i)));
-// Playing together. There is no server of ours: browsers talk straight to each other with PeerJS. One player's browser holds the
-// room open under its code and passes changes on; if they leave, another player's browser takes over, since everyone has a full copy
-const online=true,site='',pcol=['#ff6a61','#52a8ff','#ffc24a','#4fd18b','#c792ff','#ff8ad1','#5fe0dc','#ffa057'];
+// Playing together. There is no server of ours: messages go through two free public MQTT relays at once, scrambled with a key made
+// from the room code, so the relays can't read them. Everyone keeps a full copy, and copies can be merged in any order
+const online=true,site='',seats=4,pcol=['#ff6a61','#52a8ff','#ffc24a','#4fd18b','#c792ff','#ff8ad1','#5fe0dc','#ffa057'];
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join(''),isId=(x,n)=>typeof x=='string'&&x.length==n&&/^[A-Z2-9]+$/.test(x),tidy=n=>String(n).replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').trim().slice(0,14);
-const seats=4;let room=null,ask='',joinCode='',link='off',here=[],myName='';
+let room=null,ask='',joinCode='',link='off',here=[],myName='';
 try{myName=tidy(localStorage.getItem('bingoname')||'')}catch{}
-// What arrives from other browsers is checked before it is used
-const okRoom=d=>{if(!d||!(d.r in btask)||!Array.isArray(d.c)||d.c.length!=25||!Number.isInteger(d.g)||d.g<0||!isId(d.by,8)||!d.p||typeof d.p!='object')return null;if(!d.c.every((x,i)=>i==12?x=='':btask[d.r].some(t=>t[0]==x)))return null;
- const p={};for(const[id,o]of Object.entries(d.p).slice(0,24))if(isId(id,8)&&o&&tidy(o.n)&&Number.isFinite(o.j)&&Number.isInteger(o.v)&&Array.isArray(o.t))p[id]={n:tidy(o.n),j:o.j,v:o.v,g:o.g|0,out:!!o.out,t:[...new Set(o.t.filter(i=>Number.isInteger(i)&&i>=0&&i<25&&i!=12))]};return{r:d.r,c:d.c.map(String),g:d.g,by:d.by,p}};
+// What arrives is checked before it is used
+const okCard=d=>d&&d.r in btask&&Array.isArray(d.c)&&d.c.length==25&&Number.isInteger(d.g)&&d.g>0&&isId(d.by,8)&&d.c.every((x,i)=>i==12?x=='':btask[d.r].some(t=>t[0]==x))?{r:d.r,c:d.c.map(String),g:d.g,by:d.by}:null;
+const okP=o=>o&&tidy(o.n)&&Number.isFinite(o.j)&&Number.isInteger(o.v)&&Array.isArray(o.t)?{n:tidy(o.n),j:o.j,v:o.v,g:o.g|0,at:+o.at||0,out:!!o.out,t:[...new Set(o.t.filter(i=>Number.isInteger(i)&&i>=0&&i<25&&i!=12))]}:null;
+const okRoom=d=>{const c=okCard(d);if(!c||!d.p||typeof d.p!='object')return null;c.p={};for(const[id,o]of Object.entries(d.p).slice(0,24)){const p=okP(o);if(isId(id,8)&&p)c.p[id]=p}return c};
 const rkeep=()=>{try{room?localStorage.setItem('bingoroom',JSON.stringify(room)):localStorage.removeItem('bingoroom')}catch{}};
 const mine_=()=>room.s.p[room.me],ticks=o=>[12,...(room&&o.g==room.s.g?o.t:[])],crew=()=>Object.entries(room.s.p).sort((a,b)=>a[1].j-b[1].j||(a[0]<b[0]?-1:1)).map(([id,o],i)=>({id,...o,col:pcol[i%8],t:ticks(o),me:id==room.me,on:id==room.me||here.includes(id)})).filter(x=>!x.out);
 const lead=x=>won5({t:x.t}).length;
-// Newer card wins, and for each player their newest ticks win, so copies can be merged in any order
-let again_=false;const merge=d=>{const s=room.s;if(!s){room.s=d;d.p[room.me]={n:myName,j:Date.now(),v:1,g:d.g,t:[],out:false};dealt=1;return true}
- const was=new Map(crew().map(x=>[x.id,x])),g0=s.g,b0=s.by;let ch=false;if(d.g>s.g||d.g==s.g&&d.by>s.by){s.r=d.r;s.c=d.c;s.g=d.g;s.by=d.by;ch=true;dealt=1}
- if(d.p[room.me]&&d.p[room.me].v>s.p[room.me].v){s.p[room.me].v=d.p[room.me].v+1;ch=true;again_=true}
- for(const[id,o]of Object.entries(d.p))if(id!=room.me&&(!s.p[id]||o.v>s.p[id].v)){s.p[id]=o;ch=true}
- if(ch){if(s.g!=g0||s.by!=b0)toast('New card for everyone');else for(const x of crew())if(!x.me){const w=was.get(x.id);if(!w)toast(`${x.n} joined`);else if(lead(x)>lead(w))toast(x.t.length==25?`${x.n} got a full house!`:lead(x)==1?`${x.n} got a bingo!`:`${x.n} has ${lead(x)} lines`)}for(const[id,w]of was)if(!w.me&&s.p[id]?.out)toast(`${w.n} left`)}return ch};
-// The connection
-const net=(()=>{let P=null,H=null,C=null,kids=new Map(),seen=new Map(),born=0,run=0,wait,beat,last=0,lib;const key=()=>'jaq-dbd-bingo-'+room.code,say=(c,m)=>{try{c.open&&c.send(m)}catch{}},cfg=()=>window.peerCfg||{};
- const load=()=>lib??=new Promise((y,n)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=()=>y();s.onerror=()=>{lib=null;n()};document.head.append(s)});
- const kill=()=>{clearTimeout(wait);clearInterval(beat);const a=[P,H];P=H=C=null;kids.clear();for(const x of a)try{x?.destroy()}catch{}};
- const state=l=>{if(link!=l){link=l;ndraw()}},again=ms=>{const n=++run;kill();here=[];state('wait');wait=setTimeout(()=>n==run&&go(),ms)};
- const all=()=>{const on=[...new Set([room.me,...[...kids.values()].map(k=>k.id).filter(Boolean)])],m={k:'s',s:room.s,on};here=on;for(const c of kids.keys())say(c,m)};
- const push=()=>{if(H)all();else if(C)say(C,{k:'s',s:room.s,me:room.me})};
- const got=(m,c)=>{if(!room||!m||typeof m!='object')return;last=Date.now();if(!c&&m.k=='full'){stop();room=null;rkeep();ask='full';joinCode='';history.replaceState(null,'','#bingo');dealt=1;ndraw();return}
-  if(c&&kids.has(c)){const K=kids.get(c);K.at=last;if(isId(m.me,8)&&K.id!=m.me){const P4=room.s.p,on=Object.keys(P4).filter(id=>!P4[id].out);if((!P4[m.me]||P4[m.me].out)&&on.length>=seats){const gone=on.find(id=>id!=room.me&&!here.includes(id)&&last-(seen.get(id)||born)>12e4);if(gone){P4[gone].out=true;P4[gone].v++}else{say(c,{k:'full'});kids.delete(c);setTimeout(()=>{try{c.close()}catch{}},800);return}}K.id=m.me}if(K.id)seen.set(K.id,last);else return}else if(c)return;if(m.k=='bye'&&c){kids.delete(c);try{c.close()}catch{}}
-  let ch=false;if(m.k=='s'){const d=okRoom(m.s);if(d&&(room.s||!c)){const fresh=!room.s;ch=merge(d);if(fresh||again_){again_=false;push()}}if(!c&&Array.isArray(m.on)){const on=m.on.filter(x=>isId(x,8)).slice(0,8);if(on.join()!=here.join()){here=on;ch=true}}}
-  if(c){const b=here.join();if(ch||m.k!='p')all();if(b!=here.join())ch=true}if(ch){rkeep();ndraw()}};
- // Hold the room open for the others
- const hold=n=>{const h=H=new Peer(key(),cfg());h.on('open',()=>{if(n!=run)return;last=born=Date.now();seen.clear();state('on');all();clearInterval(beat);beat=setInterval(()=>{const t=Date.now();let d=false;for(const[c,k]of kids)if(t-k.at>75e3){kids.delete(c);try{c.close()}catch{}d=true}const b=here.join();all();if(d||b!=here.join())ndraw()},5e3)});
-  h.on('connection',c=>{c.on('open',()=>{if(kids.size>7)return c.close();kids.set(c,{at:Date.now()});say(c,{k:'s',s:room.s,on:here})});c.on('data',m=>n==run&&kids.has(c)&&got(m,c));c.on('close',()=>{if(n==run&&kids.delete(c)){all();ndraw()}})});
-  h.on('disconnected',()=>{if(n==run)setTimeout(()=>{if(n==run&&!h.destroyed)try{h.reconnect()}catch{again(2e3)}},4e3)});h.on('error',e=>{if(n!=run)return;if(e.type=='unavailable-id')again(400+Math.random()*1200);else if(e.type!='peer-unavailable'&&!h.open&&!kids.size)again(4e3)})};
- const go=async()=>{const n=++run;kill();if(!room)return;if(link!='empty')state(room.s?'wait':'join');try{await load()}catch{if(n==run)again(5e3);return}if(n!=run)return;
-  if(room.first){room.first=0;return hold(n)}
-  const p=P=new Peer(cfg());const slow=setTimeout(()=>n==run&&link!='on'&&again(500),14e3);
-  p.on('open',()=>{if(n!=run)return;const c=C=p.connect(key(),{reliable:true});c.on('open',()=>{if(n!=run)return;clearTimeout(slow);last=Date.now();state('on');say(c,{k:'s',s:room.s,me:room.me});beat=setInterval(()=>{if(Date.now()-last>75e3)return again(500);say(c,{k:'p',me:room.me})},5e3)});c.on('data',m=>n==run&&got(m));c.on('close',()=>n==run&&again(300+Math.random()*1500))});
-  p.on('error',e=>{if(n!=run)return;clearTimeout(slow);if(e.type=='peer-unavailable'){if(room.s){kill();hold(n)}else{state('empty');again2(3e3)}}else if(link!='on')again(4e3)})};
- const again2=ms=>{const n=++run;kill();wait=setTimeout(()=>n==run&&go(),ms)};
- const stop=()=>{for(const c of H?kids.keys():C?[C]:[])say(c,{k:'bye',s:room?.s});const a=[P,H];P=H=C=null;kids.clear();clearTimeout(wait);clearInterval(beat);run++;setTimeout(()=>a.forEach(x=>{try{x?.destroy()}catch{}}),250);link='off';here=[]};
- addEventListener('pagehide',()=>{try{H?.destroy();P?.destroy()}catch{}});addEventListener('pageshow',e=>{if(e.persisted&&room)again(100)});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&room&&link!='on')again(100)});return{go,push,stop}})();
+// A very small MQTT client: connect, listen, send, keep alive
+const relay=(url,id,topic,bye,on)=>{let w,buf=new Uint8Array(0),up=false,dead=false,tick,tries=0,later;const te=new TextEncoder(),st=x=>{const b=typeof x=='string'?te.encode(x):x;return[b.length>>8,b.length&255,...b]},pk=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);return new Uint8Array([h,...l,...b])},tx=p=>{try{w.readyState==1&&w.send(p)}catch{}};
+ const open=()=>{if(dead)return;clearTimeout(later);buf=new Uint8Array(0);try{w=new WebSocket(url,'mqtt')}catch{return}const me=w;w.binaryType='arraybuffer';const slow=setTimeout(()=>{try{me.close()}catch{}},9e3);
+  me.onopen=()=>tx(pk(0x10,[...st('MQTT'),4,6,0,200,...st(id),...st(topic+'/h'),...st(bye)]));
+  me.onmessage=e=>{const n=new Uint8Array(e.data),b=new Uint8Array(buf.length+n.length);b.set(buf);b.set(n,buf.length);buf=b;for(;;){let i=1,l=0,m=1,d;do{if(i>=buf.length)return;d=buf[i++];l+=(d&127)*m;m*=128}while(d&128);if(buf.length<i+l)return;const h=buf[0],p=buf.slice(i,i+l);buf=buf.slice(i+l);
+   if(h>>4==2){clearTimeout(slow);if(p[1])return me.close();up=true;tries=0;tx(pk(0x82,[0,1,...st(topic+'/#'),0]));clearInterval(tick);tick=setInterval(()=>tx(new Uint8Array([0xc0,0])),5e4)}else if(h>>4==9)on('up');else if(h>>4==3){const tl=p[0]<<8|p[1],q=(h>>1&3)?2:0;on('msg',new TextDecoder().decode(p.slice(2,2+tl)).slice(topic.length+1),p.slice(2+tl+q))}}};
+  me.onclose=()=>{clearTimeout(slow);clearInterval(tick);if(me!=w)return;const was=up;up=false;if(was)on('down');if(!dead)later=setTimeout(open,Math.min(2e4,1e3*2**tries++)+Math.random()*800)}};open();
+ return{get up(){return up},wake(){if(!up&&!dead){tries=0;const o=w;w=null;try{o?.close()}catch{}open()}},send(sub,body,keep){if(up)tx(pk(keep?0x31:0x30,[...st(topic+'/'+sub),...body]))},close(){dead=true;clearInterval(tick);clearTimeout(later);if(up)tx(new Uint8Array([0xe0,0]));setTimeout(()=>{try{w?.close()}catch{}},150)}}};
+const net=(()=>{let R=[],key=null,run=0,beat,seen=new Map(),began=0,settled=false,known=new Set();const hosts=()=>window.relayCfg||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+ const enc=async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)))),b=new Uint8Array(12+d.length);b.set(iv);b.set(d,12);return b},dec=async b=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))));
+ const out=async(sub,o,keep,to)=>{if(!key)return;try{const b=await enc(o);for(const r of to?[to]:R)r.send(sub,b,keep)}catch{}};
+ const meOut=to=>{if(room?.s?.p[room.me])out('p/'+room.me,mine_(),1,to)},cardOut=to=>{if(room?.s){const{r,c,g,by}=room.s;out('c',{r,c,g,by},1,to)}},hi=(q,to)=>{if(room)out('h',{id:room.me,q,v:room.s?.p[room.me]?.v||0,g:room.s?.g||0},0,to)};let nag=0,asked=0;
+ // Messages can get lost, so after each change say which version we are on. Anyone who is behind asks for it again
+ const echo=()=>{clearTimeout(nag);nag=setTimeout(()=>hi(),600)};
+ const push=()=>{cardOut();meOut();echo()};
+ const state=()=>{const l=!room?'off':R.some(r=>r.up)?(room.s?'on':settled?'empty':'join'):room.s?room.first?'make':'wait':'join';if(l=='on')room.first=0;if(l!=link){link=l;ndraw()}};
+ const fresh=()=>{const t=Date.now(),h=[...seen].filter(([,x])=>t-x<16e4).map(([id])=>id);if(h.sort().join()!=here.join()){here=h;return true}return false};
+ // Sit down once the card and the other players are known. A full room frees the spot of someone who has been gone a while
+ const sit=()=>{if(!room?.s||room.s.p[room.me]||!settled)return;const p=room.s.p,on=Object.keys(p).filter(id=>!p[id].out);if(on.length>=seats){const gone=on.find(id=>!seen.has(id)&&Date.now()-p[id].at>3e5);if(!gone)return full();p[gone]={...p[gone],out:true,v:p[gone].v+1};out('p/'+gone,p[gone],1)}p[room.me]={n:myName,j:Date.now(),v:1,g:room.s.g,at:Date.now(),t:[],out:false};dealt=1;rkeep();push();hi(1);state();ndraw()};
+ const full=()=>{stop();room=null;rkeep();ask='full';joinCode='';history.replaceState(null,'','#bingo');dealt=1;ndraw()};
+ const got=async(sub,b,n)=>{let d;try{if(!b.length)return;d=await dec(b)}catch{return}if(n!=run||!room)return;const sat=()=>room.s?.p[room.me];let ch=false;
+  if(sub=='h'){if(!isId(d.id,8))return;if(d.id==room.me){if(d.off)hi();return}if(d.off)seen.delete(d.id);else{const isNew=!seen.has(d.id);seen.set(d.id,Date.now());if(d.q&&sat())push();else if(isNew&&sat()){meOut();echo()}const old=room.s?.p[d.id];if(sat()&&(d.v>(old?.v||0)||d.g>room.s.g)&&Date.now()-asked>1200){asked=Date.now();hi(1)}}ch=fresh()}
+  else if(sub=='c'){const c=okCard(d);if(!c)return;const s=room.s;if(!s){room.s={...c,p:room.wait||{}};delete room.wait;ch=true}else if(c.g>s.g||c.g==s.g&&c.by>s.by){Object.assign(s,c);nsure=0;dealt=1;ch=true;if(sat())toast('New card for everyone')}}
+  else if(sub.startsWith('p/')){const id=sub.slice(2),o=okP(d);if(!isId(id,8)||!o)return;const P=room.s?room.s.p:room.wait??={};if(id==room.me){if(P[id]&&o.v>P[id].v){P[id].v=o.v+1;if(o.out)P[id].j=Date.now();meOut();ch=true}}
+   else if(!P[id]||o.v>P[id].v){if(!P[id]&&Object.keys(P).length>=24)return;const w=sat()?crew().find(x=>x.id==id):0;P[id]=o;ch=true;if(sat()&&settled){const x=crew().find(x=>x.id==id);if(x&&!w){if(!known.has(id)||w===undefined)toast(`${x.n} joined`)}else if(w&&!x)toast(`${w.n} left`);else if(x&&lead(x)>lead(w))toast(x.t.length==25?`${x.n} got a full house!`:lead(x)==1?`${x.n} got a bingo!`:`${x.n} has ${lead(x)} lines`)}known.add(id)}}
+  // If two people take the last spot at once, the later one gives it up
+  if(sat()&&!mine_().out&&crew().findIndex(x=>x.me)>=seats){const m=mine_();m.out=true;m.v++;meOut();return full()}
+  if(ch){if(!sat())sit();rkeep();state();ndraw()}};
+ const go=async()=>{const n=++run;for(const r of R)r.close();R=[];seen.clear();here=[];settled=false;if(!room)return;state();
+  try{const t=new TextEncoder(),h=new Uint8Array(await crypto.subtle.digest('SHA-256',t.encode('jaq-dbd-bingo-room-'+room.code))),base=await crypto.subtle.importKey('raw',t.encode(room.code),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:t.encode('jaq-dbd-bingo'),iterations:15e4},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);if(n!=run)return;key=k;
+   const topic='jaq-dbd-bingo/'+[...h.slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join(''),bye=await enc({id:room.me,off:1});if(n!=run)return;
+   R=hosts().map((u,i)=>{const r=relay(u,'jaq'+room.me+i,topic,bye,(ev,sub,b)=>{if(n!=run)return;if(ev=='msg')got(sub,b,n);else{if(ev=='up'){if(room.s?.p[room.me]){cardOut(r);meOut(r)}hi(1,r);setTimeout(()=>{if(n==run&&!settled){settled=true;sit();state();ndraw()}},1600)}state()}});return r})}catch{link='bad';ndraw();return}
+  clearInterval(beat);beat=setInterval(()=>{if(n!=run)return clearInterval(beat);hi(room.s?0:1);if(fresh())ndraw()},25e3)};
+ const stop=()=>{run++;clearInterval(beat);const a=R,s=room?.s,me=room?.me;R=[];if(s&&me){const alone=!Object.entries(s.p).some(([id,o])=>id!=me&&!o.out);
+   // The last one out clears the table
+   if(alone)for(const r of a){for(const id of Object.keys(s.p))r.send('p/'+id,[],1);r.send('c',[],1)}}for(const r of a)r.close();link='off';here=[];settled=false;known.clear()};
+ const leave=async()=>{if(room?.s?.p[room.me]){const m=mine_(),me=room.me;m.out=true;m.v++;const a=R;try{const b=await enc(m),h=await enc({id:me,off:1});for(const r of a){r.send('p/'+me,b,1);r.send('h',h,0)}}catch{}}stop()};
+ const wake=()=>{if(room){if(link=='off')go();else for(const r of R)r.wake()}};document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();if(room)hi(1)}});addEventListener('online',wake);addEventListener('pageshow',e=>{if(e.persisted)wake()});
+ return{go,push,leave}})();
 const roomLink=()=>location.href.split('#')[0]+'#bingo/'+room.code;
-const enter=(code,s)=>{ask='';joinCode='';const me=rid(8);room={code,me,s:null,first:0};if(s){room.s={r:s.r,c:s.c,g:1,by:me,p:{[me]:{n:myName,j:Date.now(),v:1,g:1,t:[],out:false}}};room.first=1}dealt=1;rkeep();history.replaceState(null,'','#bingo/'+code);net.go();ndraw()};
-const leave=()=>{if(room.s){const m=mine_();m.out=true;m.v++;net.push()}net.stop();room=null;rkeep();history.replaceState(null,'','#bingo');dealt=1;ndraw()};
-try{const o=JSON.parse(localStorage.getItem('bingoroom')||'null'),s=o&&okRoom(o.s);if(online&&o&&isId(o.code,6)&&isId(o.me,8)&&s?.p[o.me])room={code:o.code,me:o.me,s,first:0}}catch{}
+const enter=(code,s)=>{ask='';joinCode='';const me=rid(8);room={code,me,s:null};if(s){room.s={r:s.r,c:s.c,g:1,by:me,p:{[me]:{n:myName,j:Date.now(),v:1,g:1,at:Date.now(),t:[],out:false}}};room.first=1}dealt=1;rkeep();history.replaceState(null,'','#bingo/'+code);net.go();ndraw()};
+const leave=async()=>{await net.leave();room=null;rkeep();history.replaceState(null,'','#bingo');dealt=1;ndraw()};
+try{const o=JSON.parse(localStorage.getItem('bingoroom')||'null'),s=o&&okRoom(o.s);if(online&&o&&isId(o.code,10)&&isId(o.me,8)&&s?.p[o.me])room={code:o.code,me:o.me,s}}catch{}
 // The address decides: #bingo/CODE opens that room
-const nopen=c=>{if(!online)return;c=(c||'').toUpperCase();if(isId(c,6)&&c!=room?.code){if(room)leave();joinCode=c;ask='join'}else if(room){history.replaceState(null,'','#bingo/'+room.code);if(link=='off')net.go()}};
+const nopen=async c=>{if(!online)return;c=(c||'').toUpperCase();if(isId(c,10)&&c!=room?.code){if(room)await leave();history.replaceState(null,'','#bingo/'+c);joinCode=c;ask='join';dealt=1;ndraw()}else if(room){history.replaceState(null,'','#bingo/'+room.code);if(link=='off')net.go()}};
 const nside_=(n)=>{const nm=`<label class="nname"><span>Your name</span><input id="nname" maxlength="14" autocomplete="nickname" value="${esc(myName)}" placeholder="Name"></label>`;
  if(ask=='full')return '<h2>That room is full</h2><p>Up to 4 can play together.</p><button class="go" data-g="back">Play on my own</button>';
  if(ask)return `<h2>${ask=='join'?'Join your friends':'Play with friends'}</h2>${nm}<button class="go" data-g="${ask=='join'?'join':'make'}">${ask=='join'?'Join':'Make a link'}</button><button class="sm" data-g="back">Not now</button>`;
  if(!room)return online?'<button class="sm" data-g="friends">Play with friends</button>':!site?'':`<a class="sm" href="${site}" target="_blank" rel="noopener">Play with friends</a>`;return ''};
-const nroom=()=>{const s=room.s,st={on:'Connected',wait:'Reconnecting…',join:'Joining…',empty:'Waiting for your friends…',off:''}[link];if(!s)return `<div class="nbox"><h2>Joining</h2><p class="nst ${link}">${st}</p><button class="sm" data-g="leave">Leave</button></div>`;
+const nroom=()=>{const s=room.s,st={on:'Connected',make:'Connecting…',wait:'Reconnecting…',join:'Joining…',empty:'Waiting for your friends…',bad:'Couldn’t connect',off:''}[link];if(!s||!s.p[room.me])return `<div class="nbox"><h2>Joining</h2><p class="nst">${link=='empty'||link=='bad'?st:'Finding your friends…'}</p><button class="sm" data-g="leave">Leave</button></div>`;
  const l=crew().sort((a,b)=>lead(b)-lead(a)||b.t.length-a.t.length||a.j-b.j);return `<div class="nbox"><p class="nst ${link}">${st}</p><ol class="ncrew">${l.map(x=>`<li class="${x.on?'':'off'}"><i style="background:${x.col}">${esc([...x.n][0].toUpperCase())}</i><span><b>${esc(x.n)}${x.me?' (you)':''}</b><small>${x.on?`${x.t.length-1} of 24`:'Away'}</small></span><em>${lead(x)}<small>${lead(x)==1?'line':'lines'}</small></em></li>`).join('')}${'<li class="seat"><i></i><span>Open spot</span></li>'.repeat(Math.max(0,seats-l.length))}</ol>
-<button class="go" data-g="copy">${I.copy}Copy link</button><p class="ncode">Room ${room.code}</p>${nsure?`<p>Deal everyone a new card?</p><button class="go" data-g="new">${I.dice}New card</button><button class="sm" data-g="no">Keep it</button>`:`<button class="sm" data-g="ask">${I.dice}New card</button>`}<button class="sm" data-g="leave">Leave</button></div>`};
-const ndraw=()=>{if($('v-bingo').hidden&&$('bn').firstChild)return;const R=room?.s,r=R?R.r:bn.role,typed=$('nname')?.value,el=document.activeElement,foc=$('bn').contains(el)?el.id=='nname'?'#nname':el.dataset.n!=null?`[data-n="${el.dataset.n}"]`:el.dataset.g?`[data-g=${el.dataset.g}]`:'':'';press('nside',r);$('nside').hidden=!!room||ask=='join';if(!room&&!bn[r]){bn[r]=deal(r);nkeep()}
+<button class="go" data-g="copy">${I.copy}Copy link</button>${nsure?`<p>Deal everyone a new card?</p><button class="go" data-g="new">${I.dice}New card</button><button class="sm" data-g="no">Keep it</button>`:`<button class="sm" data-g="ask">${I.dice}New card</button>`}<button class="sm" data-g="leave">Leave</button></div>`};
+const ndraw=()=>{if($('v-bingo').hidden&&$('bn').firstChild)return;const R=room?.s?.p[room.me]?room.s:null,r=R?R.r:bn.role,typed=$('nname')?.value,el=document.activeElement,foc=$('bn').contains(el)?el.id=='nname'?'#nname':el.dataset.n!=null?`[data-n="${el.dataset.n}"]`:el.dataset.g?`[data-g=${el.dataset.g}]`:'':'';press('nside',r);$('nside').hidden=!!room||ask=='join';if(!room&&!bn[r]){bn[r]=deal(r);nkeep()}
  const b=R?{c:R.c,t:ticks(mine_())}:room||ask=='join'?null:bn[r],w=b?won5(b):[],hit=new Set(w.flat()),n=b?b.t.length-1:0,others=R?crew().filter(x=>!x.me):[];
  const who=i=>others.length?`<span class="nwho">${others.filter(x=>x.t.includes(i)).map(x=>`<i style="background:${x.col}" title="${esc(x.n)}">${esc([...x.n][0].toUpperCase())}</i>`).join('')}</span>`:'';
  const card=b?b.c.map((t,i)=>i==12?`<div class="nsq on free${hit.has(i)?' hit':''}"><img src="ic-bp.webp?v=f5c1d485" alt="" width="300" height="272"><span>Free</span></div>`:`<button class="nsq${b.t.includes(i)?' on':''}${hit.has(i)?' hit':''}" data-n="${i}" aria-pressed="${b.t.includes(i)}">${pk(btask[r].find(x=>x[0]==t)[1])}<span>${esc(t)}</span>${who(i)}</button>`).join(''):Array.from({length:25},()=>'<div class="nsq"></div>').join('');
@@ -389,10 +400,10 @@ $('bn').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='nname')$('bn').querySelec
 const cheer=(had,b)=>{const k=won5(b).length;if(b.t.length==25)toast('Full house! Every square done');else if(k>had)toast(k==1?'Bingo!':`Bingo! That’s ${k} lines`)};
 $('bn').onclick=e=>{const x=e.target.closest('button');if(!x)return;const{n,g}=x.dataset;let q='';if(g!='ask')nsure=0;
  if(g=='friends'||g=='back'){if(g=='back'&&joinCode)history.replaceState(null,'','#bingo');ask=g=='back'?'':'make';joinCode='';ndraw();$('nname')?.focus();return}
- if(g=='make'||g=='join'){const v=tidy($('nname').value);if(!v){toast('Type a name first');$('nname').focus();return}myName=v;try{localStorage.setItem('bingoname',v)}catch{}if(g=='join')enter(joinCode);else enter(rid(6),{r:bn.role,c:deal(bn.role).c});return}
+ if(g=='make'||g=='join'){const v=tidy($('nname').value);if(!v){toast('Type a name first');$('nname').focus();return}myName=v;try{localStorage.setItem('bingoname',v)}catch{}if(g=='join')enter(joinCode);else enter(rid(10),{r:bn.role,c:deal(bn.role).c});return}
  if(g=='copy'){const l=roomLink();(navigator.clipboard?.writeText(l)||Promise.reject()).then(()=>toast('Link copied. Send it to your friends'),()=>prompt('Copy this link',l));return}
  if(g=='leave'){leave();return}
- if(room){const s=room.s;if(!s)return;const m=mine_();
+ if(room){const s=room.s;if(!s?.p[room.me])return;const m=mine_();m.at=Date.now();
   if(n!=null){const i=+n,t=ticks(m).filter(y=>y!=12),had=won5({t:[12,...t]}).length;m.t=t.includes(i)?t.filter(y=>y!=i):[...t,i];m.g=s.g;m.v++;cheer(had,{t:ticks(m)})}
   else if(g=='ask'){nsure=1;q='[data-g=new]'}
   else if(g=='new'){s.c=deal(s.r).c;s.g++;s.by=room.me;m.t=[];m.g=s.g;m.v++;dealt=1}
