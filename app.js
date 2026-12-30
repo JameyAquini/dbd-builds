@@ -2,7 +2,7 @@
 // Picture fingerprints, so a changed picture is never shown from an old copy
 const vers={"addons-0": "c5490165", "addons-1": "0a4e4c31", "addons-10": "887c76d9", "addons-11": "aefd2153", "addons-12": "13ee9563", "addons-13": "a085517d", "addons-14": "bb690e11", "addons-15": "b4e7da45", "addons-2": "780e6353", "addons-3": "7c7c6886", "addons-4": "402500c7", "addons-5": "b1be95a0", "addons-6": "bfff045f", "addons-7": "8db27f02", "addons-8": "258e2d1f", "addons-9": "9c547987", "bingo-back": "eaedc8d3", "bingo-front": "7e0e1f68", "bodyguard-back": "2d343c30", "bodyguard-front": "23c16887", "grades": "c06fc066", "hardcore-back": "ee070520", "hardcore-front": "1a1e5661", "ic-bp": "f5c1d485", "ic-crow": "75a22490", "ic-gen": "5bec239f", "ic-pup": "017859fb", "ic-shard": "02a7e8d7", "killers-hero": "6953d7c2", "killers": "e4e53f39", "perks": "474f8b5e", "shrine": "91e2dffe", "survivors": "98b086ab"},ver=f=>vers[f]?'?v='+vers[f]:'';
 // Build styles. Builds themselves live in builds.js
-const cats={Meta:'Popular',Beginner:'Beginner',Chase:'Chase',Heal:'Healing',Gen:'Gen Rush',Team:'Team play',Save:'Saves',Solo:'Solo Queue',Troll:'Troll',Stealth:'Stealth',Endgame:'Endgame',Fun:'Fun'},kcats={Meta:'Popular',Chase:'Chase',Gen:'Gen slowdown',Info:'Auras and tracking',Stealth:'Stealth',Hex:'Hex',Heal:'Healing slowdown',Hook:'Hooks and carrying',Endgame:'Endgame'};
+const cats={Meta:'Meta',Chase:'Chase',Heal:'Healing',Gen:'Gen Rush',Save:'Saves',Solo:'Solo Queue',Troll:'Troll'},kcats={Meta:'Meta',Chase:'Chase',Gen:'Gen slowdown',Info:'Auras and tracking',Stealth:'Stealth',Hex:'Hex',Heal:'Healing slowdown',Hook:'Hooks and carrying',Endgame:'Endgame'};
 const slug=n=>norm(n).replace(/[^a-z]+/g,'-'),kall=Object.entries(kbuilds).flatMap(([k,l])=>l.map(b=>[b[0],b[1],b[4],b[2],b[3],k])),blist={s:builds,k:kall};
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’'‘]/g,'');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -27,7 +27,8 @@ const svg=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 // Saved builds stay in this browser. A build is [name, perks, styles, item and add-ons, tip, killer, survivor, id]; the last two only on builds you made or generated
 const bkey=b=>b[7]||(b[5]||'s')+'|'+b[0],okb=b=>Array.isArray(b)&&typeof b[0]=='string'&&Array.isArray(b[1])&&b[1].length>0&&b[1].length<5&&b[1].every(p=>info[p])&&Array.isArray(b[2])&&Array.isArray(b[3])&&b[3].every(x=>gi(x))&&(!b[5]||killers[b[5]])&&(!b[6]||b[6]in sface);
 let mine=[];try{mine=JSON.parse(localStorage.getItem('mybuilds')||'[]').map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(okb)}catch{}
-const keepAll=()=>{try{localStorage.setItem('mybuilds',JSON.stringify(mine));return true}catch{toast('This browser would not save it');return false}};
+const mycount=()=>{$('mylink').innerHTML=`${I.heart}My builds${mine.length?` <b>${mine.length}</b>`:''}`};mycount();
+const keepAll=()=>{mycount();try{localStorage.setItem('mybuilds',JSON.stringify(mine));return true}catch{toast('This browser would not save it');return false}};
 const kept=k=>mine.some(b=>bkey(b)==k),heart=b=>{const k=bkey(b),y=kept(k);return `<button data-save="${esc(k)}" aria-pressed="${y}" aria-label="Save ${esc(b[0])}" title="${y?'Remove from My builds':'Save to My builds'}">${I.heart}</button>`};
 const gone={},byKey=k=>mine.find(b=>bkey(b)==k)||gone[k]||builds.find(b=>bkey(b)==k)||kall.find(b=>bkey(b)==k);
 const keep=(b,k=bkey(b))=>{if(kept(k)){gone[k]=mine.find(x=>bkey(x)==k);mine=mine.filter(x=>bkey(x)!=k);if(keepAll())toast('Removed from My builds')}else{mine=[b,...mine];if(keepAll())toast('Saved to My builds')}
@@ -42,7 +43,7 @@ const kf=n=>`<a class="face" href="#builds/${slug(n)}">${face(n)}<b>${esc(n)}</b
 const sf=n=>`<a class="face sv" href="#builds/${slug(n)}">${sp('surv',sface[n])}<b>${esc(n)}</b></a>`,ownP=n=>perks.filter(p=>info[p][0]==n);
 let limit=36,reel='';
 // One build per killer, newest killer first, then everybody's second build, and so on
-const kmix=Object.keys(kface).reverse().flatMap(k=>kall.filter(b=>b[5]==k).map((b,i)=>[i,b])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let kmix;const kmixed=()=>kmix=Object.keys(kface).reverse().flatMap(k=>kall.filter(b=>b[5]==k).map((b,i)=>[i,b])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);kmixed();
 const trip=(n,l)=>`<div class="trip">${l.map(p=>`<div>${pk(p)}<span><b>${esc(p)}</b><p>${esc(info[p][2])}</p></span></div>`).join('')}</div>`;
 const draw=more=>{if(more!==1)limit=36;const q=norm($('q').value.trim()),kill=side=='k',one=bk||sk,own=one?ownP(one):[],uses=b=>b[1].filter(p=>own.includes(p)).length,all=bk?kall.filter(b=>b[5]==bk):sk?builds.filter(uses).sort((a,b)=>uses(b)-uses(a)):kill?kmix:builds;press('bside',side);
  const l=all.filter(b=>(!cat||b[2].includes(cat))&&(!q||[b[0],b[5]||'',...b[1].map(aka),...b[3]].some(x=>norm(x).includes(q)))),who=one?[]:Object.keys(kill?kface:sface).reverse().filter(n=>norm(n).includes(q));
@@ -448,6 +449,12 @@ const cdraw=()=>{const s=Object.keys(sface),n=s.filter(bsafe).length;$('cb').tex
 // Home
 // Two survivor builds and a killer build that change every day
 let shown=-1;const today=()=>{const n=new Date(),d=Math.floor((n-n.getTimezoneOffset()*6e4)/864e5);if(d==shown)return;shown=d;const P=l=>l.filter(b=>b[2].includes('Meta')),B=P(builds),K=P(kall);$('htop').innerHTML=st([B[d*37%B.length],K[d*131%K.length],B[(d*37+33)%B.length]].map(b=>card(b)))};today();
+// New meta builds arrive in meta.json between site updates: survivor [name, perks, styles, item and add-ons, tip], killer the same plus the
+// killer's name. "retired" lists builds that are no longer meta. Anything that doesn't check out is left alone
+const four=(b,r)=>okb(b)&&b[1].length==4&&new Set(b[1]).size==4&&b[1].every(p=>info[p][1]==r)&&typeof b[4]=='string';
+fetch('meta.json?t='+Date.now(),{cache:'no-store'}).then(q=>q.ok?q.json():0).then(d=>{if(!d)return;const old=new Set(d.retired||[]),set=(l,r,o)=>{const has=new Set(l.map(b=>b[0]+'|'+(b[5]||'')));for(const b of l)if(old.has(b[0])&&b[2].length>1)b[2]=b[2].filter(x=>x!='Meta');
+ const ok=(o||[]).slice(0,120).map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(b=>four(b,r)&&(r=='s'||b[5])&&b[2].every(c=>c in(r=='k'?kcats:cats))&&!has.has(b[0]+'|'+(b[5]||'')));l.unshift(...ok);return ok.length};
+ const n=set(builds,'s',d.survivor)+set(kall,'k',d.killer);if(n||old.size){kmixed();shown=-1;today();draw(1)}}).catch(()=>{});
 $('hsurv').innerHTML=Object.keys(sface).reverse().map(sf).join('');
 $('hkill').innerHTML=Object.keys(kface).reverse().map(kf).join('');
 $('tg').innerHTML=face('The Huntress')+['Lethal Pursuer','Darkness Revealed'].map(pk).join('');
@@ -485,7 +492,7 @@ const underline=()=>{const a=document.querySelector('nav [aria-current]');if(a)$
 let calmdown;
 const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('picker').close();if($('pic').open)$('pic').close();if($('allb').open)$('allb').close();const [h,kn]=location.hash.slice(1).split('/'),was=bk+sk;bk=h=='builds'&&Object.keys(kbuilds).find(k=>slug(k)==kn)||'';sk=h=='builds'&&!bk&&Object.keys(sface).find(k=>slug(k)==kn)||'';if(bk+sk&&bk+sk!=was){side=bk?'k':'s';cat='';$('q').value=''}if(bk+sk!=was)draw();const v=h&&$('v-'+h)?h:'home';if(v=='my-builds')edraw();if(v=='bodyguard')bdraw();if(v=='hardcore')hdraw();if(v=='challenges')cdraw();if(v=='bingo')nopen(kn);else if(room){document.querySelector('.party')?.remove();if(room.s?.p[room.me])toast('You left the bingo game');leave()}if(v=='home')today();
  document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!='v-'+v;x.classList.toggle('in',!x.hidden)});if(v=='bingo'){dealt=1;ndraw()}clearTimeout(calmdown);calmdown=setTimeout(()=>$('v-'+v).classList.remove('in'),1100);
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+(v=='bodyguard'||v=='hardcore'||v=='bingo'?'challenges':v)){a.setAttribute('aria-current','page');$('where').textContent=a.textContent}else a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+(v=='bodyguard'||v=='hardcore'||v=='bingo'?'challenges':v=='my-builds'?'builds':v)){a.setAttribute('aria-current','page');$('where').textContent=a.textContent}else a.removeAttribute('aria-current')});
  $('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);underline();light()};
 ['grid','htop','hkill','hsurv','sreel','mine'].forEach(i=>$(i).classList.add('stag'));
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});

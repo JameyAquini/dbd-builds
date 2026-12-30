@@ -88,6 +88,7 @@ article{display:flex;flex-direction:column;padding:20px;border-radius:var(--r);b
 #perklist h2{margin:30px 0 14px}#perklist h2:first-child{margin-top:6px}
 .by{color:var(--hot);font-size:14px;font-weight:600;text-decoration:none;margin-bottom:4px}.by:hover{text-decoration:underline}
 .kit .letter{width:42px;flex:none}.no{width:42px;height:42px;border:1px dashed var(--up2);border-radius:5px}
+.mylink{min-height:50px;margin-left:auto;padding:0 18px;font-size:16px;text-decoration:none}.mylink .ic{color:var(--hot)}.mylink b{min-width:24px;padding:2px 7px;border-radius:99px;background:var(--bg);font-size:14px;text-align:center}#v-my-builds>.back{display:inline-block;margin-top:22px}#v-my-builds>.back+h1{margin-top:4px}@media(max-width:640px){.mylink{order:-1;width:100%}}
 #khead .bio{border-radius:var(--r);margin:4px 0 20px}#khead .bio>div{position:relative;z-index:1}#khead .bio h2{max-width:none;margin:8px 0 14px}.back{color:var(--ink);font-weight:600}a.face{color:inherit;text-decoration:none}.see{display:inline-block;margin-bottom:24px}
 .faces.big{margin-bottom:26px}@media(min-width:900px){.faces.big{grid-template-columns:repeat(5,1fr)}}
 /* save and share buttons on cards */
