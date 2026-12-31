@@ -220,6 +220,9 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .blist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .mosaic::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 40%,color-mix(in srgb,var(--g,var(--red)) 70%,#fff 8%),#0000 70%);opacity:.9}
 .mosaic .sp{position:absolute;bottom:-4%;left:50%;width:var(--w);transform:translateX(-50%);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+/* soften every edge of a portrait, so no picture shows a straight cut line */
+.mosaic .c1,.mosaic .c2,.mosaic .c3,.mosaic .c4,.mosaic .cx{-webkit-mask-image:linear-gradient(#0000 2%,#000 32%),linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000 2%,#000 32%),linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask-composite:intersect}
+.mosaic .cx{-webkit-mask-image:linear-gradient(#0000,#000 9%),linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(#0000,#000 9%),linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
 .mosaic .c1,.mosaic .c4{--w:52%;bottom:16%;filter:brightness(.34) saturate(.55) drop-shadow(0 8px 14px #000a)}
 .mosaic .c2,.mosaic .c3{--w:58%;bottom:11%;filter:brightness(.5) saturate(.7) drop-shadow(0 8px 14px #000a)}
 .mosaic .c1{left:8%}.mosaic .c2{left:27%}.mosaic .c3{left:73%}.mosaic .c4{left:92%}
