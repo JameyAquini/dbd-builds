@@ -272,3 +272,5 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .lstart{max-width:760px}
 .lstart .lead{margin-top:4px}
 @media(max-width:640px){.wnow b{font-size:40px}.lbig{font-size:96px}.lgrp{grid-template-columns:28px minmax(0,1fr);gap:8px}.lgrp h3{font-size:26px}}
+
+@media(min-width:601px){.hero img{left:auto;right:0;width:min(100%,1180px);-webkit-mask:linear-gradient(90deg,#0000,#000 38%);mask:linear-gradient(90deg,#0000,#000 38%)}}
