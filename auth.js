@@ -5,7 +5,7 @@
 // While they're empty the site uses the built-in name + password login instead.
 const SB_URL = 'https://vggudaftvvzjfqfxyoxd.supabase.co';
 const SB_KEY = 'sb_publishable_TkM7pWuEaOvgROVZfNvUvw_nJUN4Olb';
-const SB_PROVIDERS = ['twitch', 'discord'];
+const SB_PROVIDERS = ['discord'];
 
 (() => {
   const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks'];
@@ -29,7 +29,9 @@ const SB_PROVIDERS = ['twitch', 'discord'];
   const menu = () => box.querySelector('.dmenu');
   const draw = () => {
     if (!who) {
-      box.innerHTML = be.providers
+      box.innerHTML = be.providers?.length == 1
+        ? `<button class="dlog solo ${be.providers[0]}" data-prov="${be.providers[0]}">${ico(be.providers[0])}<span>Sign in</span></button>`
+        : be.providers
         ? `<button class="dlog" data-open aria-expanded="false">${ico('user')}<span>Sign in</span></button>
            <div class="dmenu" hidden><p>Your builds and progress sync across devices.</p>${be.providers.map(p => `<button class="prov ${p}" data-prov="${p}">${ico(p)}Sign in with ${NAMES[p] || p}</button>`).join('')}</div>`
         : `<button class="dlog" data-in>${ico('user')}<span>Log in</span></button>`;

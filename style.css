@@ -308,3 +308,4 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 #acct .prov.twitch svg{color:#a970ff}#acct .prov.discord svg{color:#7984f5}
 .dmenu p b{color:var(--ink)}
 #acct .dmenu .out{margin-top:2px}
+#acct .dlog.solo.discord{background:#5865f2}#acct .dlog.solo.discord:hover{background:#4752c4}
