@@ -309,3 +309,7 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .dmenu p b{color:var(--ink)}
 #acct .dmenu .out{margin-top:2px}
 #acct .dlog.solo.discord{background:#5865f2}#acct .dlog.solo.discord:hover{background:#4752c4}
+/* bingo: Discord pictures keep the player colour as a ring */
+#bn i.pic,#bn .nx span.pic{padding:2px;overflow:hidden}
+#bn i.pic img,#bn .nx span.pic img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.nwho i.pic{padding:0}.nwho i.pic img{display:none}

@@ -45,7 +45,7 @@ const SB_PROVIDERS = ['discord'];
     if (t.closest('[data-open]')) { const m = menu(), b = t.closest('[data-open]'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden) }
     else if (t.closest('[data-prov]')) be.signIn(t.closest('[data-prov]').dataset.prov);
     else if (t.closest('[data-in]')) be.openLogin();
-    else if (t.closest('[data-out]')) { if (timer) await push(); await be.signOut(); who = null; ready = false; note = ''; draw() }
+    else if (t.closest('[data-out]')) { if (timer) await push(); await be.signOut(); who = null; tell(); ready = false; note = ''; draw() }
   };
   document.addEventListener('click', e => { if (!box.contains(e.target) && menu()) menu().hidden = true });
 
@@ -71,7 +71,8 @@ const SB_PROVIDERS = ['discord'];
     }
     if (!cloud || JSON.stringify(cloud.d) != JSON.stringify(local)) await push();
   };
-  const signedIn = async user => { who = user; draw(); try { await sync(await be.load()) } catch (err) { note = 'Couldn’t reach your account just now. Your changes are kept on this device.'; draw(); console.warn(err) } };
+  const tell = () => { window.dbdUser = who ? { name: who.name, pic: who.pic || '' } : null; dispatchEvent(new Event('dbduser')) };
+  const signedIn = async user => { who = user; tell(); draw(); try { await sync(await be.load()) } catch (err) { note = 'Couldn’t reach your account just now. Your changes are kept on this device.'; draw(); console.warn(err) } };
 
   // ---- Backend 1: Supabase with Discord / Twitch -------------------------------------------------------------------
   if (SB_URL && SB_KEY) {
@@ -97,7 +98,7 @@ const SB_PROVIDERS = ['discord'];
           uid = id;
           const m = u.user_metadata || {};
           setTimeout(() => signedIn({ name: m.custom_claims?.global_name || m.full_name || m.nickname || m.name || m.preferred_username || 'Player', pic: m.avatar_url || m.picture || '' }));
-        } else if (!id && uid) { uid = null; who = null; ready = false; draw() }
+        } else if (!id && uid) { uid = null; who = null; tell(); ready = false; draw() }
       });
       await sb.auth.getSession(); // finishes the sign-in when you come back from Discord / Twitch
       if (/[?&](code|error)=/.test(location.search)) { // tidy the address and go back to the page you were on
