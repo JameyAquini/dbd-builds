@@ -611,3 +611,43 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .bphead>.cby{order:2!important;border-left:0!important;padding-left:0!important;font-size:14px;align-self:baseline;gap:6px}
 .bphead>.cby::before{content:"·";color:var(--dim);margin-right:4px}
 .bphead>.cby img,.bphead>.cby b{width:20px!important;height:20px!important;font-size:11px;align-self:center}
+/* bell: header with settings cog, clickable activity items, mute switches */
+.nhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.nhd h3{margin:0!important}
+.nhd .ib{width:34px;height:34px}.nhd .ib .ic{width:18px;height:18px}
+a.nitem.nlink{color:inherit;text-decoration:none;margin:0 -8px;padding:10px 8px;border-radius:8px;transition:background .15s}
+a.nitem.nlink:hover,a.nitem.nlink:focus-visible{background:var(--bg)}
+.nitem .fav{width:36px;height:36px;font-size:16px}.nitem .fav img{width:100%;height:100%;object-fit:cover}
+.nitem .nico{width:36px;height:36px;font-size:17px}
+.nitem p{margin:0 0 2px!important}.nitem .nsub{color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.nwhen{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.nset{display:grid;gap:8px}.nset .nsub{margin:0 0 4px;color:var(--dim);font-size:13px;line-height:1.4}
+.nsets{display:grid;gap:2px;padding-top:6px;border-top:1px solid var(--line)}
+.nsw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px;font-weight:600;color:var(--soft);cursor:pointer}
+.nsw input{position:absolute;opacity:0;pointer-events:none}
+.nsw i{position:relative;width:36px;height:20px;border-radius:999px;background:var(--line);transition:background .2s;flex:none}
+.nsw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.nsw input:checked+i{background:var(--acc)}.nsw input:checked+i::after{transform:translateX(16px);background:#fff}
+.nsw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.nsw.dis{opacity:.45;cursor:default}
+.nbtn.muted{color:var(--dim)}
+/* profile page */
+.uphd{display:flex;align-items:center;gap:20px;margin-top:14px;padding:22px 24px;border-radius:14px;background:var(--card)}
+.upav{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--acc);color:var(--on);font:800 38px var(--show)}
+.upav img{width:100%;height:100%;object-fit:cover}
+.upnm{flex:1;min-width:0}.upnm h1{margin:0;font-size:clamp(30px,4vw,44px);overflow-wrap:anywhere}.upnm h1 small{font:600 16px Barlow,sans-serif;color:var(--dim);text-transform:none}
+.upst{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;color:var(--dim);font-size:15px}
+.upst span{display:flex;align-items:center;gap:6px}.upst b{color:var(--ink)}.upst .ic{width:16px;height:16px}
+.upbtn{flex:none}.upfr{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--up);font-weight:700;color:var(--soft)}
+.uph2{margin:26px 0 14px;font:800 26px var(--show);text-transform:uppercase}
+@media(max-width:640px){.uphd{flex-wrap:wrap;padding:18px}.upav{width:64px;height:64px;font-size:28px}.upbtn{width:100%}.upbtn>*{width:100%;justify-content:center}}
+/* creator names are links now */
+a.cby{color:var(--dim);text-decoration:none}a.cby:hover span{color:var(--ink);text-decoration:underline}
+.uprof{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--up);color:var(--ink);font-weight:700;text-decoration:none}.uprof:hover{background:var(--up2)}.uprof .ic{width:18px;height:18px}
+/* comment replies */
+.bpu{color:var(--ink);font-weight:700;text-decoration:none}.bpu:hover{text-decoration:underline}
+a.bpav{display:block}
+.bprep{background:none;border:0;padding:0;color:var(--dim);font-size:13px;font-weight:600;cursor:pointer}.bprep:hover{color:var(--hot);text-decoration:underline}
+.bpto{margin:0 0 2px!important;color:var(--dim);font-size:13px!important}.bpto a{color:var(--hot);text-decoration:none}.bpto a:hover{text-decoration:underline}
+.bpre{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;color:var(--dim)}.bpre b{color:var(--ink)}.bpre .lnk{margin-left:auto;background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font-size:13px}
+.bplist li.reon>div{outline:1px solid var(--acc)}
+.bpmeta .bprep{margin-left:4px!important}.bplist li>div{padding-right:48px!important}

@@ -8,7 +8,7 @@ const SB_KEY = 'sb_publishable_TkM7pWuEaOvgROVZfNvUvw_nJUN4Olb';
 const SB_PROVIDERS = ['discord'];
 
 (() => {
-  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'friends', 'seen'];
+  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'friends', 'seen', 'notimute'];
   const set0 = Storage.prototype.setItem, del0 = Storage.prototype.removeItem;
   const raw = k => localStorage.getItem(k);
   const stamp = () => +raw('syncstamp') || 0;
@@ -135,8 +135,22 @@ const SB_PROVIDERS = ['discord'];
       // votes: +1, -1, or 0 to clear
       vote: async (id, v) => { const { error } = v ? await sb.from('build_votes').upsert({ build_id: id, user_id: uid, value: v }) : await sb.from('build_votes').delete().eq('build_id', id).eq('user_id', uid); if (error) throw error },
       myVote: async id => { if (!uid) return 0; const { data } = await sb.from('build_votes').select('value').eq('build_id', id).eq('user_id', uid).maybeSingle(); return data?.value || 0 },
-      comments: async id => { const { data, error } = await sb.from('build_comments').select('id,user_id,author,avatar,body,created_at').eq('build_id', id).order('created_at', { ascending: false }).limit(200); if (error) throw error; return data || [] },
-      comment: async (id, body) => { clean(body); const { error } = await sb.from('build_comments').insert({ build_id: id, body }); if (error) throw error },
+      // reply columns come from the latest SQL; without them, comments still load
+      comments: async id => { const q = c => sb.from('build_comments').select(c).eq('build_id', id).order('created_at', { ascending: false }).limit(200); let { data, error } = await q('id,user_id,author,avatar,body,created_at,reply_to,reply_id'); if (error) ({ data, error } = await q('id,user_id,author,avatar,body,created_at')); if (error) throw error; return data || [] },
+      comment: async (id, body, re) => { clean(body); const row = { build_id: id, body }; if (re) { row.reply_to = re.uid; row.reply_id = re.id } const { error } = await sb.from('build_comments').insert(row); if (error) throw error },
+      byUser: async u => { const { data, error } = await sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at').eq('user_id', u).order('score', { ascending: false }).order('created_at', { ascending: false }).limit(60); if (error) throw error; return data || [] },
+      profile: async u => { if (!uid) return null; const { data } = await sb.from('profiles').select('user_id,name,avatar,code').eq('user_id', u).maybeSingle(); return data || null },
+      // what's happened since `ts`: likes/comments on your builds, replies to you, new builds from friends
+      activity: async (ts, mine, friends) => {
+        if (!uid) return {}; const out = { likes: [], coms: [], reps: [], fbs: [] }, safe = async p => { try { const { data, error } = await p; return error ? [] : data || [] } catch { return [] } };
+        const [likes, coms, reps, fbs] = await Promise.all([
+          mine.length ? safe(sb.from('build_votes').select('build_id,user_id,created_at').in('build_id', mine).gt('created_at', ts).neq('user_id', uid).order('created_at', { ascending: false }).limit(40)) : [],
+          mine.length ? safe(sb.from('build_comments').select('id,build_id,user_id,author,avatar,body,created_at').in('build_id', mine).gt('created_at', ts).neq('user_id', uid).order('created_at', { ascending: false }).limit(40)) : [],
+          safe(sb.from('build_comments').select('id,build_id,user_id,author,avatar,body,created_at').eq('reply_to', uid).gt('created_at', ts).neq('user_id', uid).order('created_at', { ascending: false }).limit(40)),
+          friends.length ? safe(sb.from('community_builds').select('id,user_id,author,avatar,name,created_at').in('user_id', friends).gt('created_at', ts).order('created_at', { ascending: false }).limit(30)) : []]);
+        const who = [...new Set(likes.map(l => l.user_id))], names = who.length ? await safe(sb.from('profiles').select('user_id,name,avatar').in('user_id', who)) : [];
+        out.likes = likes.map(l => { const p = names.find(n => n.user_id == l.user_id); return { ...l, author: p?.name || 'Someone', avatar: p?.avatar || '' } });
+        out.coms = coms; out.reps = reps; out.fbs = fbs; return out },
       uncomment: async cid => { const { error } = await sb.from('build_comments').delete().eq('id', cid); if (error) throw error }
     };
     // Friend requests: you send one by code; they accept or decline. Accepted = friends both ways
