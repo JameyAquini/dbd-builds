@@ -685,7 +685,7 @@ document.addEventListener('click',async e=>{const B=$('bell');if(!B||B.hidden)re
  if('nb'in b.dataset){if(nt_open)return nt_close();nt_open=true;nt_draw();nt_load()}
  else if(b.dataset.nok)fact(b.dataset.nok,1);else if(b.dataset.nno)fact(b.dataset.nno,0);
  else if(b.dataset.ncopy)(navigator.clipboard?.writeText(b.dataset.ncopy)||Promise.reject()).then(()=>toast('Code copied'),()=>toast('Your browser blocked copying'));
- else if('ngo'in b.dataset){mtab='friends';nt_close()}});
+ else if('ngo'in b.dataset){e.preventDefault();mtab='friends';nt_close();if(location.hash=='#my-builds'){fdraw(true);mycount()}else location.hash='#my-builds'}});
 addEventListener('keydown',e=>{if(e.key=='Escape')nt_close()});
 addEventListener('dbduser',()=>{nt_load();clearInterval(nt_poll);if(window.dbdUser)nt_poll=setInterval(()=>{if(document.visibilityState=='visible')nt_load()},60000)});
 // Community builds: shared by signed-in players (Supabase tables community_builds + build_likes). Anyone can browse.
