@@ -682,3 +682,7 @@ a.bpav{display:block}
 @media(min-width:1181px){#htop .set{gap:2px!important}}
 #htop .pl{font-size:11.5px!important}@media(min-width:1181px){#htop .set{gap:0!important}}
 #htop .pl{font-size:11.25px!important}
+/* footer sits at the bottom of the window on short pages */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto;width:100%}
+body>header.site,body>footer{flex:none}
