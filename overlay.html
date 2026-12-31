@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DBD build overlay</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&display=swap">
+<style>
+/* Transparent page for OBS: only the card is drawn */
+html,body{margin:0;background:transparent;overflow:hidden}
+body{font:600 16px/1.2 Barlow,"Segoe UI",sans-serif;color:#f3f3f4;padding:12px}
+.sp{display:block;aspect-ratio:1;background-repeat:no-repeat}
+.letter{display:grid;place-items:center;aspect-ratio:1;background:#27272b;color:#a9a9b0;font-weight:700}
+.card{display:inline-flex;gap:14px;padding:12px;border-radius:14px;background:rgba(12,12,15,var(--o,.82));border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.45);transform-origin:0 0;scale:var(--z,1)}
+.who{position:relative;width:118px;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#33343c,#08080a);flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.who .sp{position:absolute;inset:0 0 auto;width:100%}
+.who b{position:relative;padding:28px 6px 8px;font:800 18px/1 "Barlow Condensed",sans-serif;overflow-wrap:anywhere;text-transform:uppercase;text-align:center;background:linear-gradient(#0000,#000c 45%)}
+.side{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.adds{display:flex;gap:8px}
+.oadd{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:8px;background:rgba(255,255,255,.06);font-size:13px;max-width:190px}
+.oadd .sp,.oadd .letter{width:34px;flex:none;border-radius:5px;background-color:#27272b}
+.oadd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.perks{display:flex;gap:6px}
+.operk{width:92px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.operk .sp{width:84px}
+.operk span{font-size:13px;line-height:1.15;min-height:2.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spinning span,.spinning b{color:#ff5a52}
+.land{animation:land .5s cubic-bezier(.25,1.5,.45,1)}@keyframes land{0%{scale:1.12;filter:brightness(1.6)}}
+/* stacked layout for the side of the screen */
+.stack .card{flex-direction:column;width:240px}
+.stack .who{width:100%;height:150px}.stack .who .sp{width:62%;left:19%;inset:0 auto auto 19%}
+.stack .adds{flex-direction:column}.stack .oadd{max-width:none}
+.stack .perks{display:grid;grid-template-columns:1fr 1fr;gap:8px 4px}.stack .operk{width:auto}
+.nonames .operk span,.nonames .oadd span{display:none}.nonames .oadd{padding:4px}.nonames .operk{width:84px}
+.wait{display:inline-block;padding:8px 12px;border-radius:8px;background:rgba(12,12,15,.7);color:#a9a9b0;font-size:14px}
+</style></head>
+<body><div id="ov"><span class="wait">Waiting for the generator. Open the Generator page on the site.</span></div>
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="overlay.js"></script>
+</body></html>
