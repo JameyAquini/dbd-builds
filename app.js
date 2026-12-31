@@ -484,7 +484,8 @@ const hide=()=>{$('tip').hidden=true;pinned=0;cur=null};
 const tip=(b,pin)=>{clearTimeout(away);const p=b.dataset.p,n=info[p]?blist[info[p][1]].filter(x=>x[1].includes(p)).length:0;const g=gown[b.dataset.a];if(!info[p]&&!g)return;pinned=pin;cur=b;const t=$('tip');($('who').open?$('who'):document.body).append(t);
  t.innerHTML=g?`<b>${esc(g[0][0])}</b><small>${rare[g[0][1]]} · ${esc(g[1])}</small><p>${esc(g[0][3])}</p>`:`<b>${esc(p)}</b><small>${esc(info[p][0])} · ${info[p][1]=='k'?'Killer':'Survivor'}</small><p>${esc(info[p][2])}</p>${was(p)[0]?`<p class="dim">Also known as ${esc(was(p)[0])}</p>`:''}${n?`<button class="go" data-go="${esc(p)}">See ${n} build${n==1?'':'s'}</button>`:''}`;t.hidden=false;
  const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,r.bottom+h+10<innerHeight?r.bottom+8:r.top-h-8)+'px'};
-const at=e=>e.target.closest?.('button[data-p],button[data-a]');
+// No perk info pop-ups on the challenge pages
+const at=e=>{const b=e.target.closest?.('button[data-p],button[data-a]');return b&&!['challenges','bodyguard','hardcore','bingo','streaks','adept','alphabet'].includes(location.hash.slice(1).split('/')[0])?b:null};
 document.addEventListener('pointerover',e=>{if(e.pointerType=='touch')return;const b=at(e);if(b){if(b!=cur)tip(b,0)}else if(e.target.closest('#tip'))clearTimeout(away);else if(cur&&!pinned){clearTimeout(away);away=setTimeout(hide,180)}});
 document.addEventListener('focusin',e=>{const b=at(e);if(b&&b.matches(':focus-visible'))tip(b,0)});
 document.addEventListener('click',e=>{const g=e.target.dataset?.go,b=at(e),w=e.target.closest('[data-who]');if(g){hide();pick(g)}else if(w){hide();open(w.dataset.who)}else if(b)tip(b,1);else if(!e.target.closest('#tip'))hide()});
