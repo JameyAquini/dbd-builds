@@ -346,7 +346,7 @@ try{const o=JSON.parse(localStorage.getItem('bingo')||'null');if(o)for(const r o
 const nkeep=()=>{try{localStorage.setItem('bingo',JSON.stringify(bn))}catch{toast('This browser won’t keep your card')}},won5=b=>blines.filter(l=>l.every(i=>b.t.includes(i)));
 // Playing together. The room lives in our own Firebase database, scrambled with a key made from the room code. Everyone also keeps
 // a full copy, and copies can be merged in any order
-const online=true,site='https://jameyaquini.github.io/dbd-builds/#bingo',seats=4;
+const online=true,site='https://dbdbuilds.pages.dev/#bingo',seats=4;
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join(''),isId=(x,n)=>typeof x=='string'&&x.length==n&&/^[A-Z2-9]+$/.test(x),tidy=n=>String(n).replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').trim().slice(0,14);
 // People the host removed can't come straight back with the same code
 const kicked=()=>{try{const l=JSON.parse(localStorage.getItem('bingokicked')||'[]');return Array.isArray(l)?l:[]}catch{return[]}};let kick='',peek=0,slow=false,why='',room=null,ask='',joinCode='',link='off',here=[],myName='';
