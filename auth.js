@@ -93,7 +93,7 @@ const SB_PROVIDERS = ['discord'];
         for (let t = 0; t < 4; t++) {
           const code = myCode || [...crypto.getRandomValues(new Uint8Array(6))].map(x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
           const { error } = await sb.from('profiles').upsert({ user_id: uid, code, name: who.name, avatar: who.pic || '', builds: b, updated_at: new Date().toISOString() });
-          if (!error) { if (myCode != code) { myCode = code; tell() } return }
+          if (!error) { myCode = code; if (window.dbdUser?.code != code) tell(); return }
           if (error.code != '23505' || myCode) { console.warn('profile save failed', error.message); return }
         }
       }
