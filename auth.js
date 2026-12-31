@@ -126,7 +126,6 @@ const SB_PROVIDERS = ['discord'];
         r = sort == 'new' ? r.order('created_at', { ascending: false }) : r.order('score', { ascending: false }).order('created_at', { ascending: false });
         const { data, error } = await r.range(from, from + size - 1); if (error) throw error; return data || [];
       },
-      byUser: async u => { const { data, error } = await sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at').eq('user_id', u).order('score', { ascending: false }).limit(7); if (error) throw error; return data || [] },
       get: async id => { const { data, error } = await sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at').eq('id', id).maybeSingle(); if (error) throw error; return data },
       me: () => uid,
       share: async b => { clean(b[0], b[4]); const { data, error } = await sb.from('community_builds').insert(row(b)).select('id').single(); if (error) throw error; return data.id },

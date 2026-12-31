@@ -552,3 +552,13 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .bpm .cstat{min-width:38px;justify-content:flex-end}
 /* "More from" stretches so its bottom lines up with the comments box */
 @media(min-width:1001px){.bpwrap{align-items:stretch}.bpleft{display:flex;flex-direction:column}.bpleft>.bpmore{flex:1}}
+
+/* comments box ends level with the build card; the list scrolls inside it */
+@media(min-width:1001px){
+ .bpwrap{align-items:stretch}
+ .bpwrap>.bpcom{height:0;min-height:calc(100% - 33px);overflow:hidden;display:flex;flex-direction:column}
+ .bpwrap>.bpcom .bplist{flex:1;min-height:0;max-height:none!important;overflow-y:auto}
+ .bpwrap>.bpcom .bpform{grid-template-columns:1fr auto;align-items:end}
+ .bpwrap>.bpcom .bpform textarea{min-height:46px;height:46px}
+ .bpwrap>.bpcom .bpform .go{min-height:46px}
+}
