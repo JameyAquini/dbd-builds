@@ -610,7 +610,7 @@ const tart=()=>{const who=n=>n in kface?face(n):n in sface?sp('surv',sface[n]):'
  const dw='Dwight Fairfield';$('art-ad').innerHTML=`<span class="aperks">${own3(dw).map(pk).join('')}</span>`+crowd([dw,'Jake Park','Nea Karlsson','The Wraith','The Trapper']);
  $('art-al').innerHTML=`<span class="ltr">A<span>B</span>C</span>`+crowd([abc[1],abc[0],abc[2],abc[3],abc[4]])};
 // Friends: add a friend by their code to see the builds they've saved. Needs Discord sign-in (profiles live in Supabase)
-let mtab='all',fbuilds=[],flist=[],fbusy=false,fcodes=[];
+let mtab='all',fbuilds=[],flist=[],fbusy=false,fcodes=[],fretry=0;
 try{fcodes=JSON.parse(localStorage.getItem('friends')||'[]').filter(c=>/^[A-Z2-9]{6}$/.test(c))}catch{}
 const fkeep=()=>{try{localStorage.setItem('friends',JSON.stringify(fcodes))}catch{}};
 const fclean=r=>({code:r.code,name:String(r.name||'Player').slice(0,40),pic:okPic(r.avatar)?r.avatar:'',builds:(Array.isArray(r.builds)?r.builds:[]).slice(0,200).map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(okb)});
@@ -620,8 +620,8 @@ const fdraw=async reload=>{press('mtab',mtab);$('fr').hidden=mtab!='friends';$('
  const u=window.dbdUser;
  if(!window.dbdFriends||!u){$('fr').innerHTML=`<div class="none">Sign in with Discord to get your friend code and see the builds your friends have saved.</div>`;return}
  if(reload&&!fbusy){fbusy=true;$('fr').innerHTML='<div class="none">Loading your friends…</div>';try{await fget()}catch(e){fbusy=false;$('fr').innerHTML=`<div class="none">Couldn’t load your friends just now. Try again in a moment.</div>`;return}fbusy=false}
- const missing=fcodes.filter(c=>!flist.some(f=>f.code==c));
- $('fr').innerHTML=`<div class="fhead"><div class="fme"><span>Your friend code</span><button class="fcode" data-fcopy title="Copy">${u.code?esc(u.code):'…'}</button><small>Send it to friends so they can add you.</small></div>
+ if(!u.code&&reload&&window.dbdProfile&&!fretry){fretry=1;window.dbdProfile()}const missing=fcodes.filter(c=>!flist.some(f=>f.code==c));
+ $('fr').innerHTML=`<div class="fhead"><div class="fme"><span>Your friend code</span><button class="fcode" data-fcopy title="Copy">${u.code?esc(u.code):'…'}</button><small>${u.code?'Send it to friends so they can add you.':window.dbdProfileErr?`Couldn’t get your code: ${esc(String(window.dbdProfileErr).slice(0,120))}`:'Getting your code…'}</small></div>
   <form class="fadd" id="fadd"><label for="fin">Add a friend</label><div><input id="fin" maxlength="6" placeholder="Their code" autocomplete="off" spellcheck="false"><button class="go">Add</button></div></form></div>
   ${flist.length?flist.map(f=>`<section class="fsec"><header><span class="fav">${fpic(f)}</span><h2>${esc(f.name)}</h2><small>${f.builds.length} build${f.builds.length==1?'':'s'}</small><button class="sm" data-fx="${f.code}">Remove</button></header>
    <div class="grid">${f.builds.length?st(f.builds.map(b=>card(b))):'<div class="none">No saved builds yet.</div>'}</div></section>`).join(''):`<div class="none">No friends added yet. Ask a friend for their code and add it above.</div>`}

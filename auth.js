@@ -89,12 +89,13 @@ const SB_PROVIDERS = ['discord'];
       // Your public profile for friends: a friend code, your Discord name and picture, and your saved builds
       after: async () => {
         if (!uid || !who) return; let b = []; try { b = JSON.parse(raw('mybuilds') || '[]') } catch { }
-        if (!myCode) { const { data } = await sb.from('profiles').select('code').eq('user_id', uid).maybeSingle(); myCode = data?.code || '' }
+        window.dbdProfileErr = '';
+        if (!myCode) { const { data, error } = await sb.from('profiles').select('code').eq('user_id', uid).maybeSingle(); if (error) { window.dbdProfileErr = error.message || error.code; tell(); return } myCode = data?.code || '' }
         for (let t = 0; t < 4; t++) {
           const code = myCode || [...crypto.getRandomValues(new Uint8Array(6))].map(x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
           const { error } = await sb.from('profiles').upsert({ user_id: uid, code, name: who.name, avatar: who.pic || '', builds: b, updated_at: new Date().toISOString() });
           if (!error) { myCode = code; if (window.dbdUser?.code != code) tell(); return }
-          if (error.code != '23505' || myCode) { console.warn('profile save failed', error.message); return }
+          if (error.code != '23505' || myCode) { console.warn('profile save failed', error.message); window.dbdProfileErr = error.message || error.code; tell(); return }
         }
       }
     };
@@ -116,6 +117,7 @@ const SB_PROVIDERS = ['discord'];
       like: async (id, on) => { const { error } = on ? await sb.from('build_likes').insert({ build_id: id }) : await sb.from('build_likes').delete().eq('build_id', id).eq('user_id', uid); if (error && error.code != '23505') throw error },
       liked: async ids => { if (!uid || !ids.length) return []; const { data } = await sb.from('build_likes').select('build_id').eq('user_id', uid).in('build_id', ids); return (data || []).map(x => x.build_id) }
     };
+    window.dbdProfile = () => be.after();
     window.dbdFriends = async codes => { if (!sb || !codes.length) return []; const { data, error } = await sb.from('profiles').select('code,name,avatar,builds,updated_at').in('code', codes); if (error) throw error; return data || [] };
     draw();
     const s = document.createElement('script');
