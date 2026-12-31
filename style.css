@@ -699,3 +699,11 @@ body>header.site,body>footer{flex:none}
 #acct .dacct .out{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;margin:0;padding:12px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--soft);font-weight:700;font-size:15px}
 #acct .dacct .out:hover{background:var(--up);color:var(--hot)}#acct .dacct .out .ic{width:18px;height:18px}
 @media(max-width:420px){#acct .dacct{width:calc(100vw - 24px)}}
+/* Builds toolbar: everything on one line on wider screens, Community builds the same height as the rest */
+@media(min-width:641px){
+ #v-builds .tools{flex-wrap:nowrap}
+ #v-builds .tools .find{flex:1 1 220px;min-width:0}
+ #v-builds .tools select{flex:0 1 auto;min-width:0;max-width:240px}
+ #v-builds .tools .seg{flex:none}
+}
+.mylink{min-height:46px;height:46px;flex:none;white-space:nowrap}
