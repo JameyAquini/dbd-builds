@@ -568,3 +568,4 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
  .bpcard h3{font-size:30px}
  .bplist{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px!important}
 }
+.bplist{grid-template-columns:1fr!important}
