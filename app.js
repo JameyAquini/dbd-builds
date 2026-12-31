@@ -38,7 +38,7 @@ const mdraw=()=>{const of=v=>mine.filter(b=>!v||(v=='k')==!!b[5]),l=of(mside);$(
  $('mine').innerHTML=st(l.map(b=>card(b,'','mine')))||`<div class="none">${mine.length?'Nothing saved here yet.':'No builds yet. Make your own, or press the heart on any build to keep it here.'}</div>`};
 // Builds
 let side='s',cat='',bk='',sk='';
-const card=(b,q,solo)=>{const [n,ps,,k,tip,who]=b,my=solo=='mine',oth=solo=='others',kc=!!who,g=k.map(x=>gi(x,kc?killers[who]:gear));return `<article>${my?'':`<div class="keep">${heart(b)}<button data-pic="${esc(bkey(b))}" aria-label="Share ${esc(n)} as a picture" title="Share as a picture">${I.pic}</button></div>`}${who&&(!solo||my||oth)?`<a class="by" href="#builds/${slug(who)}">${esc(who)}</a>`:''}${!who&&(my||oth)?`<span class="by sv">Survivor</span>`:''}<h3>${esc(n)}</h3><p class="meta">${esc(tip)}</p><div class="set">${ps.map(p=>`<button data-p="${esc(p)}"${q&&norm(aka(p)).includes(q)?' class="hit"':''}>${pk(p)}${esc(p.split(' / ')[0].replace('Scourge Hook: ','').replace('Thanato','Thanato\u00ad'))}</button>`).join('')}</div><div class="kit">${g.length?g.map(adb).join(''):'<i class="no"></i>'.repeat(3)}<p>${kc?`<b>Add-ons</b>${k.map(esc).join(', ')||'Any will do'}`:g.length?`<b>${esc(k[0])}</b>${k.slice(1).map(esc).join(', ')||'No add-ons'}`:'<b>No item</b>Any will do'}</p></div>${my?`<div class="mbtns">${cmCan(b)?`<button class="sm vis" data-vis="${esc(bkey(b))}" aria-pressed="${cmpub.has(bkey(b))}" title="${cmpub.has(bkey(b))?'Everyone can see this in Community builds':'Only you can see this'}">${cmpub.has(bkey(b))?'● Public':'○ Private'}</button>`:''}<button class="sm" data-edit="${esc(bkey(b))}">${I.pen}Edit</button><button class="sm" data-pic="${esc(bkey(b))}">${I.pic}Share</button><button class="sm" data-drop="${esc(bkey(b))}">${I.bin}Remove</button></div>`:''}</article>`};
+const card=(b,q,solo)=>{const [n,ps,,k,tip,who]=b,my=solo=='mine',oth=solo=='others',kc=!!who,g=k.map(x=>gi(x,kc?killers[who]:gear));return `<article>${my?'':`<div class="keep">${heart(b)}<button data-pic="${esc(bkey(b))}" aria-label="Share ${esc(n)} as a picture" title="Share as a picture">${I.pic}</button></div>`}${who&&(!solo||my||oth)?`<a class="by" href="#builds/${slug(who)}">${esc(who)}</a>`:''}${!who&&(my||oth)?`<span class="by sv">Survivor</span>`:''}<h3>${esc(n)}</h3><p class="meta">${esc(tip)}</p><div class="set">${ps.map(p=>`<button data-p="${esc(p)}"${q&&norm(aka(p)).includes(q)?' class="hit"':''}>${pk(p)}${esc(p.split(' / ')[0].replace('Scourge Hook: ','').replace('Thanato','Thanato\u00ad'))}</button>`).join('')}</div><div class="kit">${g.length?g.map(adb).join(''):'<i class="no"></i>'.repeat(3)}<p>${kc?`<b>Add-ons</b>${k.map(esc).join(', ')||'Any will do'}`:g.length?`<b>${esc(k[0])}</b>${k.slice(1).map(esc).join(', ')||'No add-ons'}`:'<b>No item</b>Any will do'}</p></div>${my?`<div class="mbtns">${cmpub.has(bkey(b))?`<a class="sm" href="#b/${cmpub.get(bkey(b))}">Open page</a>`:''}${cmCan(b)?`<button class="sm vis" data-vis="${esc(bkey(b))}" aria-pressed="${cmpub.has(bkey(b))}" title="${cmpub.has(bkey(b))?'Everyone can see this in Community builds':'Only you can see this'}">${cmpub.has(bkey(b))?'● Public':'○ Private'}</button>`:''}<button class="sm" data-edit="${esc(bkey(b))}">${I.pen}Edit</button><button class="sm" data-pic="${esc(bkey(b))}">${I.pic}Share</button><button class="sm" data-drop="${esc(bkey(b))}">${I.bin}Remove</button></div>`:''}</article>`};
 const kf=n=>`<a class="face" href="#builds/${slug(n)}">${face(n)}<b>${esc(n)}</b></a>`;
 const sf=n=>`<a class="face sv" href="#builds/${slug(n)}">${sp('surv',sface[n])}<b>${esc(n)}</b></a>`,ownP=n=>perks.filter(p=>info[p][0]==n);
 let limit=36,reel='';
@@ -102,7 +102,7 @@ const clist=()=>{const q=$('cq').value.trim().toLowerCase(),all=live(),l=all.fil
  $('codelist').innerHTML=[['Limited time',c=>c[2]],['No end date',c=>!c[2]&&!flag(c)],['Pride flags',c=>!c[2]&&flag(c)]].map(([t,f])=>[t,l.filter(f)]).filter(x=>x[1].length).map(([t,x])=>`<h2>${t}<small>${x.length}</small></h2><div class="codes">${x.map(crow).join('')}</div>`).join('')||`<div class="none">${codes.length?'No codes match that search.':codeState}</div>`;
  $('tc').textContent=codes.length?`${live().length} active codes for charms, banners and Bloodpoints.`:'Active codes for charms, banners and Bloodpoints.'};
 $('cq').oninput=clist;
-fetch('codes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(l=>{codes=l.filter(c=>Array.isArray(c)&&/^[A-Z0-9]{2,30}$/.test(c[0])&&typeof c[1]=='string'&&/^(\d{4}-\d\d-\d\d)?$/.test(c[2]||''));clist()}).catch(()=>{codeState='The codes couldn’t load. Refresh the page to try again.';clist()});
+fetch('codes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(l=>{codes=l.filter(c=>Array.isArray(c)&&/^[A-Z0-9]{2,30}$/.test(c[0])&&typeof c[1]=='string'&&/^(\d{4}-\d\d-\d\d)?$/.test(c[2]||''));clist();window.nsoon?.()}).catch(()=>{codeState='The codes couldn’t load. Refresh the page to try again.';clist()});
 $('codelist').onclick=async e=>{const b=e.target.closest('[data-code]');if(!b)return;const c=b.dataset.code;try{await navigator.clipboard.writeText(c);b.classList.add('ok');b.lastElementChild.outerHTML=I.tick;setTimeout(()=>{b.classList.remove('ok');b.lastElementChild.outerHTML=I.copy},1800);toast(c+' copied')}catch{toast('Copy failed. The code is '+c)}};
 let tm;const toast=(m,undo)=>{$('toast').textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();$('toast').className=''};$('toast').append(b)}$('toast').className='on';clearTimeout(tm);tm=setTimeout(()=>$('toast').className='',undo?7000:2400)};
 // Generator. Slots: c survivor, m killer or item, a0-a1 add-ons, p0-p3 perks
@@ -501,7 +501,10 @@ const tip=(b,pin)=>{clearTimeout(away);const p=b.dataset.p,n=info[p]?blist[info[
  const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,r.bottom+h+10<innerHeight?r.bottom+8:r.top-h-8)+'px'};
 // No perk info pop-ups on the challenge pages
 const at=e=>{const b=e.target.closest?.('button[data-p],button[data-a]');return b&&!['challenges','bodyguard','hardcore','bingo','streaks','adept','alphabet'].includes(location.hash.slice(1).split('/')[0])?b:null};
-document.addEventListener('pointerover',e=>{if(e.pointerType=='touch')return;const b=at(e);if(b){if(b!=cur)tip(b,0)}else if(e.target.closest('#tip'))clearTimeout(away);else if(cur&&!pinned){clearTimeout(away);away=setTimeout(hide,180)}});
+// Hover only counts while the pointer is on the icon itself: inside the diamond for perks, the square for add-ons. Leaving it hides the info at once
+const onIcon=(b,x,y)=>{const i=b.querySelector('.sp,.letter');if(!i)return true;const r=i.getBoundingClientRect(),dx=Math.abs(x-(r.left+r.width/2))/(r.width/2),dy=Math.abs(y-(r.top+r.height/2))/(r.height/2);return b.dataset.p?dx+dy<=.9:dx<=1&&dy<=1};
+let hv=0;document.addEventListener('pointermove',e=>{if(e.pointerType=='touch'||hv)return;hv=requestAnimationFrame(()=>{hv=0;const b=at(e),on=b&&onIcon(b,e.clientX,e.clientY);if(on){if(b!=cur)tip(b,0)}else if(cur&&!pinned)hide()})},{passive:true});
+document.addEventListener('pointerleave',()=>{if(cur&&!pinned)hide()});
 document.addEventListener('focusin',e=>{const b=at(e);if(b&&b.matches(':focus-visible'))tip(b,0)});
 document.addEventListener('click',e=>{const g=e.target.dataset?.go,b=at(e),w=e.target.closest('[data-who]');if(g){hide();pick(g)}else if(w){hide();open(w.dataset.who)}else if(b)tip(b,1);else if(!e.target.closest('#tip'))hide()});
 addEventListener('keydown',e=>{if(e.key=='Escape')hide()});addEventListener('scroll',()=>{if(cur)hide()},{passive:true});
@@ -609,47 +612,83 @@ const tart=()=>{const who=n=>n in kface?face(n):n in sface?sp('surv',sface[n]):'
  $('art-ws').classList.add('hunt');$('art-ws').innerHTML=crowd(['The Ghost Face','The Oni','The Nurse','The Shape','The Pig']);
  const dw='Dwight Fairfield';$('art-ad').innerHTML=`<span class="aperks">${own3(dw).map(pk).join('')}</span>`+crowd([dw,'Jake Park','Nea Karlsson','The Wraith','The Trapper']);
  $('art-al').innerHTML=`<span class="ltr">A<span>B</span>C</span>`+crowd([abc[1],abc[0],abc[2],abc[3],abc[4]])};
-// Friends: add a friend by their code to see the builds they've saved. Needs Discord sign-in (profiles live in Supabase)
-let mtab='all',fbuilds=[],flist=[],fbusy=false,fcodes=[],fretry=0,fsel='';
+// Friends work by request: add someone's code and they get a request to accept or decline. Needs Discord sign-in
+let mtab='all',fbuilds=[],flist=[],fbusy=false,fcodes=[],fretry=0,fsel='',frows=[];
 try{fcodes=JSON.parse(localStorage.getItem('friends')||'[]').filter(c=>/^[A-Z2-9]{6}$/.test(c))}catch{}
 const fkeep=()=>{try{localStorage.setItem('friends',JSON.stringify(fcodes))}catch{}};
-const fclean=r=>({code:r.code,name:String(r.name||'Player').slice(0,40),pic:okPic(r.avatar)?r.avatar:'',builds:(Array.isArray(r.builds)?r.builds:[]).slice(0,200).map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(b=>okb(b)&&/^[mg]\|/.test(bkey(b)))});
-const fget=async()=>{if(!window.dbdFriends||!fcodes.length){flist=[];fbuilds=[];return}const rows=await dbdFriends(fcodes);flist=fcodes.map(c=>rows.find(r=>r.code==c)).filter(Boolean).map(fclean);fbuilds=flist.flatMap(f=>f.builds)};
+const fclean=r=>({uid:r.user_id,code:r.code,name:String(r.name||'Player').slice(0,40),pic:okPic(r.avatar)?r.avatar:'',builds:(Array.isArray(r.builds)?r.builds:[]).slice(0,200).map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(b=>okb(b)&&/^[mg]\|/.test(bkey(b)))});
+const fget=async()=>{if(!window.dbdFr){flist=[];fbuilds=[];return}
+ if(fcodes.length){for(const c of fcodes){try{await dbdFr.request(c)}catch{}}fcodes=[];fkeep()} // codes added before requests existed become requests
+ frows=await dbdFr.all();const ps=await dbdFr.profiles([...new Set(frows.map(r=>r.other))]);
+ flist=frows.map(r=>{const p=ps.find(x=>x.user_id==r.other);return p?{...fclean(p),status:r.status,mine:r.mine}:null}).filter(Boolean);
+ fbuilds=flist.filter(f=>f.status=='accepted').flatMap(f=>f.builds);window.nsoon?.()};
 const fpic=f=>f.pic?`<img src="${esc(f.pic)}" alt="" referrerpolicy="no-referrer">`:`<b>${esc([...f.name][0].toUpperCase())}</b>`;
 const fdraw=async reload=>{press('mtab',mtab);$('fr').hidden=mtab!='friends';$('cmpane').hidden=mtab!='all';if(mtab=='all'){$('mlist').hidden=$('maker').hidden=true;return cmload(reload)}if(mtab!='friends'){$('mlist').hidden=!!ed;$('maker').hidden=!ed;if(reload&&window.dbdUser){await cmMine();if(mtab=='mine'&&!ed)mdraw()}return}$('mlist').hidden=$('maker').hidden=true;
  const u=window.dbdUser;
- if(!window.dbdFriends||!u){$('fr').innerHTML=`<div class="none">Sign in with Discord to get your friend code and see the builds your friends have saved.</div>`;return}
- if(reload&&!fbusy){fbusy=true;$('fr').innerHTML='<div class="none">Loading your friends…</div>';try{await fget()}catch(e){fbusy=false;$('fr').innerHTML=`<div class="none">Couldn’t load your friends just now. Try again in a moment.</div>`;return}fbusy=false}
- if(!u.code&&reload&&window.dbdProfile&&!fretry){fretry=1;window.dbdProfile()}const missing=fcodes.filter(c=>!flist.some(f=>f.code==c));if(!flist.some(f=>f.code==fsel))fsel=flist[0]?.code||'';const cur=flist.find(f=>f.code==fsel);
+ if(!window.dbdFr||!u){$('fr').innerHTML=`<div class="none">Sign in with Discord to get your friend code and see the builds your friends have made.</div>`;return}
+ if(reload&&!fbusy){fbusy=true;if(!flist.length)$('fr').innerHTML='<div class="none">Loading your friends…</div>';try{await fget()}catch(e){fbusy=false;console.warn(e);$('fr').innerHTML=`<div class="none">${/friend_requests/.test(e?.message||'')?'Friends need the latest SQL in Supabase.':cmErr(e)}</div>`;return}fbusy=false}
+ if(!u.code&&reload&&window.dbdProfile&&!fretry){fretry=1;window.dbdProfile()}
+ const friends=flist.filter(f=>f.status=='accepted'),inc=flist.filter(f=>f.status=='pending'&&!f.mine),out=flist.filter(f=>f.status=='pending'&&f.mine);
+ if(!friends.some(f=>f.uid==fsel))fsel=friends[0]?.uid||'';const cur=friends.find(f=>f.uid==fsel);
+ const row=(f,extra)=>`<div class="fitem${extra?' fpend':''}"${extra?'':` role="button" tabindex="0" data-fsel="${f.uid}" aria-pressed="${f.uid==fsel}"`}><span class="fav">${fpic(f)}</span><span class="fnm"><b>${esc(f.name)}</b><small>${extra||`${f.builds.length} build${f.builds.length==1?'':'s'}`}</small></span></div>`;
  $('fr').innerHTML=`<div class="fwrap"><aside class="fside">
   <div class="fme"><span>Your friend code</span><button class="fcode" data-fcopy title="Copy">${u.code?esc(u.code):'…'}</button><small>${u.code?'Tap to copy, then send it to friends.':window.dbdProfileErr?`Couldn’t get your code: ${esc(String(window.dbdProfileErr).slice(0,120))}`:'Getting your code…'}</small></div>
-  <form class="fadd" id="fadd"><label for="fin">Add a friend</label><div><input id="fin" maxlength="6" placeholder="Their code" autocomplete="off" spellcheck="false"><button class="go">Add</button></div></form>
-  <div class="flist" role="list">${flist.map(f=>`<button role="listitem" class="fitem" data-fsel="${f.code}" aria-pressed="${f.code==fsel}"><span class="fav">${fpic(f)}</span><span class="fnm"><b>${esc(f.name)}</b><small>${f.builds.length} build${f.builds.length==1?'':'s'}</small></span></button>`).join('')||'<p class="fnone">No friends yet.</p>'}</div>
-  ${missing.length?`<p class="fmiss">Couldn’t find ${missing.map(c=>`<span>${c} <button class="lnk" data-fx="${c}">remove</button></span>`).join(' ')}</p>`:''}
- </aside><div class="fmain">${cur?`<header class="fhd"><span class="fav big">${fpic(cur)}</span><div><h2>${esc(cur.name)}</h2><small>${cur.builds.length} build${cur.builds.length==1?'':'s'} they made</small></div><button class="sm" data-fx="${cur.code}">Remove friend</button></header>
+  <form class="fadd" id="fadd"><label for="fin">Add a friend</label><div><input id="fin" maxlength="6" placeholder="Their code" autocomplete="off" spellcheck="false"><button class="go">Send</button></div></form>
+  ${inc.length?`<div class="fgrp"><h3>Requests</h3>${inc.map(f=>`<div class="freq">${row(f,'Wants to be friends')}<div class="fbtn"><button class="go" data-fok="${f.uid}">Accept</button><button class="sm" data-fx="${f.uid}">Decline</button></div></div>`).join('')}</div>`:''}
+  <div class="fgrp"><h3>Friends <small>${friends.length}</small></h3><div class="flist">${friends.map(f=>row(f)).join('')||'<p class="fnone">No friends yet.</p>'}</div></div>
+  ${out.length?`<div class="fgrp"><h3>Sent</h3>${out.map(f=>`<div class="freq">${row(f,'Waiting for them to accept')}<div class="fbtn"><button class="sm" data-fx="${f.uid}">Cancel</button></div></div>`).join('')}</div>`:''}
+ </aside><div class="fmain">${cur?`<header class="fhd"><span class="fav big">${fpic(cur)}</span><div><h2>${esc(cur.name)}</h2><small>${cur.builds.length} build${cur.builds.length==1?'':'s'} they made</small></div><button class="sm" data-fx="${cur.uid}" data-fxname="${esc(cur.name)}">Remove friend</button></header>
   <div class="grid">${cur.builds.length?st(cur.builds.map(b=>card(b,'','others'))):`<div class="none">${esc(cur.name)} hasn’t made any builds yet.</div>`}</div>`
-  :`<div class="none fempty"><b>Add your friends</b>Ask a friend for their code and type it in on the left. Their builds show up here.</div>`}</div></div>`};
+  :`<div class="none fempty"><b>Add your friends</b>Type a friend’s code on the left to send them a request. Once they accept, their builds show up here.</div>`}</div></div>`};
 $('mtab').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v&&v!=mtab){mtab=v;history.replaceState(null,'',v=='all'?'#community':'#my-builds');if(v=='mine')edraw();fdraw(true);mycount()}};
+const fmsg={nocode:'No one has that code',self:'That’s your own code',already:'You’re already friends',sent:'You’ve already sent them a request',accepted:'You’re now friends',requested:'Friend request sent'};
 $('fr').addEventListener('submit',async e=>{e.preventDefault();const c=$('fin').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
- if(!/^[A-Z2-9]{6}$/.test(c))return toast('Friend codes are 6 letters and numbers');if(c==window.dbdUser?.code)return toast('That’s your own code');if(fcodes.includes(c))return toast('Already added');
- try{const r=await dbdFriends([c]);if(!r.length)return toast('No one has that code')}catch{return toast('Couldn’t check that code. Try again.')}
- fcodes=[...fcodes,c];fsel=c;fkeep();toast('Friend added');fdraw(true)});
-$('fr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fsel){fsel=b.dataset.fsel;fdraw();return}
+ if(!/^[A-Z2-9]{6}$/.test(c))return toast('Friend codes are 6 letters and numbers');
+ try{const r=await dbdFr.request(c);toast(fmsg[r]||'Done');if(r=='requested'||r=='accepted'){$('fin').value='';await fget();fdraw()}}catch(err){console.warn(err);toast(/friend_requests/.test(err?.message||'')?'Friends need the latest SQL in Supabase.':cmErr(err))}});
+const fact=async(f,ok)=>{try{if(ok){await dbdFr.accept(f);toast('You’re now friends');nt_mark(f)}else await dbdFr.remove(f);await fget();if(!$('v-my-builds').hidden&&mtab=='friends')fdraw();nt_draw()}catch(err){console.warn(err);toast(cmErr(err))}};
+$('fr').addEventListener('click',async e=>{const s=e.target.closest('[data-fsel]');if(s&&!e.target.closest('button')){fsel=s.dataset.fsel;return fdraw()}const b=e.target.closest('button');if(!b)return;
  if('fcopy'in b.dataset&&window.dbdUser?.code)(navigator.clipboard?.writeText(window.dbdUser.code)||Promise.reject()).then(()=>toast('Friend code copied'),()=>toast('Your browser blocked copying'));
- else if(b.dataset.fx){const c=b.dataset.fx;fcodes=fcodes.filter(x=>x!=c);fkeep();flist=flist.filter(f=>f.code!=c);fbuilds=flist.flatMap(f=>f.builds);fdraw();toast('Friend removed')}});
-addEventListener('dbduser',()=>{if(!$('v-my-builds').hidden)fdraw(mtab=='friends')});
+ else if(b.dataset.fok)fact(b.dataset.fok,1);
+ else if(b.dataset.fx){if(b.dataset.fxname&&b.textContent!='Sure?'){b.textContent='Sure?';return}fact(b.dataset.fx,0)}});
+$('fr').addEventListener('keydown',e=>{const s=e.target.closest?.('[data-fsel]');if(s&&(e.key=='Enter'||e.key==' ')){e.preventDefault();fsel=s.dataset.fsel;fdraw()}});
+addEventListener('dbduser',()=>{if(!$('v-my-builds').hidden&&mtab=='friends')fdraw(true)});
+// Notifications (bell next to your account): friend requests to accept or decline, friends who accepted yours, and new reward codes
+let nt_seen={c:null,f:null},nt_open=false,nt_T=0,nt_poll=0;try{nt_seen={...nt_seen,...JSON.parse(localStorage.getItem('seen')||'{}')}}catch{}
+const nt_keep=()=>{try{localStorage.setItem('seen',JSON.stringify(nt_seen))}catch{}};
+const nt_mark=uid=>{nt_seen.f=[...new Set([...(nt_seen.f||[]),uid])];nt_keep()};
+const nt_list=()=>{const L=[],acc=flist.filter(f=>f.status=='accepted'),live_=codes.length?live():[];
+ if(nt_seen.f==null&&window.dbdUser&&frows){nt_seen.f=acc.map(f=>f.uid);nt_keep()}
+ if(nt_seen.c==null&&live_.length){nt_seen.c=live_.map(c=>c[0]);nt_keep()} // first visit: only codes added from now on count as new
+ flist.filter(f=>f.status=='pending'&&!f.mine).forEach(f=>L.push({k:'req',f}));
+ acc.filter(f=>f.mine&&!(nt_seen.f||[]).includes(f.uid)).forEach(f=>L.push({k:'acc',f}));
+ live_.filter(c=>nt_seen.c&&!nt_seen.c.includes(c[0])).forEach(c=>L.push({k:'code',c}));return L};
+const nt_draw=()=>{const B=$('bell');if(!B)return;B.hidden=!window.dbdUser;if(B.hidden)return;const L=nt_list(),n=L.length;
+ B.innerHTML=`<button class="nbtn" data-nb aria-expanded="${nt_open}" aria-label="Notifications${n?`, ${n} new`:''}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9Zm4 11a2 2 0 0 0 4 0"/></svg>${n?`<span class="nbdg">${n>9?'9+':n}</span>`:''}</button>
+ <div class="nmenu" ${nt_open?'':'hidden'}><h3>Notifications</h3>${L.map(x=>x.k=='code'?`<div class="nitem"><span class="nico">🎁</span><div><p>New code: <b>${esc(x.c[1])}</b></p><code>${esc(x.c[0])}</code></div><button class="sm" data-ncopy="${esc(x.c[0])}">Copy</button></div>`
+  :`<div class="nitem"><span class="fav">${fpic(x.f)}</span><div><p><b>${esc(x.f.name)}</b> ${x.k=='req'?'wants to be friends':'accepted your friend request'}</p>${x.k=='req'?`<div class="fbtn"><button class="go" data-nok="${x.f.uid}">Accept</button><button class="sm" data-nno="${x.f.uid}">Decline</button></div>`:''}</div></div>`).join('')||'<p class="nnone">You’re all caught up.</p>'}
+ <a class="nall" href="#my-builds" data-ngo>See friends</a></div>`};
+const nt_load=async()=>{if(!window.dbdUser||!window.dbdFr)return nt_draw();try{await fget()}catch(e){console.warn(e)}nt_draw()};
+window.nsoon=()=>{clearTimeout(nt_T);nt_T=setTimeout(nt_draw,50)};
+const nt_close=()=>{if(!nt_open)return;nt_open=false;const L=nt_list();L.forEach(x=>{if(x.k=='acc')nt_mark(x.f.uid);if(x.k=='code'){nt_seen.c=[...(nt_seen.c||[]),x.c[0]];nt_keep()}});nt_draw()};
+document.addEventListener('click',async e=>{const B=$('bell');if(!B||B.hidden)return;if(!B.contains(e.target))return nt_close();const b=e.target.closest('button,a');if(!b)return;
+ if('nb'in b.dataset){if(nt_open)return nt_close();nt_open=true;nt_draw();nt_load()}
+ else if(b.dataset.nok)fact(b.dataset.nok,1);else if(b.dataset.nno)fact(b.dataset.nno,0);
+ else if(b.dataset.ncopy)(navigator.clipboard?.writeText(b.dataset.ncopy)||Promise.reject()).then(()=>toast('Code copied'),()=>toast('Your browser blocked copying'));
+ else if('ngo'in b.dataset){mtab='friends';nt_close()}});
+addEventListener('keydown',e=>{if(e.key=='Escape')nt_close()});
+addEventListener('dbduser',()=>{nt_load();clearInterval(nt_poll);if(window.dbdUser)nt_poll=setInterval(()=>{if(document.visibilityState=='visible')nt_load()},60000)});
 // Community builds: shared by signed-in players (Supabase tables community_builds + build_likes). Anyone can browse.
 // Your own builds (made in the maker, or saved from the generator) have a Public / Private switch.
 let cmrole='',cmsort='top',cmq='',cmitems=[],cmliked=new Set(),cmbuilds=[],cmend=false,cmbusy=false,cmoff=0,cmqT=0,cmdelAsk=0,cmpub=new Map();
 const cmup='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 4.5 13H9v7h6v-7h4.5z"/></svg>';
-const cmErr=e=>{const c=e?.code||'',m=e?.message||'';return c=='PGRST205'||c=='42P01'||/does not exist|schema cache/.test(m)?'Community isn’t switched on yet: the community SQL still needs running in Supabase.':c=='42501'||/permission|row-level/.test(m)?'Supabase refused that. Run the latest community SQL in Supabase.':/limit/.test(m)?'You’ve reached the limit of 50 public builds.':'Couldn’t reach the community right now. Try again.'};
-const cmclean=r=>{const raw=Array.isArray(r?.build)?r.build:null;if(!raw)return null;const b=[String(raw[0]).slice(0,40),Array.isArray(raw[1])?raw[1].map(now):raw[1],...raw.slice(2,8)];return okb(b)?{id:+r.id,uid:r.user_id,author:String(r.author||'Player').slice(0,40),pic:okPic(r.avatar)?r.avatar:'',likes:Math.max(0,r.likes|0),b}:null};
+const cmErr=e=>{const c=e?.code||'',m=e?.message||'';return c=='PGRST205'||c=='42P01'||/does not exist|schema cache/.test(m)?'Community isn’t switched on yet: the community SQL still needs running in Supabase.':c=='42501'||/permission|row-level/.test(m)?'Supabase refused that. Run the latest community SQL in Supabase.':/share limit reached/.test(m)?'You’ve reached the limit of 50 public builds.':'Couldn’t reach the community right now. Try again.'};
+const cmclean=r=>{const raw=Array.isArray(r?.build)?r.build:null;if(!raw)return null;const b=[String(raw[0]).slice(0,40),Array.isArray(raw[1])?raw[1].map(now):raw[1],...raw.slice(2,8)];return okb(b)?{id:+r.id,uid:r.user_id,author:String(r.author||'Player').slice(0,40),pic:okPic(r.avatar)?r.avatar:'',score:r.score|0,coms:Math.max(0,r.comments|0),b}:null};
 const cmMe=()=>window.dbdCom?.me?.()||null;
-const cmcard=c=>card(c.b,'','others').replace(/<\/article>$/,`<footer class="cfoot"><span class="cby">${c.pic?`<img src="${esc(c.pic)}" alt="" referrerpolicy="no-referrer">`:`<b>${esc([...c.author][0].toUpperCase())}</b>`}<span>${esc(c.author)}</span></span>${c.uid&&c.uid==cmMe()?`<button class="cdel" data-cd="${c.id}">${cmdelAsk==c.id?'Sure? Take down':'Take down'}</button>`:''}<button class="clike" data-cl="${c.id}" aria-pressed="${cmliked.has(c.id)}" aria-label="Upvote, ${c.likes} so far">${cmup}<b>${c.likes}</b></button></footer></article>`);
+const cmcard=c=>card(c.b,'','others').replace('<article>',`<article class="cmc" data-cb="${c.id}" tabindex="0" aria-label="Open ${esc(c.b[0])}">`).replace(/<\/article>$/,`<footer class="cfoot"><span class="cby">${c.pic?`<img src="${esc(c.pic)}" alt="" referrerpolicy="no-referrer">`:`<b>${esc([...c.author][0].toUpperCase())}</b>`}<span>${esc(c.author)}</span></span><span class="cstat" title="Score">${cmup}${c.score}</span><span class="cstat" title="Comments"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>${c.coms}</span></footer></article>`);
 const cmdraw=()=>{press('cmrole',cmrole);press('cmsort',cmsort);$('cmgrid').innerHTML=cmitems.length?st(cmitems.map(cmcard)):`<div class="none">${cmq?'No community builds match that.':'No community builds yet. Make one in the Mine tab and switch it to Public.'}</div>`;$('cmmore').hidden=cmend||!cmitems.length};
 const cmload=async reset=>{if(!window.dbdCom||!window.dbdReady){$('cmgrid').innerHTML='<div class="none">Loading community builds…</div>';return}if(cmbusy)return;cmbusy=true;
  if(reset){cmitems=[];cmoff=0;cmend=false;$('cmgrid').innerHTML='<div class="none">Loading community builds…</div>';$('cmmore').hidden=true}
- try{const rows=await dbdCom.list({role:cmrole,sort:cmsort,q:cmq,from:cmoff,size:30});cmoff+=rows.length;cmend=rows.length<30;const add=rows.map(cmclean).filter(Boolean);cmitems=[...cmitems,...add];(await dbdCom.liked(add.map(c=>c.id))).forEach(i=>cmliked.add(i));cmbuilds=cmitems.map(c=>c.b)}
+ try{const rows=await dbdCom.list({role:cmrole,sort:cmsort,q:cmq,from:cmoff,size:30});cmoff+=rows.length;cmend=rows.length<30;const add=rows.map(cmclean).filter(Boolean);cmitems=[...cmitems,...add];cmbuilds=cmitems.map(c=>c.b)}
  catch(e){cmbusy=false;console.warn(e);$('cmgrid').innerHTML=`<div class="none">${cmErr(e)}</div>`;return}
  cmbusy=false;cmdraw()};
 // Which of my builds are public, and switching them
@@ -664,19 +703,48 @@ $('cmrole').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!=null
 $('cmsort').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v&&v!=cmsort){cmsort=v;cmload(true)}};
 $('cmq').oninput=()=>{clearTimeout(cmqT);cmqT=setTimeout(()=>{const v=norm($('cmq').value.trim()).slice(0,40);if(v!=cmq){cmq=v;cmload(true)}},350)};
 $('cmmore').onclick=()=>cmload();
-$('cmgrid').addEventListener('click',async e=>{const l=e.target.closest('[data-cl]'),d=e.target.closest('[data-cd]');
- if(l){if(!window.dbdUser)return toast('Sign in with Discord to upvote');const id=+l.dataset.cl,c=cmitems.find(x=>x.id==id);if(!c)return;const on=!cmliked.has(id);on?cmliked.add(id):cmliked.delete(id);c.likes+=on?1:-1;cmdraw();
-  try{await dbdCom.like(id,on)}catch(err){on?cmliked.delete(id):cmliked.add(id);c.likes+=on?-1:1;cmdraw();toast(cmErr(err))}}
- else if(d){const id=+d.dataset.cd;if(cmdelAsk!=id){cmdelAsk=id;cmdraw();return}cmdelAsk=0;try{await dbdCom.remove(id);for(const [k,i] of cmpub)if(i==id)cmpub.delete(k);cmitems=cmitems.filter(x=>x.id!=id);cmbuilds=cmitems.map(c=>c.b);cmdraw();toast('Taken down. It’s still in your Mine tab, set to Private.')}catch(err){cmdraw();toast(cmErr(err))}}});
+$('cmgrid').addEventListener('click',e=>{if(e.target.closest('button,a'))return;const a=e.target.closest('[data-cb]');if(a)location.hash='#b/'+a.dataset.cb});
+$('cmgrid').addEventListener('keydown',e=>{const a=e.target.closest?.('[data-cb]');if(a&&e.target==a&&(e.key=='Enter'||e.key==' ')){e.preventDefault();location.hash='#b/'+a.dataset.cb}});
 addEventListener('dbdready',()=>{if(!$('v-my-builds').hidden)fdraw(true)});
 addEventListener('dbduser',async()=>{await cmMine();if(!$('v-my-builds').hidden){if(mtab=='mine')mdraw();else fdraw(true)}});
+// Build page: #b/<id>. One community build, with votes, comments and share as image
+let bpId=0,bpRow=null,bpVote=0,bpComs=[],bpBusy=false,bpDelAsk=0;
+const ago=t=>{const s=(Date.now()-Date.parse(t))/1e3;return s<60?'just now':s<3600?`${s/60|0}m ago`:s<86400?`${s/3600|0}h ago`:s<2592000?`${s/86400|0}d ago`:new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const bpPic=(pic,name,big)=>pic?`<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer"${big?' class="big"':''}>`:`<b${big?' class="big"':''}>${esc([...name][0].toUpperCase())}</b>`;
+const bpraw=()=>{const c=bpRow;if(!c){$('bp').innerHTML=`<div class="none">${bpBusy?'Loading the build…':'This build isn’t here any more. It may have been taken down.'}</div>`;return}
+ const b=c.b,[n,ps,,k,tip,who,ch]=b,kc=!!who,g=k.map(x=>gi(x,kc?killers[who]:gear)),me=cmMe(),own=c.uid&&c.uid==me;
+ const kit=k.length?`<div class="bpkit">${g.map((x,i)=>x?`<button class="bpk" data-a="${x[2]}">${ad(x)}<span><b>${esc(x[0])}</b><small>${i==0&&!kc?'Item':rare[x[1]]||'Add-on'}</small></span></button>`:'').join('')}</div>`:`<p class="dim">${kc?'No add-ons, any will do.':'No item, any will do.'}</p>`;
+ $('bp').innerHTML=`<article class="bpmain"><div class="bpvote"><button class="bpup" data-vote="1" aria-pressed="${bpVote==1}" aria-label="Upvote">${cmup}</button><b>${c.score}</b><button class="bpdn" data-vote="-1" aria-pressed="${bpVote==-1}" aria-label="Downvote">${cmup}</button></div>
+  <div class="bpbody"><header class="bphd">${kc?`<a class="by" href="#builds/${slug(who)}">${esc(who)}</a>`:`<span class="by sv">Survivor${ch?` · ${esc(ch)}`:''}</span>`}<h1>${esc(n)}</h1><div class="bpby">${bpPic(c.pic,c.author)}<span>${esc(c.author)}</span>${c.at?`<small>· ${ago(c.at)}</small>`:''}</div>${tip?`<p class="bptip">${esc(tip)}</p>`:''}</header>
+  <div class="bpperks">${ps.map(p=>`<div class="bpp"><button data-p="${esc(p)}" aria-label="${esc(p)}">${pk(p)}</button><div><b>${esc(p)}</b><small>${esc(info[p][0])}</small><p>${esc(info[p][2])}</p></div></div>`).join('')}</div>
+  <h2 class="bph2">${kc?'Add-ons':'Item and add-ons'}</h2>${kit}
+  <div class="bpacts">${heart(b).replace('<button','<button class="sm"').replace('</button>','Save</button>')}<button class="sm" data-pic="${esc(bkey(b))}">${I.pic}Share as image</button><button class="sm" data-bp="link">${I.copy}Copy link</button>${own?`<button class="sm" data-bp="down">${bpDelAsk?'Sure? Take it down':'Take down'}</button>`:''}</div></div></article>
+  <section class="bpcom"><h2>Comments <small>${bpComs.length}</small></h2>
+  ${window.dbdUser?`<form class="bpform" id="bpform"><span class="bpme">${bpPic(window.dbdUser.pic,window.dbdUser.name)}</span><textarea id="bptxt" maxlength="500" rows="2" placeholder="Say something about this build"></textarea><button class="go">Post</button></form>`:`<p class="dim">Sign in with Discord to comment and vote.</p>`}
+  <ol class="bplist">${bpComs.map(m=>`<li><span class="bpav">${bpPic(m.pic,m.author)}</span><div><p class="bpmeta"><b>${esc(m.author)}</b>${m.uid==c.uid?'<em>Author</em>':''}<small>${ago(m.at)}</small>${m.uid==me||own?`<button class="lnk" data-uncom="${m.id}">${bpDelAsk==-m.id?'Sure? Delete':'Delete'}</button>`:''}</p><p>${esc(m.body)}</p></div></li>`).join('')||'<li class="dim bpnone">No comments yet. Be the first.</li>'}</ol></section>`};
+const bpLoad=async id=>{bpId=id;bpRow=null;bpComs=[];bpVote=0;bpDelAsk=0;bpBusy=true;bpraw();if(!window.dbdCom||!window.dbdReady)return;
+ try{const r=await dbdCom.get(id);bpRow=r&&cmclean(r);if(bpRow){bpRow.at=r.created_at;if(!cmbuilds.some(x=>bkey(x)==bkey(bpRow.b)))cmbuilds=[...cmbuilds,bpRow.b];const [cs,v]=await Promise.all([dbdCom.comments(id),dbdCom.myVote(id)]);bpVote=v;bpComs=cs.map(m=>({id:+m.id,uid:m.user_id,author:String(m.author||'Player').slice(0,40),pic:okPic(m.avatar)?m.avatar:'',body:String(m.body||'').slice(0,500),at:m.created_at}))}}
+ catch(e){console.warn(e);bpBusy=false;$('bp').innerHTML=`<div class="none">${cmErr(e)}</div>`;return}
+ bpBusy=false;if(bpId==id)bpraw()};
+$('bp').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!bpRow)return;const c=bpRow;
+ if(b.dataset.vote){if(!window.dbdUser)return toast('Sign in with Discord to vote');const v=+b.dataset.vote,nv=bpVote==v?0:v,old=bpVote;c.score+=nv-old;bpVote=nv;bpraw();
+  try{await dbdCom.vote(c.id,nv)}catch(err){c.score-=nv-old;bpVote=old;bpraw();toast(cmErr(err))}}
+ else if(b.dataset.bp=='link')(navigator.clipboard?.writeText(location.href.split('#')[0]+'#b/'+c.id)||Promise.reject()).then(()=>toast('Link copied'),()=>toast('Your browser blocked copying'));
+ else if(b.dataset.bp=='down'){if(!bpDelAsk){bpDelAsk=1;return bpraw()}try{await dbdCom.remove(c.id);for(const [k,i] of cmpub)if(i==c.id)cmpub.delete(k);toast('Taken down. It’s still in your Mine tab, set to Private.');location.hash='#community'}catch(err){bpDelAsk=0;bpraw();toast(cmErr(err))}}
+ else if(b.dataset.uncom){const id=+b.dataset.uncom;if(bpDelAsk!=-id){bpDelAsk=-id;return bpraw()}bpDelAsk=0;try{await dbdCom.uncomment(id);bpComs=bpComs.filter(m=>m.id!=id);bpraw()}catch(err){bpraw();toast(cmErr(err))}}});
+$('bp').addEventListener('submit',async e=>{e.preventDefault();const t=$('bptxt'),body=t.value.trim();if(!body)return t.focus();const btn=e.target.querySelector('button');btn.disabled=true;
+ try{await dbdCom.comment(bpId,body.slice(0,500));bpComs=(await dbdCom.comments(bpId)).map(m=>({id:+m.id,uid:m.user_id,author:String(m.author||'Player').slice(0,40),pic:okPic(m.avatar)?m.avatar:'',body:String(m.body||'').slice(0,500),at:m.created_at}));bpraw()}
+ catch(err){btn.disabled=false;toast(cmErr(err))}});
+$('bp').addEventListener('keydown',e=>{if(e.target.id=='bptxt'&&e.key=='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();e.target.form.requestSubmit()}});
+addEventListener('dbdready',()=>{if(!$('v-build').hidden)bpLoad(bpId)});
+addEventListener('dbduser',()=>{if(!$('v-build').hidden&&bpId)bpLoad(bpId)});
 // Pages
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
 const underline=()=>{const a=document.querySelector('nav [aria-current]');if(a)$('bar').style.transform=`translateX(${a.offsetLeft+17}px) scaleX(${Math.max(a.offsetWidth-34,1)/100})`};
 let calmdown;
-const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('picker').close();if($('pic').open)$('pic').close();if($('allb').open)$('allb').close();const [h,kn]=location.hash.slice(1).split('/'),was=bk+sk;bk=h=='builds'&&Object.keys(kbuilds).find(k=>slug(k)==kn)||'';sk=h=='builds'&&!bk&&Object.keys(sface).find(k=>slug(k)==kn)||'';if(bk+sk&&bk+sk!=was){side=bk?'k':'s';cat='';$('q').value=''}if(bk+sk!=was)draw();if(h=='community')mtab='all';else if(h=='my-builds'&&mtab=='all')mtab='mine';const v=h=='community'?'my-builds':h&&$('v-'+h)?h:'home';if(v=='my-builds'){if(mtab=='mine')edraw();fdraw(true)}if(v=='bodyguard')bdraw();if(v=='hardcore')hdraw();if(v=='streaks')wdraw();if(v=='adept')adraw();if(v=='alphabet')ldraw();if(v=='challenges')cdraw();if(v=='bingo')nopen(kn);else if(room){document.querySelector('.party')?.remove();if(room.s?.p[room.me])toast('You left the bingo game');leave()}if(v=='home')today();
+const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('picker').close();if($('pic').open)$('pic').close();if($('allb').open)$('allb').close();const [h,kn]=location.hash.slice(1).split('/'),was=bk+sk;bk=h=='builds'&&Object.keys(kbuilds).find(k=>slug(k)==kn)||'';sk=h=='builds'&&!bk&&Object.keys(sface).find(k=>slug(k)==kn)||'';if(bk+sk&&bk+sk!=was){side=bk?'k':'s';cat='';$('q').value=''}if(bk+sk!=was)draw();if(h=='community')mtab='all';else if(h=='my-builds'&&mtab=='all')mtab='mine';const v=h=='community'?'my-builds':h=='b'?'build':h&&$('v-'+h)?h:'home';if(v=='build'&&+kn!=bpId)bpLoad(+kn);if(v=='my-builds'){if(mtab=='mine')edraw();fdraw(true)}if(v=='bodyguard')bdraw();if(v=='hardcore')hdraw();if(v=='streaks')wdraw();if(v=='adept')adraw();if(v=='alphabet')ldraw();if(v=='challenges')cdraw();if(v=='bingo')nopen(kn);else if(room){document.querySelector('.party')?.remove();if(room.s?.p[room.me])toast('You left the bingo game');leave()}if(v=='home')today();
  document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!='v-'+v;x.classList.toggle('in',!x.hidden)});if(v=='bingo'){dealt=1;ndraw()}clearTimeout(calmdown);calmdown=setTimeout(()=>$('v-'+v).classList.remove('in'),1100);
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+(['bodyguard','hardcore','bingo','streaks','adept','alphabet'].includes(v)?'challenges':v=='my-builds'?'builds':v)){a.setAttribute('aria-current','page');$('where').textContent=a.textContent}else a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+(['bodyguard','hardcore','bingo','streaks','adept','alphabet'].includes(v)?'challenges':v=='my-builds'||v=='build'?'builds':v)){a.setAttribute('aria-current','page');$('where').textContent=a.textContent}else a.removeAttribute('aria-current')});
  $('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);underline();light()};
 ['grid','htop','hkill','hsurv','sreel','mine'].forEach(i=>$(i).classList.add('stag'));
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});

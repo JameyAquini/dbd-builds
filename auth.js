@@ -8,7 +8,7 @@ const SB_KEY = 'sb_publishable_TkM7pWuEaOvgROVZfNvUvw_nJUN4Olb';
 const SB_PROVIDERS = ['discord'];
 
 (() => {
-  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'friends'];
+  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'friends', 'seen'];
   const set0 = Storage.prototype.setItem, del0 = Storage.prototype.removeItem;
   const raw = k => localStorage.getItem(k);
   const stamp = () => +raw('syncstamp') || 0;
@@ -24,7 +24,7 @@ const SB_PROVIDERS = ['discord'];
 
   // Shared: header box, dropdown, change tracking, newer-copy-wins sync. A "backend" supplies load()/save().
   const box = document.createElement('div'); box.id = 'acct';
-  document.querySelector('.site .wrap').insertBefore(box, document.getElementById('menu'));
+  const hr = document.createElement('div'); hr.id = 'hright'; hr.innerHTML = '<div id="bell" hidden></div>'; hr.appendChild(box); document.querySelector('.site .wrap').insertBefore(hr, document.getElementById('menu')); // bell + account, top right
   let who = null, be = null, timer = 0, ready = false, note = '', myCode = '';
   const menu = () => box.querySelector('.dmenu');
   const draw = () => {
@@ -103,19 +103,43 @@ const SB_PROVIDERS = ['discord'];
     const row = b => ({ build: b, role: b[5] ? 'k' : 's', name: String(b[0]).slice(0, 40), key: String(b[7] || b[0]).slice(0, 300), search: [b[0], b[5], b[6], ...b[1]].filter(Boolean).join(' ').toLowerCase().slice(0, 500) });
     window.dbdCom = {
       list: async ({ role = '', sort = 'top', q = '', from = 0, size = 30 } = {}) => {
-        let r = sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,likes,created_at');
+        let r = sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at');
         if (role) r = r.eq('role', role);
         if (q) r = r.ilike('search', '%' + q.replace(/[%_]/g, '') + '%');
-        r = sort == 'new' ? r.order('created_at', { ascending: false }) : r.order('likes', { ascending: false }).order('created_at', { ascending: false });
+        r = sort == 'new' ? r.order('created_at', { ascending: false }) : r.order('score', { ascending: false }).order('created_at', { ascending: false });
         const { data, error } = await r.range(from, from + size - 1); if (error) throw error; return data || [];
       },
+      get: async id => { const { data, error } = await sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at').eq('id', id).maybeSingle(); if (error) throw error; return data },
       me: () => uid,
       share: async b => { const { data, error } = await sb.from('community_builds').insert(row(b)).select('id').single(); if (error) throw error; return data.id },
       update: async (id, b) => { const { error } = await sb.from('community_builds').update(row(b)).eq('id', id); if (error) throw error },
       mineKeys: async () => { if (!uid) return []; const { data, error } = await sb.from('community_builds').select('id,key').eq('user_id', uid); if (error) throw error; return data || [] },
       remove: async id => { const { error } = await sb.from('community_builds').delete().eq('id', id); if (error) throw error },
-      like: async (id, on) => { const { error } = on ? await sb.from('build_likes').insert({ build_id: id }) : await sb.from('build_likes').delete().eq('build_id', id).eq('user_id', uid); if (error && error.code != '23505') throw error },
-      liked: async ids => { if (!uid || !ids.length) return []; const { data } = await sb.from('build_likes').select('build_id').eq('user_id', uid).in('build_id', ids); return (data || []).map(x => x.build_id) }
+      // votes: +1, -1, or 0 to clear
+      vote: async (id, v) => { const { error } = v ? await sb.from('build_votes').upsert({ build_id: id, user_id: uid, value: v }) : await sb.from('build_votes').delete().eq('build_id', id).eq('user_id', uid); if (error) throw error },
+      myVote: async id => { if (!uid) return 0; const { data } = await sb.from('build_votes').select('value').eq('build_id', id).eq('user_id', uid).maybeSingle(); return data?.value || 0 },
+      comments: async id => { const { data, error } = await sb.from('build_comments').select('id,user_id,author,avatar,body,created_at').eq('build_id', id).order('created_at', { ascending: true }).limit(200); if (error) throw error; return data || [] },
+      comment: async (id, body) => { const { error } = await sb.from('build_comments').insert({ build_id: id, body }); if (error) throw error },
+      uncomment: async cid => { const { error } = await sb.from('build_comments').delete().eq('id', cid); if (error) throw error }
+    };
+    // Friend requests: you send one by code; they accept or decline. Accepted = friends both ways
+    const between = x => `and(from_id.eq.${uid},to_id.eq.${x}),and(from_id.eq.${x},to_id.eq.${uid})`;
+    window.dbdFr = {
+      request: async code => {
+        const { data: p, error: e1 } = await sb.from('profiles').select('user_id').eq('code', code).maybeSingle(); if (e1) throw e1;
+        if (!p) return 'nocode'; if (p.user_id == uid) return 'self';
+        const { data: ex, error: e2 } = await sb.from('friend_requests').select('from_id,to_id,status').or(between(p.user_id)); if (e2) throw e2;
+        if (ex?.some(r => r.status == 'accepted')) return 'already';
+        if (ex?.some(r => r.from_id == p.user_id)) { const { error } = await sb.from('friend_requests').update({ status: 'accepted' }).eq('from_id', p.user_id).eq('to_id', uid); if (error) throw error; return 'accepted' }
+        if (ex?.length) return 'sent';
+        const { error } = await sb.from('friend_requests').insert({ from_id: uid, to_id: p.user_id }); if (error) throw error; return 'requested';
+      },
+      // everyone you're linked with: friends, requests you sent, requests sent to you
+      all: async () => { if (!uid) return []; const { data, error } = await sb.from('friend_requests').select('from_id,to_id,status,created_at').or(`from_id.eq.${uid},to_id.eq.${uid}`); if (error) throw error; return (data || []).map(r => ({ other: r.from_id == uid ? r.to_id : r.from_id, mine: r.from_id == uid, status: r.status, at: r.created_at })) },
+      profiles: async ids => { if (!ids.length) return []; const { data, error } = await sb.from('profiles').select('user_id,code,name,avatar,builds,updated_at').in('user_id', ids); if (error) throw error; return data || [] },
+      accept: async x => { const { error } = await sb.from('friend_requests').update({ status: 'accepted' }).eq('from_id', x).eq('to_id', uid); if (error) throw error },
+      remove: async x => { const { error } = await sb.from('friend_requests').delete().or(between(x)); if (error) throw error },
+      me: () => uid
     };
     window.dbdProfile = () => be.after();
     window.dbdFriends = async codes => { if (!sb || !codes.length) return []; const { data, error } = await sb.from('profiles').select('code,name,avatar,builds,updated_at').in('code', codes); if (error) throw error; return data || [] };
