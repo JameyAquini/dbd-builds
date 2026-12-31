@@ -275,3 +275,16 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 
 
 @media(min-width:901px){.hero{height:clamp(600px,47vw,860px)}.hero img{left:50%;width:min(100%,1920px);translate:-50% 0;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}}
+/* discord login */
+.site .wrap{position:relative}
+#acct{position:absolute;right:24px;top:50%;translate:0 -50%;z-index:5}
+#acct button{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 15px;border:0;border-radius:8px;font:600 15px Barlow,sans-serif;cursor:pointer;color:#fff}
+#acct svg{width:20px;height:20px;flex:none}
+.dlog{background:#5865f2;transition:background .15s}.dlog:hover{background:#4752c4}
+.dme{background:var(--up);max-width:220px}.dme:hover{background:var(--up2)}
+.dme img{width:26px;height:26px;border-radius:50%;flex:none;margin-left:-6px}.dme span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmenu{position:absolute;right:0;top:calc(100% + 8px);width:250px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 40px #000c;animation:drop .15s}
+.dmenu p{margin:0 0 12px;color:var(--dim);font-size:14px;line-height:1.4}
+#acct .dmenu button{width:100%;justify-content:center;background:var(--up)}#acct .dmenu button:hover{background:var(--up2)}
+@media(max-width:1180px) and (min-width:901px){#acct .dme span,#acct .dlog span{display:none}#acct button{padding:0 10px}.dme img{margin:0}}
+@media(max-width:900px){#acct{position:static;translate:none;margin:0 10px 0 auto}#acct button{min-height:44px}#acct .dme span{display:none}.dme img{margin:0}}
