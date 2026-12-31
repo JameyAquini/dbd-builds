@@ -478,3 +478,20 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .bpcom{position:static;max-height:none;max-width:none}
 .bplist{overflow:visible;max-height:none}
 .bplist.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+
+/* build page sits in the middle of the screen */
+#v-build>.back,#bp{display:block;width:100%;max-width:680px;margin-inline:auto}#v-build>.back{width:fit-content;margin-left:max(0px,calc((100% - 680px)/2))}
+/* delete comment: bin shows on hover, lid lifts */
+.bplist li>div{position:relative}
+.cdel{display:flex;align-items:center;gap:6px;margin-left:auto;padding:4px 6px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer;opacity:0;transition:opacity .15s,color .15s,background .15s}
+.bplist li:hover .cdel,.cdel:focus-visible,.cdel.ask{opacity:1}
+@media(hover:none){.cdel{opacity:.7}}
+.cdel:hover,.cdel.ask{color:var(--hot);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.cdel span{font-size:13px;font-weight:700}
+.bin{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.bin .lid{transform-box:fill-box;transform-origin:0 100%;transition:transform .2s cubic-bezier(.3,1.6,.6,1)}
+.cdel:hover .lid,.cdel:focus-visible .lid,.cdel.ask .lid{transform:translateY(-2px) rotate(-18deg)}
+.cdel.ask .bin{animation:binshake .4s}
+@keyframes binshake{20%,60%{rotate:-10deg}40%,80%{rotate:10deg}}
+@media(prefers-reduced-motion:reduce){.bin .lid{transition:none}.cdel.ask .bin{animation:none}}
+.cdel{position:absolute;top:7px;right:8px;margin:0}
