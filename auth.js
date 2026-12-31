@@ -88,7 +88,7 @@ const SB_PROVIDERS = ['discord'];
       save: async o => { const { error } = await sb.from('user_data').upsert({ user_id: uid, data: o.d, updated_at: new Date(o.t).toISOString() }); if (error) throw error },
       // Your public profile for friends: a friend code, your Discord name and picture, and your saved builds
       after: async () => {
-        if (!uid || !who) return; let b = []; try { b = JSON.parse(raw('mybuilds') || '[]') } catch { }
+        if (!uid || !who) return; let b = []; try { b = JSON.parse(raw('mybuilds') || '[]').filter(x => /^[mg]\|/.test(x?.[7] || '')) } catch { } // only builds they made
         window.dbdProfileErr = '';
         if (!myCode) { const { data, error } = await sb.from('profiles').select('code').eq('user_id', uid).maybeSingle(); if (error) { window.dbdProfileErr = error.message || error.code; tell(); return } myCode = data?.code || '' }
         for (let t = 0; t < 4; t++) {

@@ -346,3 +346,21 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .epub{display:flex!important;align-items:center;gap:10px;grid-column:1/-1;padding:10px 12px;border-radius:8px;background:var(--bg);cursor:pointer}
 .epub input{width:20px;height:20px;accent-color:var(--acc);flex:none}.epub span{color:var(--dim)}.epub b{color:var(--ink);margin-right:6px}
 .vis{white-space:nowrap}
+/* friends: side panel + selected friend */
+.fwrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}
+.fside{position:sticky;top:78px;display:grid;gap:18px;padding:18px;border-radius:var(--r);background:var(--card)}
+.fside .fme{gap:6px}.fside .fcode{font-size:30px;width:100%;text-align:center}
+.fside .fadd{justify-self:stretch;width:auto}.fside .fadd input{font-size:20px}
+.flist{display:grid;gap:4px;padding-top:14px;border-top:1px solid var(--line)}
+.fitem{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;cursor:pointer;transition:background .15s}
+.fitem:hover{background:var(--up)}.fitem[aria-pressed=true]{background:var(--up);box-shadow:inset 3px 0 0 var(--acc)}
+.fnm{display:grid;min-width:0}.fnm b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fnm small{color:var(--dim);font-size:13px}
+.fnone{margin:0;color:var(--dim);font-size:14px}
+.fav.big{width:64px;height:64px;font-size:30px}
+.fhd{display:flex;align-items:center;gap:16px;margin-bottom:16px}.fhd h2{margin:0;font:800 38px/1 var(--show);text-transform:uppercase}.fhd small{color:var(--dim);font-weight:600}.fhd .sm{margin-left:auto}
+.fempty{display:grid;gap:6px;text-align:center}.fempty b{font:800 24px var(--show);text-transform:uppercase;color:var(--ink)}
+.by.sv{color:var(--dim)}
+@media(max-width:860px){.fwrap{grid-template-columns:1fr}.fside{position:static}
+ .flist{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px}.fitem{flex:none;width:auto;padding:6px 12px 6px 6px;border-radius:99px;background:var(--up)}.fitem[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+ .fhd h2{font-size:30px}.fav.big{width:52px;height:52px}}
+.fhd .sm{white-space:nowrap}@media(max-width:480px){.fhd{flex-wrap:wrap}.fhd .sm{margin-left:0}}
