@@ -16,4 +16,13 @@ The quiz gets a "Terror radius" round once this folder has at least 4 clips and 
 ```
 
 The names must match the killer names used on the site, such as "The Trapper".
-With 4 or more clips, the round appears in Endless as "Terror radius", and the daily quiz includes one terror radius question.
+
+Chase music is optional. Without it, the last two stages play the normal clip at full volume. To add it, use this form for that killer:
+
+```json
+"The Nurse": { "tr": "the-nurse.mp3", "chase": "the-nurse-chase.mp3" }
+```
+
+With 4 or more killers listed, the quiz gets a "Terror radius" tab. There's a daily killer (the same for everyone) plus unlimited play.
+It has 6 stages: 1s and 3s at 32 m, 6s at 16 m, 10s at 8 m, 16s of chase, then the full chase. The site makes the far stages sound distant by playing them quieter and more muffled.
+Use clips that are at least 16 seconds long.
