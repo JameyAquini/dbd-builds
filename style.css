@@ -580,3 +580,13 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
  .bpcard>.set{grid-row:5}.bpcard>.kit{grid-row:5}
  .bpcard .cby img,.bpcard .cby b{width:28px;height:28px}.bpcard .cby{font-size:15px}
 }
+/* build page: tighter, so the card has no big empty areas */
+#v-build>.back,#bp,.bpwrap{max-width:860px!important}#v-build>.back{margin-left:max(0px,calc((100% - 860px)/2))!important}
+@media(min-width:801px){
+ .bpcard{padding:20px 24px!important;column-gap:28px!important}
+ .bpcard h3{font-size:26px!important}
+ .bpcard .cby{grid-row:4;margin:6px 0 0!important}
+ .bpcard>.set{grid-template-columns:repeat(4,92px)!important;gap:8px!important;margin-top:14px!important}
+ .bpcard>.set .sp,.bpcard>.set .pno{max-width:80px}
+ .bpcard>.kit{margin-top:14px!important;padding-left:28px!important;align-self:center}
+}
