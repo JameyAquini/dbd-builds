@@ -331,3 +331,18 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .fav{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--acc);color:var(--on);font:800 20px var(--show);flex:none}.fav img{width:100%;height:100%;object-fit:cover}
 .fmiss{color:var(--dim)}.fmiss span{margin-right:12px}
 @media(max-width:700px){.fhead{grid-template-columns:1fr}.fadd{justify-self:stretch;width:auto}}
+/* community builds */
+.comlink{min-height:50px;margin-left:auto;padding:0 18px;font-size:16px;text-decoration:none}.comlink+.mylink{margin-left:8px}
+#v-community .tools{flex-wrap:wrap}
+.cfoot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.cby{display:flex;align-items:center;gap:8px;min-width:0;color:var(--dim);font-size:14px;font-weight:600;margin-right:auto}
+.cby img,.cby b{width:26px;height:26px;border-radius:50%;flex:none;object-fit:cover}.cby b{display:grid;place-items:center;background:var(--acc);color:var(--on);font:800 14px var(--show)}
+.cby span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clike{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--dim);font:700 15px Barlow,sans-serif;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.clike .ic{width:18px;height:18px}.clike:hover{color:var(--ink);border-color:var(--dim)}
+.clike[aria-pressed=true]{color:#4fd18b;border-color:#4fd18b;background:#4fd18b14}.clike[aria-pressed=true] .ic path{fill:currentColor}
+.cdel{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--dim);font:600 14px Barlow,sans-serif;cursor:pointer}.cdel:hover{color:var(--hot);background:var(--up)}
+.cmore{display:flex;margin:22px auto 0}
+#cmdlg .cpad{padding:0 22px 22px}#cmdlg .cfoot .go{width:100%;min-height:44px;font-size:17px}
+@media(max-width:700px){.comlink{order:-2;width:100%;margin-left:0}.comlink+.mylink{margin-left:0}}
+#cmdlg .mbtns{display:none}

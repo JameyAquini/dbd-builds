@@ -98,12 +98,27 @@ const SB_PROVIDERS = ['discord'];
         }
       }
     };
+    // Community builds: anyone can read; signed-in players can share, like, and delete their own
+    window.dbdCom = {
+      list: async ({ role = '', sort = 'top', q = '', from = 0, size = 30 } = {}) => {
+        let r = sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,likes,created_at');
+        if (role) r = r.eq('role', role);
+        if (q) r = r.ilike('search', '%' + q.replace(/[%_]/g, '') + '%');
+        r = sort == 'new' ? r.order('created_at', { ascending: false }) : r.order('likes', { ascending: false }).order('created_at', { ascending: false });
+        const { data, error } = await r.range(from, from + size - 1); if (error) throw error; return data || [];
+      },
+      me: () => uid,
+      share: async b => { const { error } = await sb.from('community_builds').insert({ build: b, role: b[5] ? 'k' : 's', name: String(b[0]).slice(0, 40), key: String(b[7] || b[0]).slice(0, 300), search: [b[0], b[5], b[6], ...b[1]].filter(Boolean).join(' ').toLowerCase().slice(0, 500) }); if (error) throw error },
+      remove: async id => { const { error } = await sb.from('community_builds').delete().eq('id', id); if (error) throw error },
+      like: async (id, on) => { const { error } = on ? await sb.from('build_likes').insert({ build_id: id }) : await sb.from('build_likes').delete().eq('build_id', id).eq('user_id', uid); if (error && error.code != '23505') throw error },
+      liked: async ids => { if (!uid || !ids.length) return []; const { data } = await sb.from('build_likes').select('build_id').eq('user_id', uid).in('build_id', ids); return (data || []).map(x => x.build_id) }
+    };
     window.dbdFriends = async codes => { if (!sb || !codes.length) return []; const { data, error } = await sb.from('profiles').select('code,name,avatar,builds,updated_at').in('code', codes); if (error) throw error; return data || [] };
     draw();
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
     s.onload = async () => {
-      sb = supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+      sb = supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } }); window.dbdReady = true; dispatchEvent(new Event('dbdready'));
       sb.auth.onAuthStateChange((ev, session) => {
         const u = session?.user, id = u?.id || null;
         if (id && id !== uid) {
