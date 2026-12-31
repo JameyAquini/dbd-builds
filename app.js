@@ -590,8 +590,8 @@ $('al').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
 const tart=()=>{const who=n=>n in kface?face(n):n in sface?sp('surv',sface[n]):'',put=(n,c)=>who(n).replace('class="sp','class="'+c+' sp');
  // outer pair first, then the inner pair, hero last, so each sits in front of the one before
  const crowd=([h,a,b,c,d])=>put(a,'c1')+put(d,'c4')+put(b,'c2')+put(c,'c3')+put(h,'cx');
- $('art-ws').classList.add('hunt');$('art-ws').innerHTML=crowd(['The Huntress','The Nurse','The Blight','The Wraith','The Shape']);
- const dw='Dwight Fairfield';$('art-ad').innerHTML=`<span class="aperks">${own3(dw).map(pk).join('')}</span>`+crowd([dw,'Claudette Morel','Meg Thomas','The Wraith','The Trapper']);
+ $('art-ws').classList.add('hunt');$('art-ws').innerHTML=crowd(['The Ghost Face','The Oni','The Nurse','The Shape','The Pig']);
+ const dw='Dwight Fairfield';$('art-ad').innerHTML=`<span class="aperks">${own3(dw).map(pk).join('')}</span>`+crowd([dw,'Jake Park','Nea Karlsson','The Wraith','The Trapper']);
  $('art-al').innerHTML=`<span class="ltr">A<span>B</span>C</span>`+crowd([abc[1],abc[0],abc[2],abc[3],abc[4]])};
 // Pages
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
