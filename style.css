@@ -233,6 +233,7 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .mosaic .aperks{position:absolute;left:50%;top:3%;display:flex;gap:2%;width:58%;transform:translateX(-50%);opacity:.38;filter:drop-shadow(0 6px 10px #000c)}
 .mosaic .aperks .sp{position:static;width:32%;margin:0;flex:none;transform:none;filter:none}
 .tile:hover .mosaic .aperks{opacity:.7}
+.mosaic .aperks .sp,.tile:hover .mosaic .aperks .sp{transform:none;transition:none;rotate:none;translate:none}
 .mosaic .ltr{position:absolute;top:0;left:0;right:0;font:800 clamp(130px,14vw,200px)/1 var(--show);letter-spacing:.04em;text-align:center;color:#fff;opacity:.13}
 .hunt .cx{left:52%}
 .mosaic .ltr span{color:var(--acc);opacity:1}
