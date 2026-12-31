@@ -8,7 +8,7 @@ const SB_KEY = 'sb_publishable_TkM7pWuEaOvgROVZfNvUvw_nJUN4Olb';
 const SB_PROVIDERS = ['discord'];
 
 (() => {
-  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'ovkey'];
+  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'friends'];
   const set0 = Storage.prototype.setItem, del0 = Storage.prototype.removeItem;
   const raw = k => localStorage.getItem(k);
   const stamp = () => +raw('syncstamp') || 0;
@@ -25,7 +25,7 @@ const SB_PROVIDERS = ['discord'];
   // Shared: header box, dropdown, change tracking, newer-copy-wins sync. A "backend" supplies load()/save().
   const box = document.createElement('div'); box.id = 'acct';
   document.querySelector('.site .wrap').insertBefore(box, document.getElementById('menu'));
-  let who = null, be = null, timer = 0, ready = false, note = '';
+  let who = null, be = null, timer = 0, ready = false, note = '', myCode = '';
   const menu = () => box.querySelector('.dmenu');
   const draw = () => {
     if (!who) {
@@ -45,14 +45,14 @@ const SB_PROVIDERS = ['discord'];
     if (t.closest('[data-open]')) { const m = menu(), b = t.closest('[data-open]'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden) }
     else if (t.closest('[data-prov]')) be.signIn(t.closest('[data-prov]').dataset.prov);
     else if (t.closest('[data-in]')) be.openLogin();
-    else if (t.closest('[data-out]')) { if (timer) await push(); await be.signOut(); who = null; tell(); ready = false; note = ''; draw() }
+    else if (t.closest('[data-out]')) { if (timer) await push(); await be.signOut(); who = null; myCode = ''; tell(); ready = false; note = ''; draw() }
   };
   document.addEventListener('click', e => { if (!box.contains(e.target) && menu()) menu().hidden = true });
 
   const push = async () => {
     clearTimeout(timer); timer = 0;
     if (!who || !ready) return;
-    try { await be.save({ t: stamp() || Date.now(), d: pack() }); if (note) { note = ''; draw() } }
+    try { await be.save({ t: stamp() || Date.now(), d: pack() }); be.after?.(); if (note) { note = ''; draw() } }
     catch (err) { note = 'Couldn’t save to your account just now. Your changes are kept on this device and will save next time.'; draw(); console.warn(err) }
   };
   const touched = k => { if (!KEYS.includes(k)) return; set0.call(localStorage, 'syncstamp', Date.now()); clearTimeout(timer); timer = setTimeout(push, 1200) };
@@ -71,8 +71,8 @@ const SB_PROVIDERS = ['discord'];
     }
     if (!cloud || JSON.stringify(cloud.d) != JSON.stringify(local)) await push();
   };
-  const tell = () => { window.dbdUser = who ? { name: who.name, pic: who.pic || '' } : null; dispatchEvent(new Event('dbduser')) };
-  const signedIn = async user => { who = user; tell(); draw(); try { await sync(await be.load()) } catch (err) { note = 'Couldn’t reach your account just now. Your changes are kept on this device.'; draw(); console.warn(err) } };
+  const tell = () => { window.dbdUser = who ? { name: who.name, pic: who.pic || '', code: myCode } : null; dispatchEvent(new Event('dbduser')) };
+  const signedIn = async user => { who = user; tell(); draw(); try { if (!(await sync(await be.load()))) be.after?.() } catch (err) { note = 'Couldn’t reach your account just now. Your changes are kept on this device.'; draw(); console.warn(err) } };
 
   // ---- Backend 1: Supabase with Discord / Twitch -------------------------------------------------------------------
   if (SB_URL && SB_KEY) {
@@ -85,21 +85,32 @@ const SB_PROVIDERS = ['discord'];
         const { data, error } = await sb.from('user_data').select('data,updated_at').eq('user_id', uid).maybeSingle();
         if (error) throw error; return data && { t: Date.parse(data.updated_at), d: data.data };
       },
-      save: async o => { const { error } = await sb.from('user_data').upsert({ user_id: uid, data: o.d, updated_at: new Date(o.t).toISOString() }); if (error) throw error }
+      save: async o => { const { error } = await sb.from('user_data').upsert({ user_id: uid, data: o.d, updated_at: new Date(o.t).toISOString() }); if (error) throw error },
+      // Your public profile for friends: a friend code, your Discord name and picture, and your saved builds
+      after: async () => {
+        if (!uid || !who) return; let b = []; try { b = JSON.parse(raw('mybuilds') || '[]') } catch { }
+        if (!myCode) { const { data } = await sb.from('profiles').select('code').eq('user_id', uid).maybeSingle(); myCode = data?.code || '' }
+        for (let t = 0; t < 4; t++) {
+          const code = myCode || [...crypto.getRandomValues(new Uint8Array(6))].map(x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
+          const { error } = await sb.from('profiles').upsert({ user_id: uid, code, name: who.name, avatar: who.pic || '', builds: b, updated_at: new Date().toISOString() });
+          if (!error) { if (myCode != code) { myCode = code; tell() } return }
+          if (error.code != '23505' || myCode) { console.warn('profile save failed', error.message); return }
+        }
+      }
     };
+    window.dbdFriends = async codes => { if (!sb || !codes.length) return []; const { data, error } = await sb.from('profiles').select('code,name,avatar,builds,updated_at').in('code', codes); if (error) throw error; return data || [] };
     draw();
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
     s.onload = async () => {
       sb = supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
-      window.dbdSB = sb; dispatchEvent(new Event('dbdsb')); // shared with the stream overlay sender
       sb.auth.onAuthStateChange((ev, session) => {
         const u = session?.user, id = u?.id || null;
         if (id && id !== uid) {
           uid = id;
           const m = u.user_metadata || {};
           setTimeout(() => signedIn({ name: m.custom_claims?.global_name || m.full_name || m.nickname || m.name || m.preferred_username || 'Player', pic: m.avatar_url || m.picture || '' }));
-        } else if (!id && uid) { uid = null; who = null; tell(); ready = false; draw() }
+        } else if (!id && uid) { uid = null; who = null; myCode = ''; tell(); ready = false; draw() }
       });
       await sb.auth.getSession(); // finishes the sign-in when you come back from Discord / Twitch
       if (/[?&](code|error)=/.test(location.search)) { // tidy the address and go back to the page you were on
