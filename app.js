@@ -468,7 +468,11 @@ const cdraw=()=>{const s=Object.keys(sface),n=s.filter(bsafe).length;$('cb').tex
 // Two survivor builds and a killer build that change every day
 let shown=-1;const today=()=>{const n=new Date(),d=Math.floor((n-n.getTimezoneOffset()*6e4)/864e5);if(d==shown)return;shown=d;const P=l=>l.filter(b=>b[2].includes('Meta')),B=P(builds),K=P(kall);const s1=B[d*37%B.length],s2=B[(d*37+33)%B.length],k1=K[d*131%K.length],k2=K.slice(d*131%K.length+1).concat(K).find(b=>b[5]!=k1[5])||K[(d*131+61)%K.length];
  // two survivor and two killer builds; survivor ones get a "Survivor" label where the killer's name goes
- $('htop').innerHTML=st([s1,k1,s2,k2].map(b=>b[5]?card(b):card(b).replace('<h3>','<span class="by sv">Survivor</span><h3>')))};today();
+ $('htop').innerHTML=st([s1,k1,s2,k2].map(b=>b[5]?card(b):card(b).replace('<h3>','<span class="by sv">Survivor</span><h3>')));
+ $('htop').querySelectorAll('.set button').forEach(b=>{const t=[...b.childNodes].filter(n=>n.nodeType==3);if(!t.length)return;const s=document.createElement('span');s.className='pl';s.textContent=t.map(n=>n.textContent).join('').replace(/\u00ad/g,'');t.forEach(n=>n.remove());b.append(s)});tfit()};
+// perk names on the home cards stay on one line: each shrinks just enough to fit (never squashed)
+const tfit=()=>{const A=$('htop')?.querySelectorAll('article');if(!A?.length||!A[0].offsetWidth)return;if(innerWidth<=640){A.forEach(a=>a.querySelectorAll('.pl').forEach(s=>{s.style.fontSize='';s.title=''}));return}A.forEach(a=>{const L=[...a.querySelectorAll('.pl')];let f=13.5;const set=()=>L.forEach(s=>s.style.fontSize=f+'px'),over=()=>L.some(s=>s.scrollWidth>s.clientWidth+.5);set();while(over()&&f>10){f-=.5;set()}L.forEach(s=>s.title=s.scrollWidth>s.clientWidth+.5?s.textContent:'')})};
+addEventListener('resize',()=>{clearTimeout(tfit.t);tfit.t=setTimeout(tfit,120)});document.fonts?.ready.then(tfit);addEventListener('hashchange',()=>setTimeout(tfit,50));today();
 // New meta builds arrive in meta.json between site updates: survivor [name, perks, styles, item and add-ons, tip], killer the same plus the
 // killer's name. "retired" lists builds that are no longer meta. Anything that doesn't check out is left alone
 const four=(b,r)=>okb(b)&&b[1].length==4&&new Set(b[1]).size==4&&b[1].every(p=>info[p][1]==r)&&typeof b[4]=='string';

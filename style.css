@@ -663,3 +663,13 @@ a.bpav{display:block}
  #htop .set button{font-size:12.5px;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal;hyphens:auto;-webkit-hyphens:auto}
  #htop .kit p{font-size:13px}
 }
+
+/* home perk names: one line, shrink to fit, no letter squeezing */
+#htop .set button{letter-spacing:normal!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+#htop .pl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;letter-spacing:normal}
+
+/* four builds of the day as 2 x 2 so every perk name fits on one line */
+#htop{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:640px){#htop{grid-template-columns:1fr!important}}
+@media(min-width:1181px){#htop article{padding:20px 22px!important}#htop .set{gap:8px!important}}
+@media(max-width:640px){#htop .pl{white-space:normal;overflow:visible;font-size:13px}}
