@@ -136,9 +136,15 @@ const gdraw=msg=>{reels.forEach(clearInterval);reels=[];const g=gen,k=isK(),am=a
 <div class="done"><p role="status">${msg||'Click any part to change it.'}</p>${g.lock.length?`<button class="sm" data-act="clear">${I.free}Unlock all</button>`:''}<button class="sm" data-act="undo"${past.length?'':' disabled'}>${I.undo}Undo</button><button class="sm" data-act="copy">${I.copy}Copy text</button><button class="sm" data-act="pic">${I.pic}Share picture</button><button class="sm hs" data-act="save" data-save="${esc(bkey(current()))}" aria-pressed="${kept(bkey(current()))}">${I.heart}Save</button></div>`};
 const current=()=>[(isK()?gen.main:gen.ch)+' build',[...gen.perks],[],isK()?[...gen.adds]:[gen.main,...gen.adds.filter(Boolean)],'Made in the generator.',isK()?gen.main:null,isK()?null:gen.ch,'g|'+[gen.main,isK()?'':gen.ch,...gen.adds,...gen.perks].join('|')];
 // Slot-machine spin: flick through random pictures, then land on the real one
-const spin=keys=>{if(calm)return;keys.forEach((k,i)=>{const el=$('gen').querySelector(`[data-slot=${k}] .sp`);if(!el)return;const end=el.style.backgroundPosition,kind=el.classList[1],n=kind=='perk'?perks.length:kind=='char'?45:kind=='surv'?Object.keys(sface).length:el.classList.contains('add15')?33:64;el.classList.add('roll');
- const t=setInterval(()=>el.style.backgroundPosition=pos(kind,1+Math.random()*(n-2)|0),65);reels.push(t);
- setTimeout(()=>{clearInterval(t);el.style.backgroundPosition=end;el.classList.remove('roll');el.classList.add('land')},380+i*110)})};
+// Rerolls spin like a slot machine: icons scroll past and slow down, names scramble and then decode. Slots stop left to right
+const glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@<>/=+*?!',scram=(t,keep=0)=>[...t].map((c,j)=>j<keep||c==' '?c:glyph[Math.random()*glyph.length|0]).join('');
+const decode=(x,t)=>{let k=0;const f=()=>{k+=Math.max(1,t.length/9|0);x.textContent=k>=t.length?t:scram(t,k);if(k<t.length)reels.push(setTimeout(f,28))};f()};
+const spin=keys=>{if(calm)return;keys.forEach((k,i)=>{const b=$('gen').querySelector(`[data-slot=${k}]`),el=b?.querySelector('.sp');if(!el)return;const end=el.style.backgroundPosition,kind=el.classList[1],n=kind=='perk'?perks.length:kind=='char'?45:kind=='surv'?Object.keys(sface).length:el.classList.contains('add15')?33:64;
+ const name=b.querySelector('b'),word=name?.textContent||'',stop=performance.now()+620+i*150;let gap=42;el.classList.add('roll');b.classList.add('spinning');
+ const tick=()=>{if(!el.isConnected)return;if(performance.now()>=stop){el.style.backgroundPosition=end;el.classList.remove('roll');el.classList.add('land');b.classList.remove('spinning');if(name)decode(name,word);return}
+  el.style.backgroundPosition=pos(kind,1+Math.random()*(n-2)|0);el.animate?.([{transform:'translateY(-60%)',opacity:.25},{transform:'none',opacity:1}],{duration:gap,easing:'ease-out'});
+  if(name)name.textContent=scram(word);gap=Math.min(gap*1.07+3,130);reels.push(setTimeout(tick,gap))};
+ tick()})};
 const setp=(k,v)=>{const i=+k[1];if(k=='c')gen.ch=v||any(Object.keys(sface),[gen.ch]);else if(k=='m'){gen.main=v||pickMain(gen.main);rollAdds()}else{const l=k[0]=='a'?gen.adds:gen.perks,was=l[i];if(!v)l[i]=null;l[i]=v||(k[0]=='a'?pickAdd:pickPerk)([...l,was])}};
 const free=()=>[isK()?null:'c','m','a0','a1','p0','p1','p2','p3'].filter(k=>k&&!locked(k));
 const roll=()=>{save();rollAll();gdraw('New build rolled.');spin(free())};
