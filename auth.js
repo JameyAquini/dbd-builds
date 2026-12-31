@@ -8,7 +8,7 @@ const SB_KEY = 'sb_publishable_TkM7pWuEaOvgROVZfNvUvw_nJUN4Olb';
 const SB_PROVIDERS = ['discord'];
 
 (() => {
-  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'quiz'];
+  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'quiz', 'quiztr'];
   const set0 = Storage.prototype.setItem, del0 = Storage.prototype.removeItem;
   const raw = k => localStorage.getItem(k);
   const stamp = () => +raw('syncstamp') || 0;

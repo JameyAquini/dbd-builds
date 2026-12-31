@@ -615,20 +615,20 @@ const qday=()=>new Date().toISOString().slice(0,10),qrng=seed=>{let a=0;for(cons
 const qpick=(l,r,n,not=[])=>{const o=[],c=l.filter(x=>!not.includes(x));while(o.length<n&&c.length)o.push(c.splice(Math.floor(r()*c.length),1)[0]);return o};
 const qhead={"char":[[0.538,0.216],[0.428,0.177],[0.365,0.171],[0.469,0.222],[0.572,0.212],[0.496,0.177],[0.535,0.204],[0.524,0.173],[0.459,0.181],[0.5,0.196],[0.388,0.19],[0.527,0.208],[0.489,0.169],[0.482,0.21],[0.589,0.198],[0.512,0.251],[0.476,0.227],[0.599,0.169],[0.421,0.194],[0.339,0.169],[0.463,0.224],[0.491,0.171],[0.418,0.249],[0.513,0.188],[0.633,0.194],[0.502,0.22],[0.573,0.27],[0.65,0.167],[0.444,0.222],[0.543,0.175],[0.342,0.21],[0.487,0.229],[0.478,0.169],[0.6,0.253],[0.277,0.19],[0.465,0.182],[0.43,0.206],[0.347,0.169],[0.422,0.169],[0.465,0.173],[0.441,0.171],[0.52,0.186],[0.532,0.206],[0.449,0.171],[0.445,0.204],null,null,null],"surv":[[0.466,0.182],[0.602,0.194],[0.538,0.192],[0.401,0.208],[0.587,0.198],[0.501,0.21],[0.401,0.206],[0.409,0.198],[0.596,0.208],[0.377,0.2],[0.415,0.202],[0.431,0.196],[0.524,0.206],[0.474,0.21],[0.429,0.186],[0.444,0.21],[0.561,0.204],[0.516,0.188],[0.424,0.241],[0.629,0.188],[0.619,0.196],[0.382,0.214],[0.583,0.184],[0.603,0.182],[0.382,0.216],[0.517,0.214],[0.493,0.206],[0.414,0.21],[0.444,0.196],[0.388,0.19],[0.579,0.212],[0.429,0.19],[0.655,0.198],[0.389,0.188],[0.62,0.214],[0.407,0.173],[0.426,0.206],[0.363,0.188],[0.458,0.173],[0.518,0.206],[0.636,0.239],[0.489,0.218],[0.484,0.22],[0.399,0.194],[0.624,0.21],[0.465,0.243],[0.517,0.202],[0.504,0.216],[0.524,0.231],[0.48,0.243],[0.443,0.227],[0.469,0.249],[0.465,0.214],[0.561,0.204],[0.496,0.184],null]};
 const qkind={p:'Which perk is this?',k:'Which killer is this?',s:'Which survivor is this?',t:'Whose terror radius is this?'};
-let qtr={};fetch('tr/list.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(d=>{qtr=Object.fromEntries(Object.entries(d||{}).filter(([k,f])=>k in kface&&/^[\w.-]+\.(mp3|ogg|m4a|webm)$/i.test(f)));if(!$('v-quiz').hidden){qrun=null;qdraw()}}).catch(()=>{});
+let qtr={};fetch('tr/list.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(d=>{const okf=f=>typeof f=='string'&&/^[\w.-]+\.(mp3|ogg|m4a|webm)$/i.test(f);qtr=Object.fromEntries(Object.entries(d||{}).map(([k,f])=>[k,typeof f=='string'?{tr:f}:f||{}]).filter(([k,f])=>k in kface&&okf(f.tr)&&(!f.chase||okf(f.chase))));if(!$('v-quiz').hidden){qrun=null;qdraw()}}).catch(()=>{});
 const qhasTR=()=>Object.keys(qtr).length>=4;
 const qmake=(t,r)=>{let a,pool;if(t=='p'){a=qpick(perks,r,1)[0];pool=perks.filter(p=>info[p][1]==info[a][1])}else if(t=='t'){a=qpick(Object.keys(qtr),r,1)[0];pool=Object.keys(kface)}else if(t=='k'){a=qpick(Object.keys(kface),r,1)[0];pool=Object.keys(kface)}else{a=qpick(Object.keys(sface),r,1)[0];pool=Object.keys(sface)}
  const opts=[a,...qpick(pool,r,3,[a])];for(let i=opts.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
  let z='';if(t=='k'||t=='s'){const h=(t=='k'?qhead.char[kface[a]]:qhead.surv[sface[a]])||[.5,.2],S=2.6,hx=h[0]+(r()-.5)*.1,hy=h[1]+r()*.12,c=(v,lo)=>Math.min(0,Math.max(lo,v));z=`${S};--tx:${(c(.5/S-hx,1/S-1)*100).toFixed(1)}%;--ty:${(c(.5/S-hy,1/S-1)*100).toFixed(1)}%`}
  return{t,a,opts,z}};
-const qdaily=d=>{const r=qrng('dbd-quiz-'+d),types=[...(qhasTR()?'pppkkkssst':'ppppkkksss')];for(let i=types.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[types[i],types[j]]=[types[j],types[i]]}return types.map(t=>qmake(t,r))};
+const qdaily=d=>{const r=qrng('dbd-quiz-'+d),types=[...'ppppkkksss'];for(let i=types.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[types[i],types[j]]=[types[j],types[i]]}return types.map(t=>qmake(t,r))};
 let qs={d:{},best:{},sd:'',sn:0};try{qs={...qs,...JSON.parse(localStorage.getItem('quiz')||'{}')}}catch{}
 const qkeep=()=>{const keep=Object.keys(qs.d).sort().slice(-40);qs.d=Object.fromEntries(keep.map(k=>[k,qs.d[k]]));try{localStorage.setItem('quiz',JSON.stringify(qs))}catch{}};
 let qmode='daily',qtype='m',qrun=null;
 const qnum=d=>Math.floor((Date.parse(d)-Date.parse('2026-12-31'))/864e5)+1;
 // Terror radius player: one shared audio element; the rings pulse while it plays
 const qaudio=new Audio();qaudio.preload='auto';qaudio.onplay=qaudio.onpause=qaudio.onended=()=>$('qz')?.querySelector('.qtr')?.classList.toggle('playing',!qaudio.paused);
-const qplay=(q,force)=>{if(q?.t!='t')return;const src='tr/'+qtr[q.a];if(!qaudio.src.endsWith(src)){qaudio.src=src;qaudio.currentTime=0}else if(!force&&!qaudio.paused){qaudio.pause();return}qaudio.play().catch(()=>{})};
+const qplay=(q,force)=>{if(q?.t!='t')return;const src='tr/'+qtr[q.a].tr;if(!qaudio.src.endsWith(src)){qaudio.src=src;qaudio.currentTime=0}else if(!force&&!qaudio.paused){qaudio.pause();return}qaudio.play().catch(()=>{})};
 const qpic=q=>q.t=='p'?`<div class="qimg qperk">${pk(q.a)}</div>`:q.t=='t'?`<div class="qimg qtr"><i></i><i></i><i></i><button class="qplay" data-qg="play" aria-label="Play the terror radius"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></button><small>Tap to play</small></div>`:`<div class="qimg qface" style="--s:${q.z}">${q.t=='k'?face(q.a):sp('surv',sface[q.a])}</div>`;
 const qlet='ABCD';
 const qcard=(q,picked,head,next)=>{const done=picked!=null,ok=done&&q.opts[picked]==q.a;return`<div class="qcard${done?' qdone':''}">${head}<div class="qbody"><div class="qpic">${qpic(q)}</div><div class="qside"><p class="qask">${qkind[q.t]}</p>
@@ -637,8 +637,8 @@ const qcard=(q,picked,head,next)=>{const done=picked!=null,ok=done&&q.opts[picke
 const qmarks=m=>[...m].map(c=>c=='1'?'🟩':'🟥').join('');
 const qshare=(d,m)=>`DBD quiz #${qnum(d)}: ${[...m].filter(c=>c=='1').length}/10\n${qmarks(m)}\n${location.origin+location.pathname}#quiz`;
 const qleft=()=>{const t=new Date(),n=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()+1)-t;return `${Math.floor(n/36e5)}h ${Math.floor(n/6e4)%60}m`};
-const qnew=()=>qmake(qtype=='m'?(qhasTR()?'pkst':'pks')[Math.floor(Math.random()*(qhasTR()?4:3))]:qtype,Math.random);
-const qdraw=()=>{press('qmode',qmode);const T=$('qtype');T.hidden=qmode!='endless';T.querySelector('[data-v=t]').hidden=!qhasTR();if(qtype=='t'&&!qhasTR())qtype='m';press('qtype',qtype);let h='',cur_q=null;
+const qnew=()=>qmake(qtype=='m'?'pks'[Math.floor(Math.random()*3)]:qtype,Math.random);
+const qdraw=()=>{$('qmode').querySelector('[data-v=tr]').hidden=!qhasTR();if(qmode=='tr'&&!qhasTR())qmode='daily';press('qmode',qmode);if(qmode=='tr'){$('qtype').hidden=true;return trdraw()}const T=$('qtype');T.hidden=qmode!='endless';press('qtype',qtype);let h='',cur_q=null;
  if(qmode=='daily'){const d=qday(),L=qdaily(d),cur=qs.d[d]||{m:''},i=cur.m.length;
   if(i>=10&&!(qrun?.day==d&&qrun.show!=null)){const sc=[...cur.m].filter(c=>c=='1').length;
    h=`<div class="qend"><p class="qtag">Daily quiz #${qnum(d)}</p><b class="qbig">${sc}<small>/10</small></b><p class="qline">${qmarks(cur.m)}</p>
@@ -650,24 +650,69 @@ const qdraw=()=>{press('qmode',qmode);const T=$('qtype');T.hidden=qmode!='endles
    h=qcard(q,picked,`<div class="qhead"><span>Daily #${qnum(d)}</span>${bar}<span>${Math.min(shown+1,10)}/10</span></div>`,`<button class="go qgo" data-qg="next">${shown>=9?'See your score':'Next'} <kbd>↵</kbd></button>`)}}
  else{if(!qrun||qrun.day)qrun={n:0,q:qnew(),pick:null};const q=qrun.q,best=qs.best[qtype]||0,ok=qrun.pick!=null&&q.opts[qrun.pick]==q.a;cur_q=q;
   h=qcard(q,qrun.pick,`<div class="qhead"><span class="qchip">Streak <b>${qrun.n}</b></span><span class="qchip">Best <b>${best}</b></span></div>`,`<button class="go qgo" data-qg="${ok?'next':'again'}">${ok?'Next':'Start again'} <kbd>↵</kbd></button>`)}
- $('qz').innerHTML=h;if(cur_q?.t!='t'||!qaudio.src.endsWith('tr/'+qtr[cur_q.a]))qaudio.pause();$('qz').querySelector('.qtr')?.classList.toggle('playing',!qaudio.paused)};
+ $('qz').innerHTML=h;if(cur_q?.t!='t'||!qaudio.src.endsWith('tr/'+qtr[cur_q.a]?.tr))qaudio.pause();$('qz').querySelector('.qtr')?.classList.toggle('playing',!qaudio.paused)};
 const qanswer=i=>{if(qmode=='daily'){const d=qday(),L=qdaily(d),cur=qs.d[d]||{m:''},n=cur.m.length;if(n>=10||qrun?.day==d&&qrun.show!=null&&qrun.pick!=null)return;const ok=L[n].opts[i]==L[n].a;
   cur.m+=ok?'1':'0';qs.d[d]=cur;if(cur.m.length==10){const y=new Date(Date.parse(d)-864e5).toISOString().slice(0,10);qs.sn=qs.sd==y?qs.sn+1:qs.sd==d?qs.sn:1;qs.sd=d}qrun={day:d,show:n,pick:i};qkeep()}
  else{if(qrun.pick!=null)return;qrun.pick=i;const ok=qrun.q.opts[i]==qrun.q.a;if(ok){qrun.n++;if(qrun.n>(qs.best[qtype]||0)){qs.best[qtype]=qrun.n;qkeep()}}}
  qdraw();$('qz').querySelector('.qgo')?.focus({preventScroll:true})};
 const qcur=()=>{if(qmode=='endless')return qrun?.q;const d=qday(),cur=qs.d[d]||{m:''};const i=qrun?.day==d&&qrun.show!=null?qrun.show:cur.m.length;return i<10?qdaily(d)[i]:null};
 const qnext=g=>{if(qmode=='daily'||g=='again')qrun=null;else qrun={n:qrun.n,q:qnew(),pick:null};qdraw();$('qz').querySelector('[data-qa]')?.focus({preventScroll:true});const q=qcur();if(q?.t=='t')qplay(q,1)};
-$('qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.qa!=null)return qanswer(+b.dataset.qa);const g=b.dataset.qg;
+
+// Terror radius game: hear a killer's music from far away, and each wrong guess or skip plays it longer and closer.
+// Distance is simulated by playing the clip quieter and more muffled; the last two stages use chase music when there is one.
+const trStages=[['32 M',1,32],['32 M',3,32],['16 M',6,16],['8 M',10,8],['Chase',16,0],['Chase',0,0]];
+const trSound={32:[700,.32],16:[1800,.55],8:[5000,.8],0:[20000,1]};
+let trg={},trAud=null,trCtx=null,trNodes=null,trTimer=0,trOpen=-1,trMenu=0,trFree=null;
+try{trg=JSON.parse(localStorage.getItem('quiztr')||'{}')}catch{}
+const trKeep=()=>{const k=Object.keys(trg).filter(x=>/^\d{4}-/.test(x)).sort().slice(-40);trg=Object.fromEntries(k.map(x=>[x,trg[x]]));try{localStorage.setItem('quiztr',JSON.stringify(trg))}catch{}};
+const trToday=()=>{const l=Object.keys(qtr).sort(),r=qrng('dbd-tr-'+qday());return l[Math.floor(r()*l.length)]};
+const trGame=()=>trFree||(trg[qday()]??={g:[]});
+const trAns=()=>trFree?trFree.a:trToday();
+const trOver=g=>g.g.includes(trAns())||g.g.length>=6;
+const trStop=()=>{clearTimeout(trTimer);trAud?.pause();document.querySelectorAll('.trst.on').forEach(x=>x.classList.remove('on'))};
+const trPlay=i=>{const a=trAns(),f=qtr[a];if(!f)return;const [,secs,dist]=trStages[i],src='tr/'+(dist==0&&f.chase?f.chase:f.tr);trStop();
+ if(!trAud){trAud=new Audio();trAud.crossOrigin='anonymous';try{trCtx=new (window.AudioContext||window.webkitAudioContext)();const s=trCtx.createMediaElementSource(trAud),lp=trCtx.createBiquadFilter(),g=trCtx.createGain();lp.type='lowpass';s.connect(lp).connect(g).connect(trCtx.destination);trNodes={lp,g}}catch{trCtx=null}}
+ const [hz,vol]=trSound[dist];if(trNodes){trNodes.lp.frequency.value=hz;trNodes.g.gain.value=vol;trAud.volume=1}else trAud.volume=vol;trCtx?.resume?.();
+ if(!trAud.src.endsWith(src))trAud.src=src;trAud.currentTime=0;trAud.play().catch(()=>{});
+ const el=$('qz').querySelector(`[data-trs="${i}"]`);el?.classList.add('on');el?.style.setProperty('--d',(secs||Math.max(4,trAud.duration||20))+'s');
+ if(secs)trTimer=setTimeout(trStop,secs*1000);else trAud.onended=trStop};
+const trLeft=()=>{const t=new Date(),n=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()+1)-t;return `${Math.floor(n/36e5)}h ${Math.floor(n/6e4)%60}m`};
+const trShare=g=>`DBD terror radius #${qnum(qday())}: ${g.g.includes(trAns())?g.g.length:'X'}/6\n${[0,1,2,3,4,5].map(i=>i<g.g.length?(g.g[i]==trAns()?'🟩':g.g[i]?'🟥':'⬛'):'⬜').join('')}\n${location.origin+location.pathname}#quiz`;
+const trdraw=()=>{const g=trGame(),a=trAns(),over=trOver(g),won=g.g.includes(a),now=Math.min(g.g.length,5),reach=over?5:now;
+ const tiles=trStages.map(([lab,secs],i)=>`<button class="trst${i<=reach?'':' lock'}${i==now&&!over?' cur':''}" data-trs="${i}"${i<=reach?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg><b>${lab}</b><small>${secs?secs+'s':'Full'}</small><span class="trm">${[0,1,2,3,4,5].map(j=>`<i class="${j<=i?'r':''}"></i>`).join('')}</span><em></em></button>`).join('');
+ const rows=[0,1,2,3,4,5].map(i=>{const x=g.g[i];return`<li class="${i<g.g.length?(x==a?'ok':x?'bad':'skip'):''}">${i<g.g.length?(x?(x==a?'✓ ':'✗ ')+esc(x):'Skipped'):''}</li>`}).join('');
+ const head=trFree?`<span class="qchip">Unlimited</span><span class="qchip">Played <b>${trg.free?.p||0}</b> · Won <b>${trg.free?.w||0}</b></span>`:`<span>Terror radius #${qnum(qday())}</span><span>${over?'Done':`Guess ${now+1} of 6`}</span>`;
+ const end=over?`<div class="trend ${won?'ok':'no'}">${face(a)}<div><p>${won?`Got it in ${g.g.length}!`:'Out of guesses.'}</p><b>${esc(a)}</b></div><div class="duo">${trFree?'':'<button class="go" data-tr="copy">Copy result</button>'}<button class="go alt" data-tr="free">${trFree?'Next killer':'Play unlimited'}</button></div>${trFree?'':`<small>New killer in ${trLeft()}</small>`}</div>`
+  :`<div class="trguess"><div class="trbox"><input id="trin" placeholder="Type a killer…" autocomplete="off" spellcheck="false" aria-label="Your guess" role="combobox" aria-expanded="false" aria-controls="trlist"><ul id="trlist" role="listbox" hidden></ul></div><button class="go" data-tr="guess">Guess</button><button class="go alt" data-tr="skip">Skip${now<5?(trStages[now+1][1]?` (+${trStages[now+1][1]-trStages[now][1]}s)`:' (full)'):''}</button></div>`;
+ $('qz').innerHTML=`<div class="qcard trcard"><div class="qhead">${head}</div><div class="trgrid">${tiles}</div><div class="trbody">${end}<ol class="trrows">${rows}</ol></div></div>`;
+ if(!over)$('trin')?.focus({preventScroll:true})};
+const trList=()=>{const v=norm($('trin').value.trim()),g=trGame(),L=$('trlist');const m=v?Object.keys(kface).filter(k=>!g.g.includes(k)&&(norm(k).includes(v)||norm(k.replace(/^The /,'')).startsWith(v))).sort((x,y)=>norm(x.replace(/^The /,'')).startsWith(v)?-1:norm(y.replace(/^The /,'')).startsWith(v)?1:0).slice(0,7):[];
+ trOpen=m.length?Math.min(Math.max(trOpen,0),m.length-1):-1;L.innerHTML=m.map((k,i)=>`<li role="option" data-k="${esc(k)}" aria-selected="${i==trOpen}">${face(k)}<span>${esc(k)}</span></li>`).join('');L.hidden=!m.length;$('trin').setAttribute('aria-expanded',!!m.length)};
+const trGuess=x=>{const g=trGame();if(trOver(g))return;if(x&&!(x in kface)){toast('Pick a killer from the list');return}if(x&&g.g.includes(x))return;g.g.push(x||'');trStop();
+ if(trFree&&trOver(g)){trg.free=trg.free||{p:0,w:0};trg.free.p++;if(g.g.includes(trFree.a))trg.free.w++}trKeep();trdraw();if(!trOver(g))setTimeout(()=>trPlay(Math.min(g.g.length,5)),250)};
+$('qz').addEventListener('input',e=>{if(e.target.id=='trin'){trOpen=0;trList()}});
+$('qz').addEventListener('keydown',e=>{if(e.target.id!='trin')return;const L=$('trlist'),n=L.children.length;
+ if(e.key=='ArrowDown'&&n){e.preventDefault();trOpen=(trOpen+1)%n;trList()}else if(e.key=='ArrowUp'&&n){e.preventDefault();trOpen=(trOpen-1+n)%n;trList()}
+ else if(e.key=='Enter'){e.preventDefault();e.stopPropagation();const k=L.children[trOpen]?.dataset.k;if(k)trGuess(k);else{const v=norm(e.target.value.trim()),hit=Object.keys(kface).find(x=>norm(x)==v||norm(x.replace(/^The /,''))==v);trGuess(hit||e.target.value.trim())}}
+ else if(e.key=='Escape'){L.hidden=true}});
+$('qz').addEventListener('click',e=>{if(qmode!='tr')return;const li=e.target.closest('#trlist li');if(li)return trGuess(li.dataset.k);const st=e.target.closest('[data-trs]');if(st&&!st.disabled){st.classList.contains('on')?trStop():trPlay(+st.dataset.trs);return}
+ const b=e.target.closest('[data-tr]');if(!b)return;const t=b.dataset.tr;
+ if(t=='guess'){const v=$('trin').value.trim(),k=$('trlist').children[trOpen]?.dataset.k,nv=norm(v),hit=k||Object.keys(kface).find(x=>norm(x)==nv||norm(x.replace(/^The /,''))==nv);if(!v)return $('trin').focus();trGuess(hit||v)}
+ else if(t=='skip')trGuess('');
+ else if(t=='free'){const l=Object.keys(qtr);trFree={a:l[Math.floor(Math.random()*l.length)],g:[]};trdraw();trPlay(0)}
+ else if(t=='copy')(navigator.clipboard?.writeText(trShare(trGame()))||Promise.reject()).then(()=>toast('Result copied, paste it anywhere'),()=>toast('Your browser blocked copying'))});
+document.addEventListener('click',e=>{const L=$('trlist');if(L&&!e.target.closest('.trbox'))L.hidden=true});
+$('qz').onclick=e=>{if(qmode=='tr')return;const b=e.target.closest('button');if(!b)return;if(b.dataset.qa!=null)return qanswer(+b.dataset.qa);const g=b.dataset.qg;
  if(g=='play')qplay(qcur());else if(g=='next'||g=='again')qnext(g);else if(g=='endless'){qmode='endless';qrun=null;qdraw()}else if(g=='copy'){const d=qday();(navigator.clipboard?.writeText(qshare(d,qs.d[d].m))||Promise.reject()).then(()=>toast('Result copied, paste it anywhere'),()=>toast('Your browser blocked copying'))}};
-$('qmode').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v&&v!=qmode){qmode=v;qrun=null;qdraw()}};
+$('qmode').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v&&v!=qmode){trStop();qmode=v;qrun=null;trFree=null;qdraw();if(v=='tr'&&!trOver(trGame()))setTimeout(()=>trPlay(Math.min(trGame().g.length,5)),200)}};
 $('qtype').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v&&v!=qtype){qtype=v;qrun=null;qdraw();const q=qcur();if(q?.t=='t')qplay(q,1)}};
-addEventListener('keydown',e=>{if($('v-quiz').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase(),n='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
+addEventListener('keydown',e=>{if($('v-quiz').hidden||qmode=='tr'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase(),n='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
  if(n>=0){const b=$('qz').querySelector(`[data-qa="${n}"]:not([disabled])`);if(b){e.preventDefault();b.click()}}else if(e.key=='Enter'){const b=$('qz').querySelector('.qgo');if(b&&document.activeElement!=b){e.preventDefault();b.click()}}else if(k==' '&&qcur()?.t=='t'&&document.activeElement?.tagName!='BUTTON'){e.preventDefault();qplay(qcur())}});
 // Pages
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
 const underline=()=>{const a=document.querySelector('nav [aria-current]');if(a)$('bar').style.transform=`translateX(${a.offsetLeft+17}px) scaleX(${Math.max(a.offsetWidth-34,1)/100})`};
 let calmdown;
-const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('picker').close();if($('pic').open)$('pic').close();if($('allb').open)$('allb').close();const [h,kn]=location.hash.slice(1).split('/'),was=bk+sk;bk=h=='builds'&&Object.keys(kbuilds).find(k=>slug(k)==kn)||'';sk=h=='builds'&&!bk&&Object.keys(sface).find(k=>slug(k)==kn)||'';if(bk+sk&&bk+sk!=was){side=bk?'k':'s';cat='';$('q').value=''}if(bk+sk!=was)draw();const v=h&&$('v-'+h)?h:'home';if(v=='my-builds')edraw();if(v=='bodyguard')bdraw();if(v=='hardcore')hdraw();if(v=='streaks')wdraw();if(v=='adept')adraw();if(v=='alphabet')ldraw();if(v=='quiz')qdraw();else qaudio?.pause?.();if(v=='challenges')cdraw();if(v=='bingo')nopen(kn);else if(room){document.querySelector('.party')?.remove();if(room.s?.p[room.me])toast('You left the bingo game');leave()}if(v=='home')today();
+const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('picker').close();if($('pic').open)$('pic').close();if($('allb').open)$('allb').close();const [h,kn]=location.hash.slice(1).split('/'),was=bk+sk;bk=h=='builds'&&Object.keys(kbuilds).find(k=>slug(k)==kn)||'';sk=h=='builds'&&!bk&&Object.keys(sface).find(k=>slug(k)==kn)||'';if(bk+sk&&bk+sk!=was){side=bk?'k':'s';cat='';$('q').value=''}if(bk+sk!=was)draw();const v=h&&$('v-'+h)?h:'home';if(v=='my-builds')edraw();if(v=='bodyguard')bdraw();if(v=='hardcore')hdraw();if(v=='streaks')wdraw();if(v=='adept')adraw();if(v=='alphabet')ldraw();if(v=='quiz')qdraw();else{qaudio?.pause?.();trStop?.()}if(v=='challenges')cdraw();if(v=='bingo')nopen(kn);else if(room){document.querySelector('.party')?.remove();if(room.s?.p[room.me])toast('You left the bingo game');leave()}if(v=='home')today();
  document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!='v-'+v;x.classList.toggle('in',!x.hidden)});if(v=='bingo'){dealt=1;ndraw()}clearTimeout(calmdown);calmdown=setTimeout(()=>$('v-'+v).classList.remove('in'),1100);
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+(['bodyguard','hardcore','bingo','streaks','adept','alphabet'].includes(v)?'challenges':v=='my-builds'?'builds':v)){a.setAttribute('aria-current','page');$('where').textContent=a.textContent}else a.removeAttribute('aria-current')});
  $('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);underline();light()};
