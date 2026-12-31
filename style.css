@@ -41,7 +41,7 @@ nav{display:none;position:absolute;inset:100% 0 auto;background:var(--bg);border
 .hero .wrap{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:36px}
 .hero h1{font-size:clamp(54px,8.500vw,118px);line-height:.86;margin:0;text-shadow:0 4px 30px #000a}.hero p{font-size:19px;margin:16px 0 22px;max-width:46ch}
 .duo{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:600px){.hero{height:600px}.hero img{object-position:50% 30%;translate:0 -70px}}
+@media(max-width:600px){.hero{height:600px}.hero img{object-position:50% 0}}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:52px 0 18px}.head a{color:var(--dim);font-weight:600;text-underline-offset:4px}.head a:hover{color:#fff}
 .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:20px 26px;border-radius:var(--r);background:linear-gradient(90deg,var(--glow),var(--up) 58%)}
 .mini{display:flex;flex-wrap:wrap;gap:12px 26px}.mini button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-weight:600;text-align:left}.mini .sp{width:64px}
@@ -274,4 +274,4 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 @media(max-width:640px){.wnow b{font-size:40px}.lbig{font-size:96px}.lgrp{grid-template-columns:28px minmax(0,1fr);gap:8px}.lgrp h3{font-size:26px}}
 
 
-@media(min-width:901px){.hero{height:clamp(600px,47vw,860px)}.hero img{left:50%;width:min(100%,1920px);translate:-50% 0;object-position:50% 30%;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}.hero .wrap{text-align:center}.hero h1{font-size:clamp(54px,5.6vw,100px)}.hero p{margin-inline:auto}.hero .duo{justify-content:center}}
+@media(min-width:901px){.hero{height:clamp(600px,47vw,860px)}.hero img{left:50%;width:min(100%,1920px);translate:-50% 0;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}}
