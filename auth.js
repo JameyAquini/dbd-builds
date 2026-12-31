@@ -1,5 +1,5 @@
 // Accounts: log in with a name + password and your builds and challenge progress follow you to any device.
-// Saves live in the same database as bingo rooms. Each account is stored under a random-looking address made from
+// Saves live in the same database as bingo rooms, under /acct. Each account is stored under a random-looking address made from
 // the name AND password, and is encrypted with a key made from the password, so nobody else can find or read it.
 (() => {
   const DB = (window.relayCfg || ['https://dbd-bingo-e01a0-default-rtdb.firebaseio.com'])[0];
@@ -25,7 +25,7 @@
   const open = async s => { const [iv, d] = s.split('.'); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, key, unb64(d)))) };
 
   // --- database (same REST style as bingo) -----------------------------------------------------------------------------
-  const url = id => `${DB}/bingo/acct-${id}/s.json`;
+  const url = id => `${DB}/acct/${id}.json`;
   const get = async id => { const r = await fetch(url(id), { cache: 'no-store' }); if (!r.ok) throw r.status; return r.json() };
   const put = async (id, v) => { const r = await fetch(url(id), { method: 'PUT', body: JSON.stringify(v), keepalive: v.length < 60000 }); if (!r.ok) throw r.status };
 
