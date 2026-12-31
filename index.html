@@ -11,7 +11,7 @@
 <meta name="twitter:image" content="https://jameyaquini.github.io/dbd-builds/og.jpg">
 <link rel="icon" href="ic-bp.webp?v=f5c1d485" type="image/webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=2799dc22"></head><body>
+<link rel="stylesheet" href="style.css?v=5b3d3b5f"></head><body>
 <header class="site"><div class="wrap"><span id="where">Home</span>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#builds">Builds</a><a href="#perks">Perks</a><a href="#generator">Generator</a><a href="#challenges">Challenges</a><a href="#shrine">Shrine</a><a href="#codes">Codes</a><i id="bar" aria-hidden="true"></i></nav></div></header>
@@ -31,14 +31,13 @@
 </div></section>
 
 <section class="view wrap" id="v-builds" hidden><h1>Builds</h1>
-<div class="tools"><div class="seg" id="bside"><button data-v="s">Survivor</button><button data-v="k">Killer</button></div><select id="cat"></select><label class="find"><span class="sr">Search builds or perks</span><input id="q" type="search" placeholder="Search builds or perks" autocomplete="off"></label><a class="sm comlink" href="#community">Community</a><a class="sm mylink" id="mylink" href="#my-builds"></a></div>
+<div class="tools"><div class="seg" id="bside"><button data-v="s">Survivor</button><button data-v="k">Killer</button></div><select id="cat"></select><label class="find"><span class="sr">Search builds or perks</span><input id="q" type="search" placeholder="Search builds or perks" autocomplete="off"></label><a class="sm mylink" id="mylink" href="#community"></a></div>
 <div class="reel" id="sreel" tabindex="0" aria-label="Survivors"></div><div id="khead" hidden></div><p id="n" class="dim" role="status"></p><div class="grid" id="grid"></div><button class="go alt" id="more" hidden></button></section>
 
-<section class="view wrap" id="v-community" hidden><a href="#builds" class="back">← All builds</a><div class="mtop"><h1>Community builds</h1><button class="go" id="cmshare">Share a build</button></div>
-<p class="lead">Builds made and shared by players. Upvote the ones that work, and press the heart to save one to My builds.</p>
+<section class="view wrap" id="v-my-builds" hidden><a href="#builds" class="back">← All builds</a><div class="mtop"><h1>Community builds</h1><div class="seg" id="mtab"><button data-v="all">Community</button><button data-v="mine">Mine</button><button data-v="friends">Friends</button></div></div>
+<div id="cmpane"><p class="lead">Builds made by players. Upvote the ones that work, and press the heart to save one to your own list.</p>
 <div class="tools"><div class="seg" id="cmrole"><button data-v="">All</button><button data-v="s">Survivor</button><button data-v="k">Killer</button></div><div class="seg" id="cmsort"><button data-v="top">Top</button><button data-v="new">New</button></div><label class="find"><span class="sr">Search community builds</span><input id="cmq" type="search" placeholder="Search builds, perks or players" autocomplete="off"></label></div>
-<div class="grid" id="cmgrid"></div><button class="sm cmore" id="cmmore" hidden>Load more</button></section>
-<section class="view wrap" id="v-my-builds" hidden><a href="#builds" class="back">← All builds</a><div class="mtop"><h1>My builds</h1><div class="seg" id="mtab"><button data-v="mine">Mine</button><button data-v="friends">Friends</button></div></div><div id="fr" hidden></div><div id="mlist"><p class="lead">Make your own builds and keep the ones you like. They’re saved in this browser.</p><div class="mbar"><div class="chips" id="mside" role="group" aria-label="Role"></div><button class="go" data-make="s">New survivor build</button><button class="go" data-make="k">New killer build</button></div><div class="grid" id="mine"></div></div><div id="maker" hidden></div></section>
+<div class="grid" id="cmgrid"></div><button class="sm cmore" id="cmmore" hidden>Load more</button></div><div id="fr" hidden></div><div id="mlist"><p class="lead">Your builds. Make your own, keep ones you like, and switch any you made to <b>Public</b> to share them in Community.</p><div class="mbar"><div class="chips" id="mside" role="group" aria-label="Role"></div><button class="go" data-make="s">New survivor build</button><button class="go" data-make="k">New killer build</button></div><div class="grid" id="mine"></div></div><div id="maker" hidden></div></section>
 
 <section class="view wrap" id="v-perks" hidden><h1>Perks</h1><p class="lead">Hover over or tap any perk to see what it does.</p>
 <div class="tools"><label class="find"><span class="sr">Search perks or characters</span><input id="pq" type="search" placeholder="Search perks, characters or effects" autocomplete="off"></label><div class="chips" id="pside" role="group" aria-label="Role"></div></div><div id="perklist"></div></section>
@@ -68,8 +67,7 @@
 </main>
 <footer><div class="wrap">Game data from the <a href="https://deadbydaylight.wiki.gg/">Dead by Daylight Wiki</a> and community datasets. Artwork © Behaviour Interactive and its licensors. Unofficial fan site, not affiliated with or endorsed by them.</div></footer>
 <dialog id="who" aria-label="Character"></dialog><dialog id="picker" aria-labelledby="ph"><div class="ptop"><h2 id="ph"></h2><label class="find"><span class="sr">Search</span><input id="pf" type="search" placeholder="Search" autocomplete="off"></label><button class="sm" id="pn">Leave empty</button><button class="sm" id="px">Close</button></div><div id="pl"></div></dialog>
-<dialog id="cmdlg" aria-label="Share a build"></dialog>
 <dialog id="allb" aria-labelledby="abh"><div class="ptop"><h2 id="abh">Possible builds</h2><button class="sm" id="abx">Close</button></div><div id="abl"></div></dialog>
 <dialog id="pic" aria-labelledby="pich"><h2 id="pich">Share this build</h2><p id="pwait"></p><img id="pimg" alt="" hidden><div class="pbar"><p id="pmsg" role="status"></p><button class="sm" id="pclose">Close</button><button class="sm" id="psave" hidden>Save picture</button><button class="go" id="pcopy">Copy picture</button></div></dialog>
 <div id="tip" role="tooltip" hidden></div><div id="toast" role="status"></div>
-<script src="data.js?v=fad47e95"></script><script src="builds.js?v=0f69d3bf"></script><script src="app.js?v=624caa9d"></script><script src="auth.js?v=d6c13565"></script></body></html>
+<script src="data.js?v=fad47e95"></script><script src="builds.js?v=0f69d3bf"></script><script src="app.js?v=8464c22f"></script><script src="auth.js?v=d714c111"></script></body></html>

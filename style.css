@@ -332,8 +332,7 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .fmiss{color:var(--dim)}.fmiss span{margin-right:12px}
 @media(max-width:700px){.fhead{grid-template-columns:1fr}.fadd{justify-self:stretch;width:auto}}
 /* community builds */
-.comlink{min-height:50px;margin-left:auto;padding:0 18px;font-size:16px;text-decoration:none}.comlink+.mylink{margin-left:8px}
-#v-community .tools{flex-wrap:wrap}
+#cmpane .tools{flex-wrap:wrap}
 .cfoot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .cby{display:flex;align-items:center;gap:8px;min-width:0;color:var(--dim);font-size:14px;font-weight:600;margin-right:auto}
 .cby img,.cby b{width:26px;height:26px;border-radius:50%;flex:none;object-fit:cover}.cby b{display:grid;place-items:center;background:var(--acc);color:var(--on);font:800 14px var(--show)}
@@ -343,6 +342,7 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .clike[aria-pressed=true]{color:#4fd18b;border-color:#4fd18b;background:#4fd18b14}.clike[aria-pressed=true] .ic path{fill:currentColor}
 .cdel{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--dim);font:600 14px Barlow,sans-serif;cursor:pointer}.cdel:hover{color:var(--hot);background:var(--up)}
 .cmore{display:flex;margin:22px auto 0}
-#cmdlg .cpad{padding:0 22px 22px}#cmdlg .cfoot .go{width:100%;min-height:44px;font-size:17px}
-@media(max-width:700px){.comlink{order:-2;width:100%;margin-left:0}.comlink+.mylink{margin-left:0}}
-#cmdlg .mbtns{display:none}
+.vis{border:1px solid var(--line)!important}.vis[aria-pressed=true]{color:#4fd18b;border-color:#4fd18b!important;background:#4fd18b14}
+.epub{display:flex!important;align-items:center;gap:10px;grid-column:1/-1;padding:10px 12px;border-radius:8px;background:var(--bg);cursor:pointer}
+.epub input{width:20px;height:20px;accent-color:var(--acc);flex:none}.epub span{color:var(--dim)}.epub b{color:var(--ink);margin-right:6px}
+.vis{white-space:nowrap}

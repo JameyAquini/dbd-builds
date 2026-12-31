@@ -99,6 +99,7 @@ const SB_PROVIDERS = ['discord'];
       }
     };
     // Community builds: anyone can read; signed-in players can share, like, and delete their own
+    const row = b => ({ build: b, role: b[5] ? 'k' : 's', name: String(b[0]).slice(0, 40), key: String(b[7] || b[0]).slice(0, 300), search: [b[0], b[5], b[6], ...b[1]].filter(Boolean).join(' ').toLowerCase().slice(0, 500) });
     window.dbdCom = {
       list: async ({ role = '', sort = 'top', q = '', from = 0, size = 30 } = {}) => {
         let r = sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,likes,created_at');
@@ -108,7 +109,9 @@ const SB_PROVIDERS = ['discord'];
         const { data, error } = await r.range(from, from + size - 1); if (error) throw error; return data || [];
       },
       me: () => uid,
-      share: async b => { const { error } = await sb.from('community_builds').insert({ build: b, role: b[5] ? 'k' : 's', name: String(b[0]).slice(0, 40), key: String(b[7] || b[0]).slice(0, 300), search: [b[0], b[5], b[6], ...b[1]].filter(Boolean).join(' ').toLowerCase().slice(0, 500) }); if (error) throw error },
+      share: async b => { const { data, error } = await sb.from('community_builds').insert(row(b)).select('id').single(); if (error) throw error; return data.id },
+      update: async (id, b) => { const { error } = await sb.from('community_builds').update(row(b)).eq('id', id); if (error) throw error },
+      mineKeys: async () => { if (!uid) return []; const { data, error } = await sb.from('community_builds').select('id,key').eq('user_id', uid); if (error) throw error; return data || [] },
       remove: async id => { const { error } = await sb.from('community_builds').delete().eq('id', id); if (error) throw error },
       like: async (id, on) => { const { error } = on ? await sb.from('build_likes').insert({ build_id: id }) : await sb.from('build_likes').delete().eq('build_id', id).eq('user_id', uid); if (error && error.code != '23505') throw error },
       liked: async ids => { if (!uid || !ids.length) return []; const { data } = await sb.from('build_likes').select('build_id').eq('user_id', uid).in('build_id', ids); return (data || []).map(x => x.build_id) }
