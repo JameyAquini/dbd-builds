@@ -314,7 +314,7 @@ $('hc').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  hkeep();hdraw();if(q)$('hc').querySelector(q)?.focus({preventScroll:true})};
 // Shared by both challenges: on small screens a pick jumps back up to the panel, and the search box filters the board
 const toPanel=(id,on,sel)=>{if(on&&innerWidth<=900){scrollTo({top:$(id).querySelector('.bmain').getBoundingClientRect().top+scrollY-76,behavior:calm?'auto':'smooth'});return ''}return sel};
-for(const id of['bg','hc'])$(id).addEventListener('input',e=>{if(!('find' in e.target.dataset))return;const q=norm(e.target.value);$(id).querySelectorAll('.bcast .face').forEach(x=>x.hidden=!norm(x.textContent).includes(q));$(id).querySelectorAll('.bgrp').forEach(x=>{const c=x.querySelector('.bcast');x.hidden=c?!c.querySelector('.face:not([hidden])'):!!q})});
+for(const id of['bg','hc','ws','ad','al'])$(id).addEventListener('input',e=>{if(!('find' in e.target.dataset))return;const q=norm(e.target.value);$(id).querySelectorAll('.bcast .face').forEach(x=>x.hidden=!norm(x.textContent).includes(q));$(id).querySelectorAll('.bgrp').forEach(x=>{const c=x.querySelector('.bcast');x.hidden=c?!c.querySelector('.face:not([hidden])'):!!q})});
 // Bingo: a card for each role, kept in this browser. Squares: [task, perk whose picture it uses, how hard 1 to 3]
 const btask={
 s:[["Unhook two people", "Borrowed Time", 1], ["Heal two teammates", "We'll Make It", 1], ["Cleanse a totem", "Small Game", 1], ["Open an exit gate", "Wake Up!", 1], ["Stun the killer", "Smash Hit", 1], ["Hit three great skill checks", "Hyperfocus", 1], ["Lose the killer", "Lightweight", 1], ["Blind the killer", "Champion of Light", 1], ["Find a med-kit in a chest", "Pharmacy", 1], ["Search two chests", "Plunderer's Instinct", 1], ["Finish a generator on your own", "Technician", 1], ["Vault three windows in one chase", "Windows of Opportunity", 1], ["Finish two generators", "Deja Vu", 2], ["Unhook three times", "Kindred", 2], ["Take two hits for teammates", "Mettle of Man", 2], ["Escape with an item you found", "Ace in the Hole", 2], ["Cleanse a hex totem", "Detective's Hunch", 2], ["Pick two people up off the floor", "For the People", 2], ["Escape while injured", "Resilience", 2], ["Sabotage a hook during a carry", "Saboteur", 2], ["Stun the killer twice", "Any Means Necessary", 2], ["Run the killer for a whole generator", "Lithe", 2], ["Cleanse two totems", "Inner Strength", 2], ["Heal in your own boon", "Boon: Circle of Healing", 2], ["Trade hooks with a teammate", "Shoulder the Burden", 2], ["Lose the killer twice", "Dance With Me", 2], ["Unhook someone in the endgame", "Sprint Burst", 2], ["Hide in a locker as the killer walks by", "Quick & Quiet", 2], ["Escape through the hatch", "Left Behind", 3], ["Escape with no hooks", "Iron Will", 3], ["Get a flashlight save", "Background Player", 3], ["Get a pallet save", "Power Struggle", 3], ["Save someone with a flash grenade", "Flashbang", 3], ["All four escape", "Leader", 3], ["Wiggle free", "Boil Over", 3], ["Unhook yourself", "Deliverance", 3], ["Stun from a locker", "Head On", 3], ["Escape with no perks", "No Mither", 3], ["Be the only one to escape", "Down to the Last", 3], ["Finish three generators", "Prove Thyself", 3], ["Stun the killer four times", "Dead Hard", 3], ["Run the killer for two generators", "Balanced Landing", 3]],
@@ -445,7 +445,10 @@ $('bn').onclick=e=>{const x=e.target.closest('button');if(!x)return;const{n,g,k,
  else if(g=='clear'){const old=[...b.t];b.t=[];toast('Ticks cleared',()=>{b.t=old;nkeep();ndraw()});q='[data-g]'}
  nkeep();ndraw();if(q)$('bn').querySelector(q)?.focus({preventScroll:true})};
 // The page to choose a challenge, with how far along each one is
-const cdraw=()=>{const s=Object.keys(sface),n=s.filter(bsafe).length;$('cb').textContent=bg.log.length?`${n} of ${s.length} safe`:'By Zerbs. Get every survivor out alive';$('ch').textContent=hc.s?.log.length?`${hstat(hc.s).g.name}, ${hstat(hc.s).left.length} left`:'One life each, all the way to Iridescent I';const n5=['s','k'].map(r=>bn[r]?bn[r].t.length:0);$('cn').textContent=n5[0]||n5[1]?`Survivor ${n5[0]} of 25, killer ${n5[1]} of 25`:'Fill the whole card to get a bingo'};
+const cdraw=()=>{const s=Object.keys(sface),n=s.filter(bsafe).length;$('cb').textContent=bg.log.length?`${n} of ${s.length} safe`:'By Zerbs. Get every survivor out alive';$('ch').textContent=hc.s?.log.length?`${hstat(hc.s).g.name}, ${hstat(hc.s).left.length} left`:'One life each, all the way to Iridescent I';const n5=['s','k'].map(r=>bn[r]?bn[r].t.length:0);$('cn').textContent=n5[0]||n5[1]?`Survivor ${n5[0]} of 25, killer ${n5[1]} of 25`:'Fill the whole card to get a bingo';
+ const wb=['k','s'].map(r=>Math.max(0,...wcast(r).map(n=>wrun(r,n).best)));$('cw').textContent=ws.log.length?`Best streak: ${wb[0]} killer, ${wb[1]} survivor`:'How many wins in a row can you get?';
+ $('ca').textContent=adg.got.length?`${adg.got.length} of ${wcast('k').length+wcast('s').length} adepts done`:'Win with only a character’s own perks';
+ $('cl').textContent=alr?.log.length?`${lstat().at} of ${abc.length} killers passed`:'Every killer, A to Z, in order'};
 // Home
 // Two survivor builds and a killer build that change every day
 let shown=-1;const today=()=>{const n=new Date(),d=Math.floor((n-n.getTimezoneOffset()*6e4)/864e5);if(d==shown)return;shown=d;const P=l=>l.filter(b=>b[2].includes('Meta')),B=P(builds),K=P(kall);$('htop').innerHTML=st([B[d*37%B.length],K[d*131%K.length],B[(d*37+33)%B.length]].map(b=>card(b)))};today();
@@ -486,18 +489,120 @@ document.addEventListener('pointerover',e=>{if(e.pointerType=='touch')return;con
 document.addEventListener('focusin',e=>{const b=at(e);if(b&&b.matches(':focus-visible'))tip(b,0)});
 document.addEventListener('click',e=>{const g=e.target.dataset?.go,b=at(e),w=e.target.closest('[data-who]');if(g){hide();pick(g)}else if(w){hide();open(w.dataset.who)}else if(b)tip(b,1);else if(!e.target.closest('#tip'))hide()});
 addEventListener('keydown',e=>{if(e.key=='Escape')hide()});addEventListener('scroll',()=>{if(cur)hide()},{passive:true});
+// Win streaks: one log for both roles, kept in this browser. Every streak is worked out from the log, so undo just drops the last match
+const wcast=r=>Object.keys(r=='k'?kface:sface);
+let ws={role:'k',ch:{k:null,s:null},log:[]},wsure=0;
+try{const o=JSON.parse(localStorage.getItem('streaks')||'null');if(o&&Array.isArray(o.log)){ws.log=o.log.filter(m=>m&&(m.r=='k'||m.r=='s')&&wcast(m.r).includes(m.ch)).map(m=>({r:m.r,ch:m.ch,win:!!m.win}));ws.role=o.role=='s'?'s':'k';for(const r of['k','s'])ws.ch[r]=wcast(r).includes(o.ch?.[r])?o.ch[r]:null}}catch{}
+const wkeep=()=>{try{localStorage.setItem('streaks',JSON.stringify(ws))}catch{toast('This browser won’t keep your streaks')}};
+// cur = wins in a row right now, best = the longest ever, for one character
+const wrun=(r,ch)=>{let cur=0,best=0,w=0,n=0;for(const m of ws.log)if(m.r==r&&(!ch||m.ch==ch)){n++;if(m.win){w++;cur++;best=Math.max(best,cur)}else cur=0}return{cur,best,w,n}};
+const games=n=>`${n} match${n==1?'':'es'}`;
+const wdraw=()=>{const R=ws.role,k=R=='k',who=k?'killer':'survivor',all=wcast(R),c=ws.ch[R],pic=n=>k?face(n):sp('surv',sface[n]),fc=k?'face':'face sv',L=ws.log.filter(m=>m.r==R),
+ s=c?wrun(R,c):{cur:0,best:0,w:0,n:0},tot=wrun(R),runs=Object.fromEntries(all.map(n=>[n,wrun(R,n)])),hot=all.filter(n=>runs[n].cur>0).sort((a,b)=>runs[b].cur-runs[a].cur),top=all.filter(n=>runs[n].best>0).sort((a,b)=>runs[b].best-runs[a].best).slice(0,5),rest=all.filter(n=>!hot.includes(n)).reverse(),
+ yes=k?'Win':'Escaped',no=k?'Loss':'Died',best=top[0]?runs[top[0]].best:0;
+ press('wside',R);
+ const cell=n=>`<button class="${fc}" data-wch="${esc(n)}" aria-pressed="${n==c}">${pic(n)}${runs[n].cur?`<em class="wsn" aria-label="${runs[n].cur} in a row">${runs[n].cur}</em>`:''}<b>${esc(n)}</b></button>`,
+  group=(t,l)=>l.length?`<section class="bgrp"><h3>${t}<small>${l.length}</small></h3><div class="bcast">${l.map(cell).join('')}</div></section>`:'';
+ // walk the log forwards so each loss knows which streak it ended
+ const run={},rows=L.map((m,i)=>{const was=run[m.ch]||0;run[m.ch]=m.win?was+1:0;return{m,i,n:m.win?was+1:was}}).reverse().slice(0,40);
+ $('ws').innerHTML=`<div class="btop"><h2>${best}<small> best ${who} streak${top[0]?`, ${esc(top[0])}`:''}</small></h2><dl><div><dt>Matches</dt><dd>${L.length}</dd></div><div><dt>Wins</dt><dd>${tot.w}</dd></div><div><dt>Win rate</dt><dd>${L.length?Math.round(tot.w/L.length*100)+'%':'–'}</dd></div></dl></div>
+<div class="bmain"><div class="bside"><div class="bvip${k?'':' sv'}">${c?pic(c):`<i class="void">${I.plus}</i>`}<button class="sm hrand" data-w="rand">${I.dice}Random</button><div><b>${esc(c||`Pick a ${who}`)}</b><small>${c?`${s.w} wins from ${games(s.n)}`:''}</small></div></div>
+<div class="bbox"><div class="wnow"><div><span>Wins in a row</span><b>${s.cur}</b></div><div><span>Best streak</span><b>${s.best}</b></div></div><p>${k?'You choose what counts as a win, like 3 or 4 kills. Stick to it.':'Escaping counts as a win, hatch included.'}</p>
+<div class="bbtn"><button class="go live" data-w="win"${c?'':' disabled'}>${yes}</button><button class="go" data-w="lose"${c?'':' disabled'}>${no}</button></div></div>
+${acts('w',L.length,wsure,L.length)}</div>
+<div class="bboard"><div class="head"><h2>${k?'Killers':'Survivors'}</h2><label class="find"><span class="sr">Find a ${who}</span><input type="search" data-find placeholder="Find a ${who}" autocomplete="off"></label></div>
+${top.length?`<section class="bgrp"><h3>Best streaks</h3><ol class="wtop">${top.map((n,i)=>`<li><span class="dim">${i+1}</span><span class="${fc}">${pic(n)}</span><b>${esc(n)}</b><em>${runs[n].best}</em></li>`).join('')}</ol></section>`:''}
+${group('On a streak',hot)}${group(hot.length?'Everyone else':`All ${k?'killers':'survivors'}`,rest)}</div></div>
+${rows.length?`<div class="head"><h2>Matches</h2></div><ol class="blist">${rows.map(({m,i,n})=>`<li class="${m.win?'':'bad'}"><span class="dim">${i+1}</span><span class="${fc}">${pic(m.ch)}</span><span class="bw"><b>${esc(m.ch)}</b><small>${m.win?yes:no}</small></span><span class="dim">${m.win?`${n} in a row`:n>1?`Streak of ${n} ended`:''}</span></li>`).join('')}</ol>`:''}`};
+$('ws').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const R=ws.role,{w:act,wch}=b.dataset;let q='';if(!act&&!wch)return;if(act!='ask')wsure=0;
+ if(wch){ws.ch[R]=wch==ws.ch[R]?null:wch;q=toPanel('ws',ws.ch[R],`[data-wch="${CSS.escape(wch)}"]`)}
+ else if(act=='rand'){ws.ch[R]=any(wcast(R),[ws.ch[R]]);q='[data-w=rand]'}
+ else if(act=='win'||act=='lose'){const ch=ws.ch[R],was=wrun(R,ch).cur,m={r:R,ch,win:act=='win'};ws.log.push(m);const z=wrun(R,ch);
+  toast(m.win?(z.cur>1&&z.cur==z.best&&z.cur>was?`${z.cur} in a row, your best with ${ch}`:`${z.cur} in a row`):was>1?`Streak of ${was} ended`:'Loss logged',()=>{const i=ws.log.lastIndexOf(m);if(i>=0){ws.log.splice(i,1);wkeep();wdraw()}});q=`[data-w=${act}]`}
+ else if(act=='undo'){const i=ws.log.map(m=>m.r).lastIndexOf(R);if(i>=0){ws.ch[R]=ws.log[i].ch;ws.log.splice(i,1)}}
+ else if(act=='ask'){wsure=1;q='[data-w=new]'}
+ else if(act=='new'){ws.log=ws.log.filter(m=>m.r!=R);scrollTo(0,0)}
+ wkeep();wdraw();if(q)$('ws').querySelector(q)?.focus({preventScroll:true})};
+$('wside').onclick=e=>{const b=e.target.closest('button');if(!b)return;ws.role=b.dataset.v;wsure=0;wkeep();wdraw();b.focus({preventScroll:true})};
+// Adept hunter: win with only a character's own three perks. Kept in this browser, in the order you got them
+const own3=n=>perks.filter(p=>norm(info[p][0])==norm(n));
+let adg={role:'k',got:[],next:{k:null,s:null},show:'todo'},asure=0;
+try{const o=JSON.parse(localStorage.getItem('adept')||'null');if(o&&Array.isArray(o.got)){adg.got=o.got.filter(x=>x&&(x.r=='k'||x.r=='s')&&wcast(x.r).includes(x.ch)).map(x=>({r:x.r,ch:x.ch,t:+x.t||0}));adg.role=o.role=='s'?'s':'k';adg.show=['todo','got','all'].includes(o.show)?o.show:'todo';for(const r of['k','s'])adg.next[r]=wcast(r).includes(o.next?.[r])?o.next[r]:null}}catch{}
+const akeep=()=>{try{localStorage.setItem('adept',JSON.stringify(adg))}catch{toast('This browser won’t keep your adepts')}};
+const adone=(r,n)=>adg.got.find(x=>x.r==r&&x.ch==n);
+const adraw=()=>{const R=adg.role,k=R=='k',who=k?'killer':'survivor',all=wcast(R),pic=n=>k?face(n):sp('surv',sface[n]),fc=k?'face':'face sv',got=all.filter(n=>adone(R,n)),todo=all.filter(n=>!adone(R,n)),
+ nk=wcast('k'),ns=wcast('s'),gk=nk.filter(n=>adone('k',n)).length,gs=ns.filter(n=>adone('s',n)).length,f=adg.show;
+ if(!adg.next[R]&&todo.length){adg.next[R]=any(todo);akeep()}
+ const c=adg.next[R],d=c&&adone(R,c),ps=c?own3(c):[];press('aside',R);
+ const cell=n=>{const y=adone(R,n);return `<button class="${fc}${y?' got':''}" data-ach="${esc(n)}" aria-pressed="${n==c}">${pic(n)}${y?`<em class="atick" aria-label="Done">${I.tick}</em>`:''}<b>${esc(n)}</b></button>`},
+  group=(t,l,cl='')=>l.length?`<section class="bgrp ${cl}"><h3>${t}<small>${l.length}</small></h3><div class="bcast">${l.map(cell).join('')}</div></section>`:'';
+ $('ad').innerHTML=`<div class="btop"><h2>${got.length}<small> of ${all.length} ${who} adepts</small></h2><div class="track" role="progressbar" aria-label="${who} adepts done" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${got.length}"><i style="width:${got.length/all.length*100}%"></i></div><dl><div><dt>Killers</dt><dd>${gk}/${nk.length}</dd></div><div><dt>Survivors</dt><dd>${gs}/${ns.length}</dd></div></dl></div>
+<div class="bmain"><div class="bside">${!todo.length&&!c?'':`<div class="bvip${k?'':' sv'}${d?' adid':''}">${c?pic(c):`<i class="void">${I.plus}</i>`}<button class="sm hrand" data-ad="rand">${I.dice}${todo.length?'Random':'Pick'}</button><div><b>${esc(c||`Pick a ${who}`)}</b><small>${d?`<em class="debt">Done</em>${d.t?new Date(d.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''}`:c?'Next adept':''}</small></div></div>
+<div class="bbox"><div class="bname"><h3>Their perks</h3></div><div class="bperks three">${ps.map(p=>`<button data-p="${esc(p)}">${pk(p)}<span>${esc(p)}</span></button>`).join('')}</div>
+<p>${k?'Get a merciless victory using only these three perks.':'Escape using only these three perks.'}</p>
+<div class="bbtn">${d?`<button class="go" data-ad="unget">Not done yet</button><button class="go live" data-ad="rand"${todo.length?'':' disabled'}>Next adept</button>`:`<button class="go live" data-ad="got"${c?'':' disabled'}>Got the adept</button><button class="go" data-ad="rand"${todo.length>1?'':' disabled'}>Skip</button>`}</div></div>`}
+${!todo.length?`<div class="bend"><h2>Every ${who} adept</h2><p>All ${all.length} done. ${k?'Try the survivors next.':'Try the killers next.'}</p></div>`:''}
+${acts('ad',got.length,asure,got.length)}</div>
+<div class="bboard"><div class="head"><div class="chips" role="group" aria-label="Show">${[['todo','To do',todo.length],['got','Done',got.length],['all','All',all.length]].map(([v,t,n])=>`<button data-af="${v}" aria-pressed="${v==f}">${t}<small>${n}</small></button>`).join('')}</div><label class="find"><span class="sr">Find a ${who}</span><input type="search" data-find placeholder="Find a ${who}" autocomplete="off"></label></div>
+${f!='got'?group('Still to get',[...todo].reverse()):''}${f!='todo'?group('Done',got,'bsaved'):''}${f=='got'&&!got.length?'<p class="dim">None yet. Press Got the adept when you get one.</p>':''}</div></div>`};
+$('ad').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const R=adg.role,{ad:act,ach,af}=b.dataset;let q='';if(!act&&!ach&&!af)return;if(act!='ask')asure=0;
+ const left=()=>wcast(R).filter(n=>!adone(R,n));
+ if(ach){adg.next[R]=ach;q=toPanel('ad',1,`[data-ach="${CSS.escape(ach)}"]`)}
+ else if(af){adg.show=af;q=`[data-af=${af}]`}
+ else if(act=='rand'){const t=left();adg.next[R]=any(t.length?t:wcast(R),[adg.next[R]])||adg.next[R];q='[data-ad=rand]'}
+ else if(act=='got'){const n=adg.next[R];if(n&&!adone(R,n)){const x={r:R,ch:n,t:Date.now()};adg.got.push(x);const t=left();adg.next[R]=t.length?any(t):null;
+  toast(`${n} adept done`,()=>{adg.got=adg.got.filter(y=>y!=x);adg.next[R]=n;akeep();adraw()})}q='[data-ad=got]'}
+ else if(act=='unget'){const n=adg.next[R];adg.got=adg.got.filter(x=>!(x.r==R&&x.ch==n));q='[data-ad=got]'}
+ else if(act=='undo'){const i=adg.got.map(x=>x.r).lastIndexOf(R);if(i>=0){adg.next[R]=adg.got[i].ch;adg.got.splice(i,1)}}
+ else if(act=='ask'){asure=1;q='[data-ad=new]'}
+ else if(act=='new'){adg.got=adg.got.filter(x=>x.r!=R);adg.next[R]=null;scrollTo(0,0)}
+ akeep();adraw();if(q)$('ad').querySelector(q)?.focus({preventScroll:true})};
+$('aside').onclick=e=>{const b=e.target.closest('button');if(!b)return;adg.role=b.dataset.v;asure=0;akeep();adraw();b.focus({preventScroll:true})};
+// Killer alphabet: every killer in A to Z order. Kept in this browser; where you are is worked out from the match log
+const lname=n=>n.replace(/^The /,''),abc=Object.keys(kface).sort((a,b)=>norm(lname(a)).localeCompare(norm(lname(b)))),letter=n=>norm(lname(n))[0].toUpperCase();
+const lopt={need:['To pass a killer',{3:'3 or 4 kills',4:'4 kills'}],fail:['When you fail',{retry:'Play that killer again',reset:'Back to the start'}]},ldef={need:'3',fail:'retry'};
+let alr=null,lset0={...ldef},lsure=0;
+try{const o=JSON.parse(localStorage.getItem('alphabet')||'null');if(o&&Array.isArray(o.log)&&o.rules&&lopt.need[1][o.rules.need]&&lopt.fail[1][o.rules.fail])alr={rules:{need:String(o.rules.need),fail:o.rules.fail},log:o.log.filter(m=>m&&abc.includes(m.ch)).map(m=>({ch:m.ch,win:!!m.win}))}}catch{}
+const lkeep=()=>{try{localStorage.setItem('alphabet',JSON.stringify(alr))}catch{toast('This browser won’t keep your run')}};
+const lstat=()=>{let at=0,far=0,tries=0;for(const m of alr.log){if(m.win){at++;tries=0}else{tries++;if(alr.rules.fail=='reset'){at=0;tries=0}}far=Math.max(far,at)}return{at,far,tries,won:at>=abc.length,lost:alr.log.filter(m=>!m.win).length}};
+const ldraw=()=>{if(!alr){const o=lset0;$('al').innerHTML=`<div class="hstart lstart"><h2>Your rules</h2><p class="lead">Play every killer in order, from ${esc(lname(abc[0]))} to ${esc(lname(abc.at(-1)))}. Pass one to move on to the next.</p>${Object.keys(ldef).map(q=>`<fieldset><legend>${lopt[q][0]}</legend><div>${Object.entries(lopt[q][1]).map(([v,t])=>`<label><input type="radio" name="l-${q}" value="${v}"${o[q]==v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`).join('')}<button class="go" data-al="start">Start run</button></div>`;return}
+ const z=lstat(),N=abc.length,c=z.won?null:abc[z.at],L=alr.log,rl=alr.rules,four=rl.need=='4',yes=four?'4 kills':'3 or 4 kills',no=four?'Under 4 kills':'Under 3 kills',groups={};
+ abc.forEach((n,i)=>(groups[letter(n)]??=[]).push([n,i]));
+ const stats=[['Matches',L.length],['Fails',z.lost]];if(rl.fail=='reset')stats.push(['Furthest',z.far]);
+ $('al').innerHTML=`<div class="btop"><h2>${z.at}<small> of ${N} killers</small></h2><div class="track" role="progressbar" aria-label="Killers passed" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${z.at}"><i style="width:${z.at/N*100}%"></i></div><dl>${stats.map(([t,n])=>`<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl></div>
+<div class="bmain"><div class="bside">${z.won?`<div class="bend"><h2>A to Z done</h2><p>All ${N} killers in ${games(L.length)}, with ${z.lost} fail${z.lost==1?'':'s'}.</p><button class="go" data-al="new">Start a new run</button></div>`:
+`<div class="bvip"><span class="lbig" aria-hidden="true">${letter(c)}</span>${face(c)}<div><b>${esc(c)}</b><small>Killer ${z.at+1} of ${N}${z.tries?` · attempt ${z.tries+1}`:''}</small></div></div>
+<div class="bbox"><p>${four?'Kill all four survivors':'Get three or four kills'} with ${esc(c)} to move on to ${z.at+1<N?esc(abc[z.at+1]):'the finish'}.${rl.fail=='reset'?' Fail and you go back to the start.':''}</p><div class="bbtn"><button class="go live" data-al="win">${yes}</button><button class="go" data-al="lose">${no}</button></div></div>`}
+${acts('al',L.length,lsure,!z.won)}</div>
+<div class="bboard"><div class="head"><h2>A to Z</h2><label class="find"><span class="sr">Find a killer</span><input type="search" data-find placeholder="Find a killer" autocomplete="off"></label></div>
+<div class="lroad">${Object.entries(groups).map(([l,xs])=>`<section class="bgrp lgrp"><h3>${l}</h3><div class="bcast">${xs.map(([n,i])=>{const y=i<z.at,cur=i==z.at&&!z.won;return `<span class="face${y?' got':''}${cur?' lcur':''}" title="${esc(n)}">${face(n)}${y?`<em class="atick" aria-label="Passed">${I.tick}</em>`:''}<b>${esc(lname(n))}</b></span>`}).join('')}</div></section>`).join('')}</div></div></div>
+${L.length?`<div class="head"><h2>Matches</h2></div><ol class="blist">${L.map((m,i)=>({m,i})).reverse().slice(0,40).map(({m,i})=>`<li class="${m.win?'':'bad'}"><span class="dim">${i+1}</span><span class="face">${face(m.ch)}</span><span class="bw"><b>${esc(m.ch)}</b><small>${m.win?yes:no}</small></span><span class="dim">${m.win?'Passed':rl.fail=='reset'?'Back to the start':'Play again'}</span></li>`).join('')}</ol>`:''}`};
+$('al').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const {al:act}=b.dataset;if(!act)return;let q='';if(act!='ask')lsure=0;
+ if(act=='start'){const r={};for(const k of Object.keys(ldef))r[k]=$('al').querySelector(`[name=l-${k}]:checked`)?.value||ldef[k];alr={rules:r,log:[]};lset0={...r};q='[data-al=win]'}
+ else if(act=='win'||act=='lose'){const ch=abc[lstat().at],m={ch,win:act=='win'};alr.log.push(m);const z=lstat();
+  toast(m.win?(z.won?'Every killer done':`Passed. Next up: ${abc[z.at]}`):alr.rules.fail=='reset'?'Back to the start':`Play ${ch} again`,()=>{if(alr?.log.at(-1)==m){alr.log.pop();lkeep();ldraw()}});q=`[data-al=${act}]`}
+ else if(act=='undo')alr.log.pop();
+ else if(act=='ask'){lsure=1;q='[data-al=new]'}
+ else if(act=='new'){alr=null;scrollTo(0,0)}
+ lkeep();ldraw();if(q)$('al').querySelector(q)?.focus({preventScroll:true})};
+// Art for the three newer challenge tiles, drawn from the portrait sheets
+const tart=()=>{const kn=(n,c)=>face(n).replace('class="sp','class="'+c+' sp'),three=l=>l.length==3?kn(l[0],'s1')+kn(l[2],'s3')+kn(l[1],'mid'):'';
+ $('art-ws').innerHTML=three(['The Huntress','The Hillbilly','The Wraith'].filter(n=>n in kface));
+ const dw='Dwight Fairfield';$('art-ad').innerHTML=(own3(dw).length?`<span class="aperks">${own3(dw).map(pk).join('')}</span>`:'')+(dw in sface?sp('surv',sface[dw]).replace('class="sp','class="mid sp'):'');
+ $('art-al').innerHTML=`<span class="ltr">A<span>B</span>C</span>`+three(abc.slice(0,3))};
 // Pages
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
 const underline=()=>{const a=document.querySelector('nav [aria-current]');if(a)$('bar').style.transform=`translateX(${a.offsetLeft+17}px) scaleX(${Math.max(a.offsetWidth-34,1)/100})`};
 let calmdown;
-const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('picker').close();if($('pic').open)$('pic').close();if($('allb').open)$('allb').close();const [h,kn]=location.hash.slice(1).split('/'),was=bk+sk;bk=h=='builds'&&Object.keys(kbuilds).find(k=>slug(k)==kn)||'';sk=h=='builds'&&!bk&&Object.keys(sface).find(k=>slug(k)==kn)||'';if(bk+sk&&bk+sk!=was){side=bk?'k':'s';cat='';$('q').value=''}if(bk+sk!=was)draw();const v=h&&$('v-'+h)?h:'home';if(v=='my-builds')edraw();if(v=='bodyguard')bdraw();if(v=='hardcore')hdraw();if(v=='challenges')cdraw();if(v=='bingo')nopen(kn);else if(room){document.querySelector('.party')?.remove();if(room.s?.p[room.me])toast('You left the bingo game');leave()}if(v=='home')today();
+const show=()=>{hide();if($('who').open)$('who').close();if($('picker').open)$('picker').close();if($('pic').open)$('pic').close();if($('allb').open)$('allb').close();const [h,kn]=location.hash.slice(1).split('/'),was=bk+sk;bk=h=='builds'&&Object.keys(kbuilds).find(k=>slug(k)==kn)||'';sk=h=='builds'&&!bk&&Object.keys(sface).find(k=>slug(k)==kn)||'';if(bk+sk&&bk+sk!=was){side=bk?'k':'s';cat='';$('q').value=''}if(bk+sk!=was)draw();const v=h&&$('v-'+h)?h:'home';if(v=='my-builds')edraw();if(v=='bodyguard')bdraw();if(v=='hardcore')hdraw();if(v=='streaks')wdraw();if(v=='adept')adraw();if(v=='alphabet')ldraw();if(v=='challenges')cdraw();if(v=='bingo')nopen(kn);else if(room){document.querySelector('.party')?.remove();if(room.s?.p[room.me])toast('You left the bingo game');leave()}if(v=='home')today();
  document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!='v-'+v;x.classList.toggle('in',!x.hidden)});if(v=='bingo'){dealt=1;ndraw()}clearTimeout(calmdown);calmdown=setTimeout(()=>$('v-'+v).classList.remove('in'),1100);
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+(v=='bodyguard'||v=='hardcore'||v=='bingo'?'challenges':v=='my-builds'?'builds':v)){a.setAttribute('aria-current','page');$('where').textContent=a.textContent}else a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+(['bodyguard','hardcore','bingo','streaks','adept','alphabet'].includes(v)?'challenges':v=='my-builds'?'builds':v)){a.setAttribute('aria-current','page');$('where').textContent=a.textContent}else a.removeAttribute('aria-current')});
  $('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);underline();light()};
 ['grid','htop','hkill','hsurv','sreel','mine'].forEach(i=>$(i).classList.add('stag'));
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 const start=d=>{if(d?.v==12){side=d.side;cat=d.cat;ps=d.ps;for(const i of['q','pq','cq'])$(i).value=d[i]||'';if(d.gen){gen=d.gen;gdraw()}if(d.ed)ed=d.ed}draw();plist();clist();show();ro.observe(cv);ro.observe($('nav'));document.fonts?.ready.then(underline)};
 // Load the other icon sheets quietly once the page has settled, survivor gear first
 addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=[15,14,...Array(14).keys()].map(n=>`addons-${n}.webp${ver('addons-'+n)}`),next=()=>{const f=q.shift();if(!f)return;const i=new Image();i.onload=i.onerror=next;i.src=f};setTimeout(()=>{next();next();next()},600)});
+tart();
 start();
 }

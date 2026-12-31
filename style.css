@@ -216,3 +216,53 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 @keyframes pin{from{opacity:0}}@keyframes pout{to{opacity:0}}@keyframes pband{from{scale:0 1}}@keyframes pslam{from{opacity:0;transform:scale(2.6) translateY(-.12em)}60%{opacity:1}}@keyframes phop{40%{transform:translateY(-.1em);color:#fff}}@keyframes pname{from{opacity:0;transform:translateX(-60px)}}@keyframes pbit{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 14vh)) rotate(var(--r))}}
 .won .nsq{animation:pwin .5s 3.7s ease-in-out}.won .nsq:nth-child(5n+2){animation-delay:3.78s}.won .nsq:nth-child(5n+3){animation-delay:3.86s}.won .nsq:nth-child(5n+4){animation-delay:3.94s}.won .nsq:nth-child(5n){animation-delay:4.02s}@keyframes pwin{40%{transform:translateY(-9px);filter:brightness(1.18)}}
 @media(prefers-reduced-motion:reduce){.party *,.won .nsq{animation:none!important}.pbits{display:none}}
+/* win streaks, adept hunter, killer alphabet */
+.blist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.mosaic .sp{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+.mosaic .mid{width:56%}
+.mosaic .s1,.mosaic .s3{width:44%;filter:brightness(.5) drop-shadow(0 8px 14px #000a)}
+.mosaic .s1{left:25%}.mosaic .s3{left:75%}
+.tile:hover .mosaic .mid{transform:translateX(-50%) scale(1.05)}
+.tile:hover .mosaic .s1{transform:translateX(-58%)}
+.tile:hover .mosaic .s3{transform:translateX(-42%)}
+.mosaic.ad .mid{width:60%;left:62%}
+.mosaic .aperks{position:absolute;left:6%;top:8%;display:flex;gap:2px;width:46%;filter:drop-shadow(0 6px 10px #000c)}
+.mosaic .aperks .sp{position:static;width:33%;margin:0;flex:none;transform:none;filter:none;z-index:auto}
+.tile:hover .mosaic .aperks{transform:translateY(-4px)}
+.mosaic .ltr{position:absolute;top:4%;left:0;right:0;font:800 clamp(110px,12vw,170px)/1 var(--show);letter-spacing:.06em;text-align:center;color:#fff;opacity:.1}
+.mosaic .ltr span{color:var(--acc);opacity:1}
+.wsn{position:absolute;z-index:2;top:6px;right:6px;min-width:28px;padding:2px 8px;border-radius:99px;background:var(--acc);color:var(--on);font:700 16px/1.25 var(--show);font-style:normal;text-align:center}
+.wnow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wnow div{padding:12px 16px;border-radius:8px;background:var(--bg)}
+.wnow span{display:block;font-size:14px;color:var(--dim)}
+.wnow b{display:block;margin-top:4px;font:800 48px/1 var(--show);font-variant-numeric:tabular-nums}
+.wnow div:first-child b{color:var(--acc)}
+.wtop{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.wtop li{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 16px;border-radius:var(--r);background:var(--card)}
+.wtop .face{width:44px;aspect-ratio:1}
+.wtop .face::after{display:none}
+.wtop b{font:700 20px/1.1 var(--show)}
+.wtop em{font:800 28px/1 var(--show);font-style:normal;color:var(--acc)}
+.got .sp{filter:grayscale(.9) brightness(.5)}
+.got:hover .sp{filter:grayscale(.6) brightness(.7)}
+.atick{position:absolute;z-index:2;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on)}
+.atick .ic{width:17px;height:17px;stroke-width:3}
+.bsaved .atick{width:22px;height:22px;top:4px;right:4px}
+.bsaved .atick .ic{width:13px;height:13px}
+.bperks.three{grid-template-columns:repeat(3,1fr);gap:12px}
+.bperks.three button{font-size:14px}
+.adid .sp{filter:grayscale(.7) brightness(.65)}
+#ad .bboard .head{align-items:center}
+#ad .chips{margin-right:auto}
+.lbig{position:absolute;z-index:1;top:6px;left:18px;font:800 120px/1 var(--show);color:#fff;opacity:.16;pointer-events:none}
+.lroad{display:grid;gap:4px}
+.lgrp{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:12px;margin-bottom:10px}
+.lgrp h3{margin:0;padding-top:4px;font-size:32px;line-height:1;color:var(--dim)}
+.lgrp .bcast{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.lgrp .face b{font-size:15px;inset:auto 8px 7px}
+.lgrp .face:hover .sp{transform:translateX(-50%)}
+.lgrp .face:hover::after{box-shadow:none}
+.lgrp .lcur{box-shadow:0 0 0 3px var(--acc)}
+.lstart{max-width:760px}
+.lstart .lead{margin-top:4px}
+@media(max-width:640px){.wnow b{font-size:40px}.lbig{font-size:96px}.lgrp{grid-template-columns:28px minmax(0,1fr);gap:8px}.lgrp h3{font-size:26px}}
