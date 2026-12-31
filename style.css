@@ -519,3 +519,9 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 /* the Community / Friends / Yours menu sits above the page's buttons */
 .mtop{position:relative;z-index:25}
 .site{z-index:60}
+
+/* build page card footer: icon buttons like Yours */
+.ib.n{width:auto;display:flex;gap:6px;padding:0 10px;font:700 15px Barlow,sans-serif}
+.ib.lk[aria-pressed=true]{color:var(--hot)}.ib.lk[aria-pressed=true] .ic path{fill:color-mix(in srgb,var(--acc) 35%,transparent)}
+.ib.lk:active .ic{scale:1.2}
+.bpcard .cfoot{min-height:48px}
