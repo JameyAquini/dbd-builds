@@ -304,3 +304,7 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 #login .lx{position:absolute;right:14px;top:14px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--dim);font-size:18px;cursor:pointer}#login .lx:hover{background:var(--up);color:#fff}
 #login button:disabled{opacity:.6;cursor:wait}
 @media(max-width:900px){#acct .ini{margin:0}}
+#acct .dmenu .prov{width:100%;justify-content:flex-start;gap:12px;background:none;padding:0 10px;margin-top:2px}#acct .dmenu .prov:hover{background:var(--up)}
+#acct .prov.twitch svg{color:#a970ff}#acct .prov.discord svg{color:#7984f5}
+.dmenu p b{color:var(--ink)}
+#acct .dmenu .out{margin-top:2px}
