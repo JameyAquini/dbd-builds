@@ -458,3 +458,16 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .bpcom{max-width:760px}
 @media(max-width:1000px){.bpwrap{grid-template-columns:1fr}.bpleft{max-width:520px}}
 .cfoot{padding-bottom:0;margin-bottom:0;margin-left:0;margin-right:0;max-width:none;border-bottom:0;background:none;font-size:inherit}
+/* friend code + add a friend in the account menu */
+.dmenu:has(#dfr .fme){width:300px}
+#dfr:empty{display:none}
+#dfr{display:grid;gap:14px;margin:0 0 12px;padding:14px 0;border-block:1px solid var(--line)}
+#dfr .fcode{width:100%;text-align:center;font-size:30px}
+#dfr .fme small{font-size:13px}
+#dfr .fadd{width:100%;justify-self:stretch}
+#dfr .fadd input{min-height:44px;font-size:20px}#dfr .fadd .go{min-height:44px;font-size:17px;padding:0 18px}
+.faddbtn{width:100%;justify-content:center}
+@media(max-width:420px){.dmenu:has(#dfr .fme){width:calc(100vw - 24px)}}
+#acct #dfr .fcode{width:100%;border:2px dashed var(--line);background:var(--bg)}#acct #dfr .fcode:hover{border-color:var(--acc);background:var(--bg)}
+#acct #dfr .fadd .go{width:auto;flex:none;background:var(--acc);color:var(--on)}#acct #dfr .fadd .go:hover{background:var(--hot)}
+#acct #dfr .fadd input{flex:1;width:auto}

@@ -38,7 +38,8 @@ const SB_PROVIDERS = ['discord'];
       return;
     }
     box.innerHTML = `<button class="dme" data-open aria-expanded="false">${who.pic ? `<img src="${esc(who.pic)}" alt="" referrerpolicy="no-referrer">` : `<b class="ini">${esc(who.name[0].toUpperCase())}</b>`}<span>${esc(who.name)}</span></button>
-      <div class="dmenu" hidden><p>${note ? esc(note) : `Signed in as <b>${esc(who.name)}</b>. Your builds and progress sync across devices.`}</p><button class="out" data-out>${be.providers ? 'Sign out' : 'Log out'}</button></div>`;
+      <div class="dmenu" hidden><p>${note ? esc(note) : `Signed in as <b>${esc(who.name)}</b>. Your builds and progress sync across devices.`}</p><div id="dfr"></div><button class="out" data-out>${be.providers ? 'Sign out' : 'Log out'}</button></div>`;
+    window.dbdMenu?.();
   };
   box.onclick = async e => {
     const t = e.target;

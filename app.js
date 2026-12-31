@@ -632,22 +632,28 @@ const fdraw=async reload=>{press('mtmenu',mtab);mtLabel();$('fr').hidden=mtab!='
  if(!friends.some(f=>f.uid==fsel))fsel=friends[0]?.uid||'';const cur=friends.find(f=>f.uid==fsel);
  const row=(f,extra)=>`<div class="fitem${extra?' fpend':''}"${extra?'':` role="button" tabindex="0" data-fsel="${f.uid}" aria-pressed="${f.uid==fsel}"`}><span class="fav">${fpic(f)}</span><span class="fnm"><b>${esc(f.name)}</b><small>${extra||`${f.builds.length} build${f.builds.length==1?'':'s'}`}</small></span></div>`;
  $('fr').innerHTML=`<div class="fwrap"><aside class="fside">
-  <div class="fme"><span>Your friend code</span><button class="fcode" data-fcopy title="Copy">${u.code?esc(u.code):'…'}</button><small>${u.code?'Tap to copy, then send it to friends.':window.dbdProfileErr?`Couldn’t get your code: ${esc(String(window.dbdProfileErr).slice(0,120))}`:'Getting your code…'}</small></div>
-  <form class="fadd" id="fadd"><label for="fin">Add a friend</label><div><input id="fin" maxlength="6" placeholder="Their code" autocomplete="off" spellcheck="false"><button class="go">Send</button></div></form>
+  <button class="sm faddbtn" data-fopen>Add a friend</button>
   ${inc.length?`<div class="fgrp"><h3>Requests</h3>${inc.map(f=>`<div class="freq">${row(f,'Wants to be friends')}<div class="fbtn"><button class="go" data-fok="${f.uid}">Accept</button><button class="sm" data-fx="${f.uid}">Decline</button></div></div>`).join('')}</div>`:''}
   <div class="fgrp"><h3>Friends <small>${friends.length}</small></h3><div class="flist">${friends.map(f=>row(f)).join('')||'<p class="fnone">No friends yet.</p>'}</div></div>
   ${out.length?`<div class="fgrp"><h3>Sent</h3>${out.map(f=>`<div class="freq">${row(f,'Waiting for them to accept')}<div class="fbtn"><button class="sm" data-fx="${f.uid}">Cancel</button></div></div>`).join('')}</div>`:''}
  </aside><div class="fmain">${cur?`<header class="fhd"><span class="fav big">${fpic(cur)}</span><div><h2>${esc(cur.name)}</h2><small>${cur.builds.length} build${cur.builds.length==1?'':'s'} they made</small></div><button class="sm" data-fx="${cur.uid}" data-fxname="${esc(cur.name)}">Remove friend</button></header>
   <div class="grid">${cur.builds.length?st(cur.builds.map(b=>card(b,'','others'))):`<div class="none">${esc(cur.name)} hasn’t made any builds yet.</div>`}</div>`
-  :`<div class="none fempty"><b>Add your friends</b>Type a friend’s code on the left to send them a request. Once they accept, their builds show up here.</div>`}</div></div>`};
+  :`<div class="none fempty"><b>Add your friends</b>Press Add a friend and type their code to send them a request. Once they accept, their builds show up here.</div>`}</div></div>`};
 const mtNames={all:'Community',friends:'Friends',mine:'Yours'},mtShut=()=>{$('mtmenu').hidden=true;$('mtbtn').setAttribute('aria-expanded','false')},mtLabel=()=>{$('mtcur').textContent=mtNames[mtab]};
 $('mtbtn').onclick=e=>{e.stopPropagation();const o=$('mtmenu').hidden;$('mtmenu').hidden=!o;$('mtbtn').setAttribute('aria-expanded',o)};
 addEventListener('click',e=>{if(!e.target.closest('#mtab'))mtShut()});addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('mtmenu').hidden){mtShut();$('mtbtn').focus()}});
 $('mtmenu').onclick=e=>{const v=e.target.closest('button')?.dataset.v;mtShut();if(v&&v!=mtab){mtab=v;history.replaceState(null,'',v=='all'?'#community':'#my-builds');if(v=='mine')edraw();fdraw(true);mycount()}};
 const fmsg={nocode:'No one has that code',self:'That’s your own code',already:'You’re already friends',sent:'You’ve already sent them a request',accepted:'You’re now friends',requested:'Friend request sent'};
-$('fr').addEventListener('submit',async e=>{e.preventDefault();const c=$('fin').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+// Your friend code and Add a friend live in the account menu, next to Sign out
+const fmenu=()=>{const d=$('dfr'),u=window.dbdUser;if(!d||!u)return;if(!u.code&&window.dbdProfile&&!fretry){fretry=1;window.dbdProfile()}const keep=$('fin')?.value||'';
+ d.innerHTML=`<div class="fme"><span>Your friend code</span><button class="fcode" data-fcopy title="Copy">${u.code?esc(u.code):'…'}</button><small>${u.code?'Tap to copy, then send it to friends.':window.dbdProfileErr?`Couldn’t get your code: ${esc(String(window.dbdProfileErr).slice(0,120))}`:'Getting your code…'}</small></div>
+ <form class="fadd" id="fadd"><label for="fin">Add a friend</label><div><input id="fin" maxlength="6" placeholder="Their code" autocomplete="off" spellcheck="false" value="${esc(keep)}"><button class="go">Send</button></div></form>`};
+window.dbdMenu=fmenu;addEventListener('dbduser',fmenu);fmenu();
+document.addEventListener('click',e=>{const c=e.target.closest('#dfr [data-fcopy]');if(c&&window.dbdUser?.code)(navigator.clipboard?.writeText(window.dbdUser.code)||Promise.reject()).then(()=>toast('Friend code copied'),()=>toast('Your browser blocked copying'));
+ if(e.target.closest('[data-fopen]')){e.stopPropagation();const o=document.querySelector('#acct [data-open]'),m=document.querySelector('#acct .dmenu');if(o&&m){m.hidden=false;o.setAttribute('aria-expanded','true');$('fin')?.focus()}}},true);
+document.addEventListener('submit',async e=>{if(e.target.id!='fadd')return;e.preventDefault();const c=$('fin').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(!/^[A-Z2-9]{6}$/.test(c))return toast('Friend codes are 6 letters and numbers');
- try{const r=await dbdFr.request(c);toast(fmsg[r]||'Done');if(r=='requested'||r=='accepted'){$('fin').value='';await fget();fdraw()}}catch(err){console.warn(err);toast(/friend_requests/.test(err?.message||'')?'Friends need the latest SQL in Supabase.':cmErr(err))}});
+ try{const r=await dbdFr.request(c);toast(fmsg[r]||'Done');if(r=='requested'||r=='accepted'){$('fin').value='';await fget();if(!$('v-my-builds').hidden&&mtab=='friends')fdraw();nt_draw?.()}}catch(err){console.warn(err);toast(/friend_requests/.test(err?.message||'')?'Friends need the latest SQL in Supabase.':cmErr(err))}});
 const fact=async(f,ok)=>{try{if(ok){await dbdFr.accept(f);toast('You’re now friends');nt_mark(f)}else await dbdFr.remove(f);await fget();if(!$('v-my-builds').hidden&&mtab=='friends')fdraw();nt_draw()}catch(err){console.warn(err);toast(cmErr(err))}};
 $('fr').addEventListener('click',async e=>{const s=e.target.closest('[data-fsel]');if(s&&!e.target.closest('button')){fsel=s.dataset.fsel;return fdraw()}const b=e.target.closest('button');if(!b)return;
  if('fcopy'in b.dataset&&window.dbdUser?.code)(navigator.clipboard?.writeText(window.dbdUser.code)||Promise.reject()).then(()=>toast('Friend code copied'),()=>toast('Your browser blocked copying'));
