@@ -90,6 +90,9 @@ const SB_PROVIDERS = ['discord'];
       // Your public profile for friends: a friend code, your Discord name and picture, and your saved builds
       after: async () => {
         if (!uid || !who) return; let b = []; try { b = JSON.parse(raw('mybuilds') || '[]').filter(x => /^[mg]\|/.test(x?.[7] || '')) } catch { } // only builds they made
+        // friends only get the builds you've made Public; if that can't be checked, they get none
+        let pub = new Set(); try { const { data, error } = await sb.from('community_builds').select('key').eq('user_id', uid); if (!error) pub = new Set((data || []).map(r => r.key)) } catch { }
+        b = b.filter(x => pub.has(x[7]));
         window.dbdProfileErr = '';
         if (!myCode) { const { data, error } = await sb.from('profiles').select('code').eq('user_id', uid).maybeSingle(); if (error) { window.dbdProfileErr = error.message || error.code; tell(); return } myCode = data?.code || '' }
         for (let t = 0; t < 4; t++) {

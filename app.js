@@ -671,11 +671,13 @@ const nt_list=()=>{const L=[],acc=flist.filter(f=>f.status=='accepted'),live_=co
  flist.filter(f=>f.status=='pending'&&!f.mine).forEach(f=>L.push({k:'req',f}));
  acc.filter(f=>f.mine&&!(nt_seen.f||[]).includes(f.uid)).forEach(f=>L.push({k:'acc',f}));
  live_.filter(c=>nt_seen.c&&!nt_seen.c.includes(c[0])).forEach(c=>L.push({k:'code',c}));return L};
-const nt_draw=()=>{const B=$('bell');if(!B)return;B.hidden=!window.dbdUser;if(B.hidden)return;const L=nt_list(),n=L.length;
- B.innerHTML=`<button class="nbtn" data-nb aria-expanded="${nt_open}" aria-label="Notifications${n?`, ${n} new`:''}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9Zm4 11a2 2 0 0 0 4 0"/></svg>${n?`<span class="nbdg">${n>9?'9+':n}</span>`:''}</button>
+const nt_draw=()=>{const B=$('bell');if(!B)return;B.hidden=!window.dbdUser;if(B.hidden)return;const L=nt_list(),n=L.length,wasOpen=!!B.querySelector('.nmenu:not([hidden])');
+ const H=`<button class="nbtn" data-nb aria-expanded="${nt_open}" aria-label="Notifications${n?`, ${n} new`:''}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9Zm4 11a2 2 0 0 0 4 0"/></svg>${n?`<span class="nbdg">${n>9?'9+':n}</span>`:''}</button>
  <div class="nmenu" ${nt_open?'':'hidden'}><h3>Notifications</h3>${L.map(x=>x.k=='code'?`<div class="nitem"><span class="nico">🎁</span><div><p>New code: <b>${esc(x.c[1])}</b></p><code>${esc(x.c[0])}</code></div><button class="sm" data-ncopy="${esc(x.c[0])}">Copy</button></div>`
   :`<div class="nitem"><span class="fav">${fpic(x.f)}</span><div><p><b>${esc(x.f.name)}</b> ${x.k=='req'?'wants to be friends':'accepted your friend request'}</p>${x.k=='req'?`<div class="fbtn"><button class="go" data-nok="${x.f.uid}">Accept</button><button class="sm" data-nno="${x.f.uid}">Decline</button></div>`:''}</div></div>`).join('')||'<p class="nnone">You’re all caught up.</p>'}
- <a class="nall" href="#my-builds" data-ngo>See friends</a></div>`};
+ <a class="nall" href="#my-builds" data-ngo>See friends</a></div>`;
+ // only redraw when something changed, and don't replay the opening animation (that was the flicker)
+ if(H==B.dataset.h)return;B.dataset.h=H;const f=document.activeElement&&B.contains(document.activeElement)?document.activeElement.dataset:null;B.innerHTML=H;if(wasOpen)B.querySelector('.nmenu')?.classList.add('still');if(f&&'nb'in f)B.querySelector('[data-nb]')?.focus()};
 const nt_load=async()=>{if(!window.dbdUser||!window.dbdFr)return nt_draw();try{await fget()}catch(e){console.warn(e)}nt_draw()};
 window.nsoon=()=>{clearTimeout(nt_T);nt_T=setTimeout(nt_draw,50)};
 const nt_close=()=>{if(!nt_open)return;nt_open=false;const L=nt_list();L.forEach(x=>{if(x.k=='acc')nt_mark(x.f.uid);if(x.k=='code'){nt_seen.c=[...(nt_seen.c||[]),x.c[0]];nt_keep()}});nt_draw()};
@@ -704,7 +706,7 @@ const cmload=async reset=>{if(!window.dbdCom||!window.dbdReady){$('cmgrid').inne
 const cmCan=b=>{const k=bkey(b);return/^[mg]\|/.test(k)&&!fbuilds.some(x=>bkey(x)==k)&&!cmitems.some(c=>bkey(c.b)==k&&c.uid!=cmMe())};
 const cmMine=async()=>{if(!window.dbdUser||!window.dbdCom){cmpub=new Map();return}try{cmpub=new Map((await dbdCom.mineKeys()).map(r=>[r.key,+r.id]))}catch(e){console.warn(e)}};
 const cmSet=async(b,on)=>{const k=bkey(b);if(!window.dbdUser||!window.dbdCom){toast('Sign in with Discord to make builds public');return false}
- try{if(on){if(cmpub.has(k))await dbdCom.update(cmpub.get(k),b);else cmpub.set(k,await dbdCom.share(b))}else if(cmpub.has(k)){await dbdCom.remove(cmpub.get(k));cmpub.delete(k)}return true}catch(e){console.warn(e);toast(cmErr(e));return false}};
+ try{if(on){if(cmpub.has(k))await dbdCom.update(cmpub.get(k),b);else cmpub.set(k,await dbdCom.share(b))}else if(cmpub.has(k)){await dbdCom.remove(cmpub.get(k));cmpub.delete(k)}window.dbdProfile?.();return true}catch(e){console.warn(e);toast(cmErr(e));return false}};
 $('mlist').addEventListener('click',async e=>{const b=e.target.closest('[data-vis]');if(!b||b.disabled)return;e.stopPropagation();const x=mine.find(m=>bkey(m)==b.dataset.vis);if(!x)return;const on=!cmpub.has(b.dataset.vis);
  b.disabled=true;b.setAttribute('aria-checked',on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Sharing…':'Hiding…';if(await cmSet(x,on))toast(on?'Public: it’s in Community builds now':'Private: taken down from Community');mdraw()},true);
 $('maker').addEventListener('change',e=>{if(e.target.id=='epub'&&ed)ed.pub=e.target.checked});
