@@ -528,3 +528,4 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 /* build page card is the same width as cards elsewhere */
 #v-build>.back,#bp{max-width:440px}#v-build>.back{margin-left:max(0px,calc((100% - 440px)/2))}
 .bpwrap{max-width:440px}
+#v-build>.back,#bp,.bpwrap{max-width:560px}#v-build>.back{margin-left:max(0px,calc((100% - 560px)/2))}
