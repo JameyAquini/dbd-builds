@@ -11,10 +11,10 @@
 <meta name="twitter:image" content="https://jameyaquini.github.io/dbd-builds/og.jpg">
 <link rel="icon" href="ic-bp.webp?v=f5c1d485" type="image/webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=4312ade0"></head><body>
+<link rel="stylesheet" href="style.css?v=0c230f74"></head><body>
 <header class="site"><div class="wrap"><span id="where">Home</span>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#builds">Builds</a><a href="#perks">Perks</a><a href="#generator">Generator</a><a href="#challenges">Challenges</a><a href="#quiz">Quiz</a><a href="#shrine">Shrine</a><a href="#codes">Codes</a><i id="bar" aria-hidden="true"></i></nav></div></header>
+<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#builds">Builds</a><a href="#perks">Perks</a><a href="#generator">Generator</a><a href="#challenges">Challenges</a><a href="#shrine">Shrine</a><a href="#codes">Codes</a><a href="#patches">Patches</a><i id="bar" aria-hidden="true"></i></nav></div></header>
 <main>
 <section class="view" id="v-home">
 <div class="hero"><img src="home-banner.webp?v=5294cce8" alt="Albert Wesker by a campfire in the woods at night" width="1920" height="1080"><div class="fog" aria-hidden="true"></div><div class="fog b" aria-hidden="true"></div><canvas id="embers" aria-hidden="true"></canvas>
@@ -22,6 +22,7 @@
 <div class="wrap">
 <div class="head"><h2>This week’s shrine</h2><a href="#shrine">Open the shrine</a></div>
 <div class="strip"><div id="hshrine" class="mini"></div><div class="count" data-count></div></div>
+<div class="head"><h2>Latest patch</h2><a href="#patches">All patch notes</a></div><a class="hpatch" id="hpatch" href="#patches" hidden></a>
 <div class="head"><h2>Today’s builds</h2><a href="#builds">All builds</a></div><div class="grid" id="htop"></div>
 <div class="head"><h2>Choose your killer</h2><span class="arrows"><button data-by="-1" data-of="hkill" aria-label="Scroll left">←</button><button data-by="1" data-of="hkill" aria-label="Scroll right">→</button></span></div><div class="reel" id="hkill" tabindex="0" aria-label="Killers"></div>
 <div class="head"><h2>Choose your survivor</h2><span class="arrows"><button data-by="-1" data-of="hsurv" aria-label="Scroll left">←</button><button data-by="1" data-of="hsurv" aria-label="Scroll right">→</button></span></div><div class="reel" id="hsurv" tabindex="0" aria-label="Survivors"></div>
@@ -49,9 +50,8 @@
 
 <section class="view wrap" id="v-adept" hidden><div class="bhead"><div><a href="#challenges" class="back">← All challenges</a><h1>Adept hunter</h1><p class="bhow">Play a match using only a character’s own three perks. Tick them off as you go.</p></div><div class="seg" id="aside" role="group" aria-label="Role"><button data-v="k">Killer</button><button data-v="s">Survivor</button></div></div><div id="ad"></div></section>
 
-<section class="view wrap" id="v-quiz" hidden><div class="bhead"><div><h1>Quiz</h1><p class="bhow">Name the perk from its icon, or the killer and survivor from a close-up.</p></div>
-<div class="qbar"><div class="seg" id="qmode"><button data-v="daily">Daily</button><button data-v="endless">Endless</button><button data-v="tr" hidden>Terror radius</button></div>
-<div class="seg" id="qtype" hidden><button data-v="m">Mix</button><button data-v="p">Perks</button><button data-v="k">Killers</button><button data-v="s">Survivors</button></div></div></div><div id="qz"></div></section>
+<section class="view wrap" id="v-patches" hidden><div class="bhead"><div><h1>Patch notes</h1><p class="bhow">What changed in recent Dead by Daylight updates. Green is a buff, red is a nerf. Tap a perk for what it does now.</p></div>
+<div class="seg" id="pfilt"><button data-v="all">All</button><button data-v="killer">Killers</button><button data-v="survivor">Survivors</button><button data-v="perk">Perks</button></div></div><div id="pn"></div></section>
 <section class="view wrap" id="v-alphabet" hidden><div class="bhead"><div><a href="#challenges" class="back">← All challenges</a><h1>Killer alphabet</h1><p class="bhow">Every killer, in alphabetical order. You can’t move on until you’ve passed the one you’re on.</p></div></div><div id="al"></div></section>
 
 <section class="view wrap" id="v-hardcore" hidden><div class="bhead"><div><a href="#challenges" class="back">← All challenges</a><h1>Hardcore</h1></div></div><div id="hc"></div></section>
@@ -70,4 +70,4 @@
 <dialog id="allb" aria-labelledby="abh"><div class="ptop"><h2 id="abh">Possible builds</h2><button class="sm" id="abx">Close</button></div><div id="abl"></div></dialog>
 <dialog id="pic" aria-labelledby="pich"><h2 id="pich">Share this build</h2><p id="pwait"></p><img id="pimg" alt="" hidden><div class="pbar"><p id="pmsg" role="status"></p><button class="sm" id="pclose">Close</button><button class="sm" id="psave" hidden>Save picture</button><button class="go" id="pcopy">Copy picture</button></div></dialog>
 <div id="tip" role="tooltip" hidden></div><div id="toast" role="status"></div>
-<script src="data.js?v=fad47e95"></script><script src="builds.js?v=0f69d3bf"></script><script src="app.js?v=1ed32433"></script><script src="auth.js?v=4440836c"></script></body></html>
+<script src="data.js?v=fad47e95"></script><script src="builds.js?v=0f69d3bf"></script><script src="app.js?v=29417a20"></script><script src="auth.js?v=c6417c97"></script></body></html>
