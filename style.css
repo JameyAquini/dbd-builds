@@ -420,3 +420,27 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 @media(max-width:900px){#hright{position:static;translate:none;margin:0 10px 0 auto}.nbtn{width:44px;height:44px}}
 @media(max-width:860px){.fgrp .flist{display:flex;overflow-x:auto;gap:8px}}
 @media(max-width:900px){.nmenu{position:fixed;left:12px;right:12px;top:70px;width:auto}}
+
+/* build page: build on the left, comments beside it */
+.bpwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start;margin-top:10px}
+.bpwrap .bpmain{margin-top:0}
+.bpperks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bpcom{margin:0;max-width:none;position:sticky;top:84px;display:flex;flex-direction:column;max-height:calc(100vh - 104px);padding:20px;border-radius:14px;background:var(--card)}
+.bpcom h2{font-size:26px;margin-bottom:12px}
+.bpform{grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+.bpform textarea{background:var(--bg);min-height:76px}
+.bpform .go{justify-self:end;min-height:42px;padding:0 22px;font-size:17px}
+.bplist{overflow:auto;gap:10px;padding-right:4px;margin-right:-4px;overscroll-behavior:contain}
+.bplist li>div{background:var(--bg)}
+.bpmeta .lnk{background:none;border:0;padding:0;color:var(--dim);text-decoration:underline;cursor:pointer}.bpmeta .lnk:hover{color:var(--hot)}
+@media(max-width:1000px){.bpwrap{grid-template-columns:1fr}.bpcom{position:static;max-height:none}.bplist{overflow:visible}}
+@media(max-width:640px){.bpperks{grid-template-columns:1fr}}
+/* Community / Friends / Yours dropdown */
+.mtdd{position:relative}
+.mtbtn{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 17px Barlow,sans-serif;cursor:pointer}
+.mtbtn small{color:var(--dim);font-weight:600;font-size:14px}.mtbtn span{min-width:88px;text-align:left}
+.mtbtn svg{width:20px;height:20px;transition:rotate .15s}.mtbtn[aria-expanded=true]{border-color:var(--acc)}.mtbtn[aria-expanded=true] svg{rotate:180deg}
+.mtmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:270px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 14px 40px #000a}
+.mtmenu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.mtmenu button:hover{background:var(--bg)}.mtmenu b{display:block;font-size:16px}.mtmenu small{color:var(--dim);font-size:13px}
+.mtmenu button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 16%,transparent)}.mtmenu button[aria-pressed=true] b{color:var(--hot)}

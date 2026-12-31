@@ -100,6 +100,19 @@ const SB_PROVIDERS = ['discord'];
       }
     };
     // Community builds: anyone can read; signed-in players can share, like, and delete their own
+    // Blocks swearing, slurs and "kys"-type abuse in comments and public builds. The database checks the same list.
+    const BAD_ANY = ['fuck','fuk','fck','fuq','cunt','nigg','niga','faggot','fagot','retard','shit','bitch','biatch','whore','slut','wank','twat','cocksuck','motherf','dickhead','asshole','arsehole','bellend','pussy','dildo','jizz','killyourself','killurself','kilyourself','neckyourself','hangyourself','tranny','hitler']
+    const BAD_WORD = ['ass','arse','asses','dick','dicks','cock','cocks','fag','fags','tit','tits','cum','nig','nigs','dyke','hoe','hoes','rape','raped','raping','rapist','kys','spic','chink','kike','beaner','coon','pedo','nazi','prick','porn','penis','kill yourself','kill urself','go die','neck yourself','hang yourself']
+    const squash = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[0@4]/g, m => ({ '0': 'o', '@': 'a', '4': 'a' })[m]).replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[5$]/g, 's').replace(/7/g, 't')
+    const once = w => w.replace(/(.)\1+/g, '$1')
+    window.dbdBad = text => {
+      // "f u c k" and "f.u.c.k" become one word; "fuuuck" becomes "fuck"
+      const toks = squash(text).replace(/[^a-z\s.\-_*]+/g, ' ').replace(/\b([a-z])[\s.\-_*]+(?=[a-z]\b)/g, '$1').split(/[^a-z]+/).filter(Boolean)
+      const words = ' ' + toks.join(' ') + ' ', wordsOnce = ' ' + toks.map(once).join(' ') + ' '
+      return toks.some(t => BAD_ANY.some(w => t.includes(w) || once(w).length > 3 && once(t).includes(once(w)))) || BAD_WORD.some(w => words.includes(' ' + w + ' ') || once(w) == w && wordsOnce.includes(' ' + w + ' '))
+    }
+    const clean = (...t) => { if (t.some(window.dbdBad)) { const e = new Error('blocked words'); e.code = 'BADWORDS'; throw e } }
     const row = b => ({ build: b, role: b[5] ? 'k' : 's', name: String(b[0]).slice(0, 40), key: String(b[7] || b[0]).slice(0, 300), search: [b[0], b[5], b[6], ...b[1]].filter(Boolean).join(' ').toLowerCase().slice(0, 500) });
     window.dbdCom = {
       list: async ({ role = '', sort = 'top', q = '', from = 0, size = 30 } = {}) => {
@@ -111,15 +124,15 @@ const SB_PROVIDERS = ['discord'];
       },
       get: async id => { const { data, error } = await sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at').eq('id', id).maybeSingle(); if (error) throw error; return data },
       me: () => uid,
-      share: async b => { const { data, error } = await sb.from('community_builds').insert(row(b)).select('id').single(); if (error) throw error; return data.id },
-      update: async (id, b) => { const { error } = await sb.from('community_builds').update(row(b)).eq('id', id); if (error) throw error },
+      share: async b => { clean(b[0], b[4]); const { data, error } = await sb.from('community_builds').insert(row(b)).select('id').single(); if (error) throw error; return data.id },
+      update: async (id, b) => { clean(b[0], b[4]); const { error } = await sb.from('community_builds').update(row(b)).eq('id', id); if (error) throw error },
       mineKeys: async () => { if (!uid) return []; const { data, error } = await sb.from('community_builds').select('id,key').eq('user_id', uid); if (error) throw error; return data || [] },
       remove: async id => { const { error } = await sb.from('community_builds').delete().eq('id', id); if (error) throw error },
       // votes: +1, -1, or 0 to clear
       vote: async (id, v) => { const { error } = v ? await sb.from('build_votes').upsert({ build_id: id, user_id: uid, value: v }) : await sb.from('build_votes').delete().eq('build_id', id).eq('user_id', uid); if (error) throw error },
       myVote: async id => { if (!uid) return 0; const { data } = await sb.from('build_votes').select('value').eq('build_id', id).eq('user_id', uid).maybeSingle(); return data?.value || 0 },
-      comments: async id => { const { data, error } = await sb.from('build_comments').select('id,user_id,author,avatar,body,created_at').eq('build_id', id).order('created_at', { ascending: true }).limit(200); if (error) throw error; return data || [] },
-      comment: async (id, body) => { const { error } = await sb.from('build_comments').insert({ build_id: id, body }); if (error) throw error },
+      comments: async id => { const { data, error } = await sb.from('build_comments').select('id,user_id,author,avatar,body,created_at').eq('build_id', id).order('created_at', { ascending: false }).limit(200); if (error) throw error; return data || [] },
+      comment: async (id, body) => { clean(body); const { error } = await sb.from('build_comments').insert({ build_id: id, body }); if (error) throw error },
       uncomment: async cid => { const { error } = await sb.from('build_comments').delete().eq('id', cid); if (error) throw error }
     };
     // Friend requests: you send one by code; they accept or decline. Accepted = friends both ways
