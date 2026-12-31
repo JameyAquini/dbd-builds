@@ -526,7 +526,8 @@ $('ws').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  wkeep();wdraw();if(q)$('ws').querySelector(q)?.focus({preventScroll:true})};
 $('wside').onclick=e=>{const b=e.target.closest('button');if(!b)return;ws.role=b.dataset.v;wsure=0;wkeep();wdraw();b.focus({preventScroll:true})};
 // Adept hunter: win with only a character's own three perks. Kept in this browser, in the order you got them
-const own3=n=>perks.filter(p=>norm(info[p][0])==norm(n));
+// A few perks were made general when a character's licence changed, but they still count for that character's adept
+const adeptExtra={'The Cenobite':['No Holds Barred']},own3=n=>[...perks.filter(p=>norm(info[p][0])==norm(n)),...(adeptExtra[n]||[]).filter(p=>info[p])];
 let adg={role:'k',got:[],next:{k:null,s:null},show:'todo'},asure=0;
 try{const o=JSON.parse(localStorage.getItem('adept')||'null');if(o&&Array.isArray(o.got)){adg.got=o.got.filter(x=>x&&(x.r=='k'||x.r=='s')&&wcast(x.r).includes(x.ch)).map(x=>({r:x.r,ch:x.ch,t:+x.t||0}));adg.role=o.role=='s'?'s':'k';adg.show=['todo','got','all'].includes(o.show)?o.show:'todo';for(const r of['k','s'])adg.next[r]=wcast(r).includes(o.next?.[r])?o.next[r]:null}}catch{}
 const akeep=()=>{try{localStorage.setItem('adept',JSON.stringify(adg))}catch{toast('This browser won’t keep your adepts')}};
