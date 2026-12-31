@@ -502,7 +502,7 @@ const tip=(b,pin)=>{clearTimeout(away);const p=b.dataset.p,n=info[p]?blist[info[
 // No perk info pop-ups on the challenge pages
 const at=e=>{const b=e.target.closest?.('button[data-p],button[data-a]');return b&&!['challenges','bodyguard','hardcore','bingo','streaks','adept','alphabet'].includes(location.hash.slice(1).split('/')[0])?b:null};
 // Hover only counts while the pointer is on the icon itself: inside the diamond for perks, the square for add-ons. Leaving it hides the info at once
-const onIcon=(b,x,y)=>{const i=b.querySelector('.sp,.letter');if(!i)return true;const r=i.getBoundingClientRect(),dx=Math.abs(x-(r.left+r.width/2))/(r.width/2),dy=Math.abs(y-(r.top+r.height/2))/(r.height/2);return b.dataset.p?dx+dy<=.9:dx<=1&&dy<=1};
+const onIcon=(b,x,y)=>{if(b.closest('#v-perks'))return true;const i=b.querySelector('.sp,.letter');if(!i)return true;const r=i.getBoundingClientRect(),dx=Math.abs(x-(r.left+r.width/2))/(r.width/2),dy=Math.abs(y-(r.top+r.height/2))/(r.height/2);return b.dataset.p?dx+dy<=.9:dx<=1&&dy<=1};
 let hv=0;document.addEventListener('pointermove',e=>{if(e.pointerType=='touch'||hv)return;hv=requestAnimationFrame(()=>{hv=0;const b=at(e),on=b&&onIcon(b,e.clientX,e.clientY);if(on){if(b!=cur)tip(b,0)}else if(cur&&!pinned)hide()})},{passive:true});
 document.addEventListener('pointerleave',()=>{if(cur&&!pinned)hide()});
 document.addEventListener('focusin',e=>{const b=at(e);if(b&&b.matches(':focus-visible'))tip(b,0)});
