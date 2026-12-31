@@ -444,3 +444,17 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .mtmenu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);text-align:left;cursor:pointer}
 .mtmenu button:hover{background:var(--bg)}.mtmenu b{display:block;font-size:16px}.mtmenu small{color:var(--dim);font-size:13px}
 .mtmenu button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 16%,transparent)}.mtmenu button[aria-pressed=true] b{color:var(--hot)}
+
+/* build page uses the normal build card */
+.bpwrap{grid-template-columns:minmax(0,460px) minmax(0,1fr)}
+.bpleft{display:grid;gap:10px;align-content:start}
+.bpwhen{margin:0;color:var(--dim);font-size:14px;font-weight:600}
+.bpcard{cursor:default}.bpcard:hover{transform:none;border-color:transparent}
+.bpleft .bpacts{margin:0;padding:0;border:0}
+.clike{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--soft);font:700 15px Barlow,sans-serif;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.clike .ic{width:17px;height:17px}.clike:hover{border-color:var(--acc);color:var(--ink)}
+.clike[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--hot)}
+.clike:active .ic{scale:1.25}
+.bpcom{max-width:760px}
+@media(max-width:1000px){.bpwrap{grid-template-columns:1fr}.bpleft{max-width:520px}}
+.cfoot{padding-bottom:0;margin-bottom:0;margin-left:0;margin-right:0;max-width:none;border-bottom:0;background:none;font-size:inherit}
