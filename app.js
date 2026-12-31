@@ -586,11 +586,13 @@ $('al').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  else if(act=='ask'){lsure=1;q='[data-al=new]'}
  else if(act=='new'){alr=null;scrollTo(0,0)}
  lkeep();ldraw();if(q)$('al').querySelector(q)?.focus({preventScroll:true})};
-// Art for the three newer challenge tiles, drawn from the portrait sheets
-const tart=()=>{const kn=(n,c)=>face(n).replace('class="sp','class="'+c+' sp'),three=l=>l.length==3?kn(l[0],'s1')+kn(l[2],'s3')+kn(l[1],'mid'):'';
- $('art-ws').innerHTML=three(['The Huntress','The Hillbilly','The Wraith'].filter(n=>n in kface));
- const dw='Dwight Fairfield';$('art-ad').innerHTML=(own3(dw).length?`<span class="aperks">${own3(dw).map(pk).join('')}</span>`:'')+(dw in sface?sp('surv',sface[dw]).replace('class="sp','class="mid sp'):'');
- $('art-al').innerHTML=`<span class="ltr">A<span>B</span>C</span>`+three(abc.slice(0,3))};
+// Art for the three newer challenge tiles: a hero in front of a dimmed crowd, like the other tiles. Drawn from the portrait sheets
+const tart=()=>{const who=n=>n in kface?face(n):n in sface?sp('surv',sface[n]):'',put=(n,c)=>who(n).replace('class="sp','class="'+c+' sp');
+ // outer pair first, then the inner pair, hero last, so each sits in front of the one before
+ const crowd=([h,a,b,c,d])=>put(a,'c1')+put(d,'c4')+put(b,'c2')+put(c,'c3')+put(h,'cx');
+ $('art-ws').classList.add('hunt');$('art-ws').innerHTML=crowd(['The Huntress','The Nurse','The Blight','The Wraith','The Shape']);
+ const dw='Dwight Fairfield';$('art-ad').innerHTML=`<span class="aperks">${own3(dw).map(pk).join('')}</span>`+crowd([dw,'The Trapper','Meg Thomas','Claudette Morel','The Wraith']);
+ $('art-al').innerHTML=`<span class="ltr">A<span>B</span>C</span>`+crowd([abc[1],abc[0],abc[2],abc[3],abc[4]])};
 // Pages
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
 const underline=()=>{const a=document.querySelector('nav [aria-current]');if(a)$('bar').style.transform=`translateX(${a.offsetLeft+17}px) scaleX(${Math.max(a.offsetWidth-34,1)/100})`};
