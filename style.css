@@ -569,3 +569,14 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
  .bplist{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px!important}
 }
 .bplist{grid-template-columns:1fr!important}
+/* build page card: actions sit in the top right, creator under the title, perks | kit underneath */
+@media(min-width:801px){
+ .bpcard{grid-template-columns:auto minmax(0,1fr)!important;align-items:start}
+ .bpcard>.by,.bpcard>h3,.bpcard>.meta{grid-column:1!important}
+ .bpcard>.by{grid-row:1}.bpcard>h3{grid-row:2}.bpcard>.meta{grid-row:3}
+ .bpcard>.cfoot{display:contents}
+ .bpcard .cby{grid-column:1;grid-row:4;margin:12px 0 0}
+ .bpcard .mico{grid-column:2;grid-row:1/span 3;justify-self:end;align-self:start;margin:-6px -8px 0 0}
+ .bpcard>.set{grid-row:5}.bpcard>.kit{grid-row:5}
+ .bpcard .cby img,.bpcard .cby b{width:28px;height:28px}.bpcard .cby{font-size:15px}
+}
