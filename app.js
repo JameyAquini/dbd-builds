@@ -145,8 +145,8 @@ const roll=()=>{save();rollAll();gdraw('New build rolled.');spin(free())};
 $('gen').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const {role,fit,style,l,r,act,pick:pk1}=b.dataset;let q='';
  if('roll'in b.dataset){roll();q='[data-roll]'}
  else if(role){if(role!=gen.role){save();fresh(role);gdraw();spin(free())}q=`[data-role=${role}]`}
- else if(fit){save();gen.fit=fit=='1';rollAll();gdraw(gen.fit?'Perks now come from builds that suit each other.':'Anything can turn up now.');spin(free());q=`[data-fit="${fit}"]`}
- else if(style!=null){save();gen.style=style;rollAll();gdraw();spin(free());q=`[data-style="${style}"]`}
+ else if(fit){if((fit=='1')!=gen.fit){save();gen.fit=fit=='1';rollAll();gdraw(gen.fit?'Perks now come from builds that suit each other.':'Anything can turn up now.');spin(free())}q=`[data-fit="${fit}"]`}
+ else if(style!=null){if(style!=gen.style){save();gen.style=style;rollAll();gdraw();spin(free())}q=`[data-style="${style}"]`}
  else if(l){gen.lock=locked(l)?gen.lock.filter(x=>x!=l):[...gen.lock,l];gdraw(locked(l)?'Locked. It stays put when you roll.':'Unlocked.');q=`[data-l=${l}]`}
  else if(r){save();setp(r);gdraw('Rerolled.');spin(r=='m'?['m','a0','a1'].filter(k=>!locked(k)):[r]);q=`[data-r=${r}]`}
  else if(act=='undo'){gen=JSON.parse(past.pop());gdraw('Went back one step.');q=past.length?'[data-act=undo]':'[data-roll]'}
