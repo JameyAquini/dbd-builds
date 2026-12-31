@@ -459,18 +459,7 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 @media(max-width:1000px){.bpwrap{grid-template-columns:1fr}.bpleft{max-width:520px}}
 .cfoot{padding-bottom:0;margin-bottom:0;margin-left:0;margin-right:0;max-width:none;border-bottom:0;background:none;font-size:inherit}
 /* friend code + add a friend in the account menu */
-.dmenu:has(#dfr .fme){width:300px}
-#dfr:empty{display:none}
-#dfr{display:grid;gap:14px;margin:0 0 12px;padding:14px 0;border-block:1px solid var(--line)}
-#dfr .fcode{width:100%;text-align:center;font-size:30px}
-#dfr .fme small{font-size:13px}
-#dfr .fadd{width:100%;justify-self:stretch}
-#dfr .fadd input{min-height:44px;font-size:20px}#dfr .fadd .go{min-height:44px;font-size:17px;padding:0 18px}
 .faddbtn{width:100%;justify-content:center}
-@media(max-width:420px){.dmenu:has(#dfr .fme){width:calc(100vw - 24px)}}
-#acct #dfr .fcode{width:100%;border:2px dashed var(--line);background:var(--bg)}#acct #dfr .fcode:hover{border-color:var(--acc);background:var(--bg)}
-#acct #dfr .fadd .go{width:auto;flex:none;background:var(--acc);color:var(--on)}#acct #dfr .fadd .go:hover{background:var(--hot)}
-#acct #dfr .fadd input{flex:1;width:auto}
 /* build page: card on top, comments underneath */
 .bpwrap{grid-template-columns:minmax(0,1fr);max-width:680px}
 .bpleft{max-width:none}
@@ -508,12 +497,6 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 .ib .ic{width:20px;height:20px}.ib:hover,.ib:focus-visible{background:var(--up);color:var(--ink)}.ib.del:hover{color:var(--hot);background:color-mix(in srgb,var(--acc) 14%,transparent)}
 /* friend code: hidden until clicked, Copy beside it */
 .frow{display:flex;gap:8px}
-#acct #dfr .frow .fcode{flex:1;min-width:0;width:auto;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px}
-#acct #dfr .fcode.hid{font:700 15px Barlow,sans-serif;letter-spacing:normal;color:var(--dim)}
-#acct #dfr .fcode.hid .ic{width:20px;height:20px}#acct #dfr .fcode.hid em{font-style:normal}
-#acct #dfr .fcode.hid:hover{color:var(--ink)}
-#acct #dfr .fcp{width:auto;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;font-size:12px;font-weight:700}
-#acct #dfr .fcp .ic{width:18px;height:18px}
 
 .nmenu.still{animation:none!important}
 /* the Community / Friends / Yours menu sits above the page's buttons */
@@ -642,7 +625,6 @@ a.nitem.nlink:hover,a.nitem.nlink:focus-visible{background:var(--bg)}
 @media(max-width:640px){.uphd{flex-wrap:wrap;padding:18px}.upav{width:64px;height:64px;font-size:28px}.upbtn{width:100%}.upbtn>*{width:100%;justify-content:center}}
 /* creator names are links now */
 a.cby{color:var(--dim);text-decoration:none}a.cby:hover span{color:var(--ink);text-decoration:underline}
-.uprof{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--up);color:var(--ink);font-weight:700;text-decoration:none}.uprof:hover{background:var(--up2)}.uprof .ic{width:18px;height:18px}
 /* comment replies */
 .bpu{color:var(--ink);font-weight:700;text-decoration:none}.bpu:hover{text-decoration:underline}
 a.bpav{display:block}
@@ -686,3 +668,34 @@ a.bpav{display:block}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body>main{flex:1 0 auto;width:100%}
 body>header.site,body>footer{flex:none}
+
+/* account menu: header, profile link, friend code, add a friend, sign out */
+#acct .dacct{width:300px;padding:0;overflow:hidden}
+.dhd{display:flex;align-items:center;gap:12px;padding:16px 16px 14px}
+.dhd .dav{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--acc);color:var(--on);font:800 19px var(--show)}
+.dhd .dav img{width:100%;height:100%;object-fit:cover}
+.dhd b{display:block;font-size:17px;color:var(--ink);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dhd small{display:block;color:var(--dim);font-size:13px;line-height:1.35}
+#dfr:empty{display:none}
+#dfr{display:grid;gap:14px;padding:0 16px 16px}
+#acct .dlink{display:flex;align-items:center;gap:10px;margin:0 -8px;padding:10px 8px;border-radius:8px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;border-block:1px solid var(--line);border-radius:0}
+#acct .dlink:hover{background:var(--up)}#acct .dlink .ic{width:18px;height:18px;color:var(--dim)}#acct .dlink .chev{margin-left:auto}
+.dsec{display:grid;gap:6px}
+.dlab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.dcode{display:flex;gap:6px}
+#acct .dcode .fcode{flex:1;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:800 24px/1 var(--show);letter-spacing:.2em;cursor:pointer}
+#acct .dcode .fcode:hover{border-color:var(--up2);background:var(--bg)}
+#acct .dcode .fcode.hid{font:700 14px Barlow,sans-serif;letter-spacing:normal;color:var(--dim)}#acct .dcode .fcode.hid:hover{color:var(--ink)}
+#acct .dcode .fcode .ic{width:18px;height:18px}
+#acct .dcode .ib{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--dim)}
+#acct .dcode .ib:hover{color:var(--ink);background:var(--up)}
+.dsec .derr{color:var(--hot);font-size:13px}
+#acct .fadd{display:grid;gap:6px;width:100%}
+#acct .fadd .drow{display:flex;gap:6px}
+#acct .fadd input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:800 18px var(--show);letter-spacing:.14em;text-transform:uppercase}
+#acct .fadd input::placeholder{font:500 14px Barlow,sans-serif;letter-spacing:normal;text-transform:none;color:var(--dim)}
+#acct .fadd .go{width:auto;flex:none;height:44px;min-height:0;padding:0 16px;border-radius:8px;background:var(--acc);color:var(--on);font-size:16px}
+#acct .fadd .go:hover{background:var(--hot)}
+#acct .dacct .out{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;margin:0;padding:12px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--soft);font-weight:700;font-size:15px}
+#acct .dacct .out:hover{background:var(--up);color:var(--hot)}#acct .dacct .out .ic{width:18px;height:18px}
+@media(max-width:420px){#acct .dacct{width:calc(100vw - 24px)}}

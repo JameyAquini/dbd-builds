@@ -38,7 +38,7 @@ const SB_PROVIDERS = ['discord'];
       return;
     }
     box.innerHTML = `<button class="dme" data-open aria-expanded="false">${who.pic ? `<img src="${esc(who.pic)}" alt="" referrerpolicy="no-referrer">` : `<b class="ini">${esc(who.name[0].toUpperCase())}</b>`}<span>${esc(who.name)}</span></button>
-      <div class="dmenu" hidden><p>${note ? esc(note) : `Signed in as <b>${esc(who.name)}</b>. Your builds and progress sync across devices.`}</p><div id="dfr"></div><button class="out" data-out>${be.providers ? 'Sign out' : 'Log out'}</button></div>`;
+      <div class="dmenu dacct" hidden><div class="dhd"><span class="dav">${who.pic ? `<img src="${esc(who.pic)}" alt="" referrerpolicy="no-referrer">` : esc(who.name[0].toUpperCase())}</span><div><b>${esc(who.name)}</b><small>${note ? esc(note) : 'Your builds sync across devices'}</small></div></div><div id="dfr"></div><button class="out" data-out><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 17l5-5-5-5M21 12H9"/></svg>${be.providers ? 'Sign out' : 'Log out'}</button></div>`;
     window.dbdMenu?.();
   };
   box.onclick = async e => {
