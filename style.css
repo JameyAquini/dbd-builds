@@ -668,8 +668,17 @@ a.bpav{display:block}
 #htop .set button{letter-spacing:normal!important;hyphens:manual!important;-webkit-hyphens:manual!important}
 #htop .pl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;letter-spacing:normal}
 
-/* four builds of the day as 2 x 2 so every perk name fits on one line */
-#htop{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-@media(max-width:640px){#htop{grid-template-columns:1fr!important}}
-@media(min-width:1181px){#htop article{padding:20px 22px!important}#htop .set{gap:8px!important}}
 @media(max-width:640px){#htop .pl{white-space:normal;overflow:visible;font-size:13px}}
+
+/* four builds of the day in one row; perk names one line, a little smaller */
+#htop{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:1180px){#htop{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){#htop{grid-template-columns:1fr!important}}
+@media(min-width:1181px){#htop article{padding:18px 14px!important}#htop .set{gap:0!important}}
+
+/* home perk names: one size, wrap only between words (2 lines at most) */
+#htop .pl{white-space:normal!important;overflow:visible!important;font-size:12px!important;line-height:1.2}
+#htop .set button{overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+@media(min-width:1181px){#htop .set{gap:2px!important}}
+#htop .pl{font-size:11.5px!important}@media(min-width:1181px){#htop .set{gap:0!important}}
+#htop .pl{font-size:11.25px!important}
