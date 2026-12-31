@@ -3,8 +3,8 @@
 // Sign in with Discord / Twitch (Supabase): fill in the two values below from
 // Supabase → Project Settings → API, and list the sign-in buttons you switched on in Supabase.
 // While they're empty the site uses the built-in name + password login instead.
-const SB_URL = '';
-const SB_KEY = '';
+const SB_URL = 'https://vggudaftvvzjfqfxyoxd.supabase.co';
+const SB_KEY = 'sb_publishable_TkM7pWuEaOvgROVZfNvUvw_nJUN4Olb';
 const SB_PROVIDERS = ['twitch', 'discord'];
 
 (() => {
