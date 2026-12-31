@@ -762,4 +762,9 @@ const start=d=>{if(d?.v==12){side=d.side;cat=d.cat;ps=d.ps;for(const i of['q','p
 addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=[15,14,...Array(14).keys()].map(n=>`addons-${n}.webp${ver('addons-'+n)}`),next=()=>{const f=q.shift();if(!f)return;const i=new Image();i.onload=i.onerror=next;i.src=f};setTimeout(()=>{next();next();next()},600)});
 tart();
 start();
+
+// No zooming with Ctrl + scroll wheel, trackpad pinch, or Ctrl +/-/0 (the browser's own zoom menu still works)
+addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)e.preventDefault()},{passive:false});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','_','0'].includes(e.key))e.preventDefault()});
+['gesturestart','gesturechange'].forEach(t=>addEventListener(t,e=>e.preventDefault(),{passive:false}));
 }
