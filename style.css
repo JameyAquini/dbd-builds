@@ -32,7 +32,7 @@ nav{display:none;position:absolute;inset:100% 0 auto;background:var(--bg);border
 /* home */
 .hero{position:relative;height:clamp(520px,46vw,720px);overflow:clip;background:var(--deep)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-@keyframes push{from{transform:scale(1.09)}}
+
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 38%,color-mix(in srgb,var(--bg) 85%,#0000) 78%,var(--bg))}
 .fog{position:absolute;inset:auto -60% -12%;height:62%;background:radial-gradient(closest-side at 22% 60%,#d5d0da2e,#0000),radial-gradient(closest-side at 55% 72%,#d5d0da26,#0000),radial-gradient(closest-side at 82% 55%,#d5d0da2b,#0000);animation:drift 46s linear infinite alternate}
 .fog.b{height:46%;animation-duration:31s;animation-direction:alternate-reverse}
@@ -208,14 +208,7 @@ footer{margin-top:72px;padding-block:26px 34px;border-top:1px solid var(--line);
 @media(max-width:480px){.set button{font-size:13px;letter-spacing:-.02em}.duo .go{flex:1;padding:0 14px;font-size:20px;white-space:nowrap}}
 
 .bhow{max-width:62ch;margin:10px 0 0;color:var(--dim)}
-.party{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;overflow:hidden;pointer-events:none;animation:pout .45s 3.8s ease-in forwards}.party::before{content:"";position:absolute;inset:0;background:#050507;opacity:.62;animation:pin .3s backwards}
-.pband{position:absolute;inset:50% -4vw auto;height:min(46vh,30vw);min-height:190px;translate:0 -50%;rotate:-3deg;background:linear-gradient(90deg,#0c0c0f,color-mix(in oklab,var(--c) 26%,#0c0c0f) 50%,#0c0c0f);border:solid var(--c);border-width:5px 0;animation:pband .38s cubic-bezier(.2,.9,.2,1) backwards}
-.pword{position:relative;display:flex;gap:.03em;font:800 clamp(92px,21vw,330px)/.86 var(--show);color:var(--c);rotate:-3deg}.pword b{font-weight:inherit;text-shadow:0 .035em 0 color-mix(in oklab,var(--c) 45%,#000);animation:pslam .42s calc(.22s + var(--n)*.1s) cubic-bezier(.3,0,.2,1.25) backwards,phop .5s calc(1.35s + var(--n)*.07s) cubic-bezier(.3,0,.3,1)}
-.party p{position:relative;margin:.35em 0 0;max-width:92vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;rotate:-3deg;font:700 clamp(24px,3.4vw,50px)/1.15 var(--show);color:#fff;animation:pname .4s .86s cubic-bezier(.2,.9,.2,1) backwards}
-.pbits{position:absolute;left:50%;top:50%}.pbits i{position:absolute;width:var(--s);height:var(--s);background:var(--o);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:0;animation:pbit var(--t) var(--d) cubic-bezier(.1,.75,.35,1)}
-@keyframes pin{from{opacity:0}}@keyframes pout{to{opacity:0}}@keyframes pband{from{scale:0 1}}@keyframes pslam{from{opacity:0;transform:scale(2.6) translateY(-.12em)}60%{opacity:1}}@keyframes phop{40%{transform:translateY(-.1em);color:#fff}}@keyframes pname{from{opacity:0;transform:translateX(-60px)}}@keyframes pbit{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 14vh)) rotate(var(--r))}}
-.won .nsq{animation:pwin .5s 3.7s ease-in-out}.won .nsq:nth-child(5n+2){animation-delay:3.78s}.won .nsq:nth-child(5n+3){animation-delay:3.86s}.won .nsq:nth-child(5n+4){animation-delay:3.94s}.won .nsq:nth-child(5n){animation-delay:4.02s}@keyframes pwin{40%{transform:translateY(-9px);filter:brightness(1.18)}}
-@media(prefers-reduced-motion:reduce){.party *,.won .nsq{animation:none!important}.pbits{display:none}}
+
 /* win streaks, adept hunter, killer alphabet */
 .blist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .mosaic::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 40%,color-mix(in srgb,var(--g,var(--red)) 70%,#fff 8%),#0000 70%);opacity:.9}
