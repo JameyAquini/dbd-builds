@@ -815,3 +815,8 @@ body>header.site,body>footer{flex:none}
 .nq:has(code){display:flex;align-items:center;gap:10px;overflow:visible}
 .ncp{padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:#ffffff0a;color:var(--soft);font:600 12px inherit;cursor:pointer}.ncp:hover{color:#fff;background:#ffffff14}
 .nav .nplain{background:var(--up2,#ffffff12);color:var(--soft)}
+.tools .yourlink{margin-left:auto}.tools .yourlink+.mylink{margin-left:0}
+#acct .dlink+.dlink{border-top:0;margin-top:-1px}
+.yourlink{min-height:46px;height:46px;padding:0 18px;font-size:16px;text-decoration:none;flex:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:640px){.tools .yourlink{order:-1;flex:1;margin-left:0}.tools .mylink{flex:1;width:auto}}
+@media(max-width:640px){.tools .yourlink,.tools .mylink{order:-1;flex:1 1 calc(50% - 7px);width:auto;min-width:0;padding:0 10px;margin:0}}
