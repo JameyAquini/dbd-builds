@@ -707,3 +707,20 @@ body>header.site,body>footer{flex:none}
  #v-builds .tools .seg{flex:none}
 }
 .mylink{min-height:46px;height:46px;flex:none;white-space:nowrap}
+#bn .nwho i.pic{padding:0}#bn .nwho i.pic img{display:none}
+
+/* bingo: rule line, wins, leader */
+.nrule{margin:0;color:var(--dim);font-size:14px;line-height:1.4}
+.nwins{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;color:var(--soft)}.nwins .ic{width:20px;height:20px;color:#f5c542}.nwins b{font:800 24px var(--show);color:var(--ink)}
+.ncrew .nw{margin-left:auto;display:flex;align-items:baseline;gap:3px;font:800 18px var(--show);color:var(--ink)}.ncrew .nw small{font:600 12px Barlow,sans-serif;color:var(--dim)}
+.ncrew li{gap:10px}.ncrew li>em{margin-left:0}
+.ncrown{margin-right:4px}
+
+/* bingo invites */
+.ninvb{display:inline-flex;align-items:center;justify-content:center;gap:8px}.ninvb .ic{width:18px;height:18px}
+.ninv{display:grid;gap:6px;padding:12px;border-radius:10px;background:#0a0b0e99;border:1px solid var(--line)}
+.ninv .nlab{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ninvr{display:flex;align-items:center;gap:10px}.ninvr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ninvr .fav{width:30px;height:30px;font-size:14px}.ninvr .sm{min-height:34px;padding:0 14px}
+.ninvok{color:#4fd18b;font-weight:700;font-size:14px}
+#bn .ncrew em:has(u){display:none}

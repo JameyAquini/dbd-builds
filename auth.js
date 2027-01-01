@@ -155,6 +155,12 @@ const SB_PROVIDERS = ['discord'];
     };
     // Friend requests: you send one by code; they accept or decline. Accepted = friends both ways
     const between = x => `and(from_id.eq.${uid},to_id.eq.${x}),and(from_id.eq.${x},to_id.eq.${uid})`;
+    // Bingo invites: sent to a friend, shown in their bell for 6 hours or until they join or dismiss it
+    window.dbdInv = {
+      send: async (to, code) => { if (!uid) throw new Error('signed out'); const { error } = await sb.from('game_invites').insert({ to_id: to, code }); if (error) throw error },
+      mine: async () => { if (!uid) return []; const since = new Date(Date.now() - 6 * 36e5).toISOString(); const { data, error } = await sb.from('game_invites').select('id,from_id,code,created_at').eq('to_id', uid).gt('created_at', since).order('created_at', { ascending: false }).limit(20); if (error) throw error; return data || [] },
+      remove: async id => { const { error } = await sb.from('game_invites').delete().eq('id', id); if (error) throw error }
+    };
     window.dbdFr = {
       request: async code => {
         const { data: p, error: e1 } = await sb.from('profiles').select('user_id').eq('code', code).maybeSingle(); if (e1) throw e1;
