@@ -28,7 +28,7 @@ const svg=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 const bkey=b=>b[7]||(b[5]||'s')+'|'+b[0],okb=b=>Array.isArray(b)&&typeof b[0]=='string'&&Array.isArray(b[1])&&b[1].length>0&&b[1].length<5&&b[1].every(p=>info[p])&&Array.isArray(b[2])&&Array.isArray(b[3])&&b[3].every(x=>gi(x))&&(!b[5]||killers[b[5]])&&(!b[6]||b[6]in sface);
 let mine=[];try{mine=JSON.parse(localStorage.getItem('mybuilds')||'[]').map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(okb)}catch{}
 const mycount=()=>{$('mylink').innerHTML=`${svg('<path d="M12 5v14M5 12h14"/>')}Make a build`};mycount();
-$('mylink').addEventListener('click',e=>{e.preventDefault();mtab='mine';const go=()=>document.querySelector(`#v-my-builds [data-make="${side}"]`)?.click();if(location.hash=='#my-builds'){fdraw(true);setTimeout(go,60)}else{location.hash='#my-builds';setTimeout(go,120)}});
+$('mylink').addEventListener('click',e=>{e.preventDefault();mtab='mine';const go=()=>{if(window.dbdUser)document.querySelector(`#v-my-builds [data-make="${side}"]`)?.click()};if(location.hash=='#my-builds'){fdraw(true);setTimeout(go,60)}else{location.hash='#my-builds';setTimeout(go,120)}});
 const keepAll=()=>{mycount();try{localStorage.setItem('mybuilds',JSON.stringify(mine));return true}catch{toast('This browser would not save it');return false}};
 const kept=k=>mine.some(b=>bkey(b)==k),heart=b=>{const k=bkey(b),y=kept(k);return `<button data-save="${esc(k)}" aria-pressed="${y}" aria-label="Save ${esc(b[0])}" title="${y?'Remove from My builds':'Save to My builds'}">${I.heart}</button>`};
 const gone={},byKey=k=>mine.find(b=>bkey(b)==k)||gone[k]||fbuilds.find(b=>bkey(b)==k)||cmbuilds.find(b=>bkey(b)==k)||builds.find(b=>bkey(b)==k)||kall.find(b=>bkey(b)==k);
@@ -644,9 +644,9 @@ const fget=async()=>{if(!window.dbdFr){flist=[];fbuilds=[];return}
  flist=frows.map(r=>{const p=ps.find(x=>x.user_id==r.other);return p?{...fclean(p),status:r.status,mine:r.mine}:null}).filter(Boolean);
  fbuilds=flist.filter(f=>f.status=='accepted').flatMap(f=>f.builds);window.nsoon?.()};
 const fpic=f=>f.pic?`<img src="${esc(f.pic)}" alt="" referrerpolicy="no-referrer">`:`<b>${esc([...f.name][0].toUpperCase())}</b>`;
-const fdraw=async reload=>{press('mtmenu',mtab);mtLabel();$('fr').hidden=mtab!='friends';$('cmpane').hidden=mtab!='all';if(mtab=='all'){$('mlist').hidden=$('maker').hidden=true;return cmload(reload)}if(mtab!='friends'){$('mlist').hidden=!!ed;$('maker').hidden=!ed;if(reload&&window.dbdUser){await cmMine();if(mtab=='mine'&&!ed)mdraw()}return}$('mlist').hidden=$('maker').hidden=true;
+const fdraw=async reload=>{press('mtmenu',mtab);mtLabel();$('fr').hidden=mtab!='friends';$('cmpane').hidden=mtab!='all';if(mtab=='all'){$('mlist').hidden=$('maker').hidden=true;return cmload(reload)}$('msign').hidden=true;if(mtab!='friends'&&!window.dbdUser){ed=null;$('mlist').hidden=$('maker').hidden=true;$('msign').hidden=false;$('msign').innerHTML=window.dbdKnown?`<div class="none">Sign in with Discord to make your own builds and keep them on every device.<br><button class="go msignbtn" data-signin>Sign in with Discord</button></div>`:'';return}if(mtab!='friends'){$('mlist').hidden=!!ed;$('maker').hidden=!ed;if(reload&&window.dbdUser){await cmMine();if(mtab=='mine'&&!ed)mdraw()}return}$('mlist').hidden=$('maker').hidden=true;
  const u=window.dbdUser;
- if(!window.dbdFr||!u){$('fr').innerHTML=`<div class="none">Sign in with Discord to get your friend code and see the builds your friends have made.</div>`;return}
+ if(!window.dbdFr||!u){$('fr').innerHTML=`<div class="none">Sign in with Discord to get your friend code and see the builds your friends have made.<br><button class="go msignbtn" data-signin>Sign in with Discord</button></div>`;return}
  if(reload&&!fbusy){fbusy=true;if(!flist.length)$('fr').innerHTML='<div class="none">Loading your friends…</div>';try{await fget()}catch(e){fbusy=false;console.warn(e);$('fr').innerHTML=`<div class="none">${/friend_requests/.test(e?.message||'')?'Friends need the latest SQL in Supabase.':cmErr(e)}</div>`;return}fbusy=false}
  if(!u.code&&reload&&window.dbdProfile&&!fretry){fretry=1;window.dbdProfile()}
  const friends=flist.filter(f=>f.status=='accepted'),inc=flist.filter(f=>f.status=='pending'&&!f.mine),out=flist.filter(f=>f.status=='pending'&&f.mine);
@@ -871,4 +871,7 @@ document.addEventListener('click',e=>{const l=e.target.closest('[data-mylist]');
  if(!e.target.closest('#ydd'))yclose()},true);
 const yclose=()=>{if($('ymenu')&&!$('ymenu').hidden){$('ymenu').hidden=true;$('ybtn').setAttribute('aria-expanded','false')}};
 addEventListener('keydown',e=>{if(e.key=='Escape')yclose()});
+
+document.addEventListener('click',e=>{if(e.target.closest('[data-signin]'))document.querySelector('#acct [data-prov]')?.click()});
+addEventListener('dbduser',()=>{if(!$('v-my-builds').hidden)fdraw()});
 }

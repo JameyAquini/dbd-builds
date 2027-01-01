@@ -183,10 +183,12 @@ const SB_PROVIDERS = ['discord'];
     draw();
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+    setTimeout(() => { if (!window.dbdKnown) { window.dbdKnown = true; tell() } }, 5000); // if sign-in can't load, say so rather than wait
     s.onload = async () => {
       sb = supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } }); window.dbdReady = true; dispatchEvent(new Event('dbdready'));
       sb.auth.onAuthStateChange((ev, session) => {
         const u = session?.user, id = u?.id || null;
+        if (!window.dbdKnown) { window.dbdKnown = true; if (!id) tell() } // the first answer says whether you are signed in
         if (id && id !== uid) {
           uid = id;
           const m = u.user_metadata || {};
