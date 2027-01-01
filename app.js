@@ -674,7 +674,7 @@ $('fr').addEventListener('keydown',e=>{const s=e.target.closest?.('[data-fsel]')
 addEventListener('dbduser',()=>{if(!$('v-my-builds').hidden&&mtab=='friends')fdraw(true)});
 // Notifications (bell next to your account): friend requests, accepted requests, new codes, a friend's new public build,
 // likes / comments / replies on your builds, and the weekly shrine. Each kind can be muted, or all of them.
-const NT_KINDS=[['req','Friend requests'],['inv','Bingo invites'],['acc','Accepted requests'],['fb','Friends’ new builds'],['like','Likes on your builds'],['com','Comments on your builds'],['rep','Replies to you'],['code','New codes'],['shrine','Shrine reset']];
+const NT_KINDS=[['req','Friend requests'],['inv','Bingo invites'],['acc','Accepted requests'],['fb','New builds from friends'],['like','Likes on your builds'],['com','Comments on your builds'],['rep','Replies to you'],['code','New codes'],['shrine','Shrine reset']];
 let nt_seen={c:null,f:null,t:null,s:null},nt_open=false,nt_T=0,nt_poll=0,nt_act={likes:[],coms:[],reps:[],fbs:[],invs:[]},nt_set=false,nt_mute={};
 try{nt_seen={...nt_seen,...JSON.parse(localStorage.getItem('seen')||'{}')}}catch{}
 try{nt_mute=JSON.parse(localStorage.getItem('notimute')||'{}')||{}}catch{}
