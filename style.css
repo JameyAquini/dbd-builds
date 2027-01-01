@@ -723,4 +723,20 @@ body>header.site,body>footer{flex:none}
 .ninvr{display:flex;align-items:center;gap:10px}.ninvr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ninvr .fav{width:30px;height:30px;font-size:14px}.ninvr .sm{min-height:34px;padding:0 14px}
 .ninvok{color:#4fd18b;font-weight:700;font-size:14px}
-#bn .ncrew em:has(u){display:none}
+#bn 
+/* a finished line lights B I N G O one letter at a time */
+.nhead.all b{color:var(--pc);animation:nlit .45s calc(var(--n)*90ms) ease-out both}
+@keyframes nlit{0%{color:#ffffff30;transform:scale(1)}50%{transform:scale(1.18)}100%{color:var(--pc);transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.nhead.all b{animation:none}}
+.nsq.hit{box-shadow:inset 0 0 0 2px var(--pc)}
+/* Play with friends panel */
+.nopt{display:grid;gap:8px;padding:14px;border-radius:10px;background:#0a0b0e99;border:1px solid var(--line)}
+.nopt .nlab,.ninv .nlab{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.nopt .nrule{margin:-4px 0 2px}
+.njoin{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+.njoin input{min-width:0;height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#0a0b0e;color:#fff;font:700 18px var(--show);letter-spacing:.14em;text-transform:uppercase}
+.njoin input::placeholder{letter-spacing:.04em;text-transform:none;font-weight:600;color:#ffffff40}
+.njoin .neye{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:#ffffff0a;color:var(--dim)}
+.njoin .neye:hover{color:#fff}.njoin .neye .ic{width:20px;height:20px}
+.njoin .go{min-height:44px;padding:0 18px}
+.nnot{justify-self:center;padding:6px 10px;border:0;background:none;color:var(--dim);font-size:14px;text-decoration:underline;text-underline-offset:3px}.nnot:hover{color:#fff}
