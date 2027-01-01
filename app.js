@@ -360,7 +360,7 @@ const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'ABCDEFGHJKLM
 // People the host removed can't come straight back with the same code
 const kicked=()=>{try{const l=JSON.parse(localStorage.getItem('bingokicked')||'[]');return Array.isArray(l)?l:[]}catch{return[]}};let kick='',peek=0,slow=false,why='',room=null,ask='',joinCode='',link='off',here=[],myName='';
 try{myName=tidy(localStorage.getItem('bingoname')||'')}catch{}
-addEventListener('dbduser',()=>{const o=room?.s?.p[room.me];if(!o)return;const a=myPic();if((o.a||'')==a){ndraw();return}const n={...o,v:o.v+1};if(a)n.a=a;else delete n.a;room.s.p[room.me]=n;rkeep();net.push();ndraw()});
+addEventListener('dbduser',()=>{const o=room?.s?.p[room.me];if(!o){if(!$('v-bingo').hidden)ndraw();return}const a=myPic();if((o.a||'')==a){ndraw();return}const n={...o,v:o.v+1};if(a)n.a=a;else delete n.a;room.s.p[room.me]=n;rkeep();net.push();ndraw()});
 // What arrives is checked before it is used
 const okCard=d=>d&&d.r in btask&&Array.isArray(d.c)&&d.c.length==25&&Number.isInteger(d.g)&&d.g>0&&isId(d.by,8)&&d.c.every(x=>btask[d.r].some(t=>t[0]==x))?{r:d.r,c:d.c.map(String),g:d.g,by:d.by}:null;
 const okPic=u=>typeof u=='string'&&u.length<200&&/^https:\/\/cdn\.discordapp\.com\/(embed\/)?avatars\/[\w\/.-]+(\?size=\d+)?$/.test(u);
