@@ -8,7 +8,7 @@ const SB_KEY = 'sb_publishable_TkM7pWuEaOvgROVZfNvUvw_nJUN4Olb';
 const SB_PROVIDERS = ['discord'];
 
 (() => {
-  const KEYS = ['mybuilds', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'friends', 'seen', 'notimute'];
+  const KEYS = ['mybuilds', 'mydel', 'adept', 'alphabet', 'bingo', 'bingoname', 'bodyguard', 'hardcore', 'streaks', 'friends', 'seen', 'notimute'];
   const set0 = Storage.prototype.setItem, del0 = Storage.prototype.removeItem;
   const raw = k => localStorage.getItem(k);
   const stamp = () => +raw('syncstamp') || 0;
@@ -61,17 +61,30 @@ const SB_PROVIDERS = ['discord'];
   Storage.prototype.removeItem = function (k) { del0.call(this, k); if (this === localStorage) touched(k) };
   addEventListener('visibilitychange', () => { if (document.visibilityState == 'hidden' && timer) push() });
 
-  // Newer copy wins. If the account's copy is newer, load it and reload the page so everything shows it.
-  const sync = async cloud => {
-    ready = true;
-    const local = pack();
-    if (cloud && cloud.t > stamp() && JSON.stringify(cloud.d) != JSON.stringify(local)) {
-      KEYS.forEach(k => k in cloud.d ? set0.call(localStorage, k, cloud.d[k]) : del0.call(localStorage, k));
-      set0.call(localStorage, 'syncstamp', cloud.t);
-      location.reload(); return true;
-    }
-    if (!cloud || JSON.stringify(cloud.d) != JSON.stringify(local)) await push();
-  };
+    // Two copies (this device and your account) are merged, never wiped: for settings the newer copy wins, your builds
+    // from both are kept (minus ones you deleted), and anything one copy doesn't have is taken from the other
+    const J = v => { try { return JSON.parse(v) } catch { return null } };
+    const merge = (win, lose) => {
+      const o = { ...lose, ...win };
+      const del = new Set([...(J(win.mydel) || []), ...(J(lose.mydel) || [])]);
+      const seen = new Set(), out = [];
+      for (const x of [...(J(win.mybuilds) || []), ...(J(lose.mybuilds) || [])]) { const k = x?.[7] || JSON.stringify(x); if (seen.has(k) || del.has(k)) continue; seen.add(k); out.push(x) }
+      if (win.mybuilds != null || lose.mybuilds != null) o.mybuilds = JSON.stringify(out);
+      if (del.size) o.mydel = JSON.stringify([...del].slice(-300));
+      return o;
+    };
+    const putAll = d => KEYS.forEach(k => k in d ? set0.call(localStorage, k, d[k]) : del0.call(localStorage, k));
+    const canon = o => JSON.stringify(Object.keys(o || {}).sort().map(k => [k, o[k]]));
+    const same = (x, y) => canon(x) == canon(y); // the same settings, whatever order they are in
+    const sync = async cloud => {
+      ready = true;
+      const local = pack(), newer = cloud && cloud.t > stamp();
+      const m = !cloud ? local : newer ? merge(cloud.d, local) : merge(local, cloud.d);
+      // this device changed: store it and reload at once (the account is saved straight after the reload)
+      if (!same(m, local)) { putAll(m); set0.call(localStorage, 'syncstamp', newer && same(m, cloud.d) ? cloud.t : Date.now()); location.reload(); return true }
+      if (!cloud || !same(m, cloud.d)) await push();
+      window.dbdSynced = true; dispatchEvent(new Event('dbdsynced'));
+    };
   const tell = () => { window.dbdUser = who ? { name: who.name, pic: who.pic || '', code: myCode } : null; dispatchEvent(new Event('dbduser')) };
   const signedIn = async user => { who = user; tell(); draw(); try { if (!(await sync(await be.load()))) be.after?.() } catch (err) { note = 'Couldn’t reach your account just now. Your changes are kept on this device.'; draw(); console.warn(err) } };
 

@@ -27,9 +27,14 @@ const svg=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 // Saved builds stay in this browser. A build is [name, perks, styles, item and add-ons, tip, killer, survivor, id]; the last two only on builds you made or generated
 const bkey=b=>b[7]||(b[5]||'s')+'|'+b[0],okb=b=>Array.isArray(b)&&typeof b[0]=='string'&&Array.isArray(b[1])&&b[1].length>0&&b[1].length<5&&b[1].every(p=>info[p])&&Array.isArray(b[2])&&Array.isArray(b[3])&&b[3].every(x=>gi(x))&&(!b[5]||killers[b[5]])&&(!b[6]||b[6]in sface);
 let mine=[];try{mine=JSON.parse(localStorage.getItem('mybuilds')||'[]').map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(okb)}catch{}
+window.mprev=new Set(mine.map(bkey));
+// builds carried over from the old address wait in this tab until your account has been merged in, then join Your builds
+if(location.hash.startsWith('#import=')){try{sessionStorage.setItem('pendimport',decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(8))))))}catch(e){console.warn(e)}history.replaceState(null,'','#my-builds')}
+const pendGo=()=>{const v=sessionStorage.getItem('pendimport');if(!v)return;sessionStorage.removeItem('pendimport');let L=[];try{L=JSON.parse(v)}catch{}const n=mimport(L);if(n)toast(`Brought over ${n} build${n==1?'':'s'} from the old address`)};
+addEventListener('dbdsynced',()=>setTimeout(pendGo));addEventListener('dbduser',()=>{if(window.dbdKnown&&!window.dbdUser)setTimeout(pendGo)});
 const mycount=()=>{$('mylink').innerHTML=`${svg('<path d="M12 5v14M5 12h14"/>')}Make a build`};mycount();
 $('mylink').addEventListener('click',e=>{e.preventDefault();mtab='mine';const go=()=>{if(window.dbdUser)document.querySelector(`#v-my-builds [data-make="${side}"]`)?.click()};if(location.hash=='#my-builds'){fdraw(true);setTimeout(go,60)}else{location.hash='#my-builds';setTimeout(go,120)}});
-const keepAll=()=>{mycount();try{localStorage.setItem('mybuilds',JSON.stringify(mine));return true}catch{toast('This browser would not save it');return false}};
+const keepAll=()=>{mycount();try{try{const was=[...(window.mprev||[])],now=new Set(mine.map(bkey));window.mprev=now;let del=(JSON.parse(localStorage.getItem('mydel')||'[]')||[]).filter(k=>!now.has(k));was.forEach(k=>{if(!now.has(k)&&!del.includes(k))del.push(k)});if(del.length||localStorage.getItem('mydel'))localStorage.setItem('mydel',JSON.stringify(del.slice(-300)))}catch{}localStorage.setItem('mybuilds',JSON.stringify(mine));return true}catch{toast('This browser would not save it');return false}};
 const kept=k=>mine.some(b=>bkey(b)==k),heart=b=>{const k=bkey(b),y=kept(k);return `<button data-save="${esc(k)}" aria-pressed="${y}" aria-label="Save ${esc(b[0])}" title="${y?'Remove from My builds':'Save to My builds'}">${I.heart}</button>`};
 const gone={},byKey=k=>mine.find(b=>bkey(b)==k)||gone[k]||fbuilds.find(b=>bkey(b)==k)||cmbuilds.find(b=>bkey(b)==k)||builds.find(b=>bkey(b)==k)||kall.find(b=>bkey(b)==k);
 const keep=(b,k=bkey(b))=>{if(kept(k)){gone[k]=mine.find(x=>bkey(x)==k);mine=mine.filter(x=>bkey(x)!=k);if(keepAll())toast('Removed from My builds')}else{mine=[b,...mine];if(keepAll())toast('Saved to My builds')}
@@ -784,7 +789,10 @@ const cmload=async reset=>{if(!window.dbdCom||!window.dbdReady){$('cmgrid').inne
  cmbusy=false;cmdraw()};
 // Which of my builds are public, and switching them
 const cmCan=b=>{const k=bkey(b);return/^[mg]\|/.test(k)&&!fbuilds.some(x=>bkey(x)==k)&&!cmitems.some(c=>bkey(c.b)==k&&c.uid!=cmMe())};
-const cmMine=async()=>{if(!window.dbdUser||!window.dbdCom){cmpub=new Map();return}try{cmpub=new Map((await dbdCom.mineKeys()).map(r=>[r.key,+r.id]))}catch(e){console.warn(e)}};
+const mimport=L=>{let del=[];try{del=JSON.parse(localStorage.getItem('mydel')||'[]')||[]}catch{}const add=(L||[]).map(b=>Array.isArray(b?.[1])?[b[0],b[1].map(now),...b.slice(2)]:b).filter(b=>okb(b)&&!mine.some(x=>bkey(x)==bkey(b))&&!del.includes(bkey(b)));if(add.length){mine=[...mine,...add];keepAll();if(!$('v-my-builds').hidden&&mtab=='mine'&&!ed)mdraw()}return add.length};
+const cmMine=async()=>{if(!window.dbdUser||!window.dbdCom){cmpub=new Map();return}try{cmpub=new Map((await dbdCom.mineKeys()).map(r=>[r.key,+r.id]))}catch(e){console.warn(e)}
+ // your public builds always show in Your builds, even on a device that never had them
+ if(!window.dbdSynced)return;try{const me=cmMe();if(me&&cmpub.size&&[...cmpub.keys()].some(k=>!mine.some(x=>bkey(x)==k))){const n=mimport((await dbdCom.byUser(me)).map(cmclean).filter(Boolean).map(c=>c.b));if(n)toast(`Brought back ${n} of your public build${n==1?'':'s'}`)}}catch(e){console.warn(e)}};
 const cmSet=async(b,on)=>{const k=bkey(b);if(!window.dbdUser||!window.dbdCom){toast('Sign in with Discord to make builds public');return false}
  try{if(on){if(cmpub.has(k))await dbdCom.update(cmpub.get(k),b);else cmpub.set(k,await dbdCom.share(b))}else if(cmpub.has(k)){await dbdCom.remove(cmpub.get(k));cmpub.delete(k)}window.dbdProfile?.();return true}catch(e){console.warn(e);toast(cmErr(e));return false}};
 $('mlist').addEventListener('click',async e=>{const b=e.target.closest('[data-vis]');if(!b||b.disabled)return;e.stopPropagation();const x=mine.find(m=>bkey(m)==b.dataset.vis);if(!x)return;const on=!cmpub.has(b.dataset.vis);
@@ -883,4 +891,6 @@ addEventListener('keydown',e=>{if(e.key=='Escape')yclose()});
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-signin]'))document.querySelector('#acct [data-prov]')?.click()});
 addEventListener('dbduser',()=>{if(!$('v-my-builds').hidden)fdraw()});
+
+addEventListener('dbdsynced',()=>cmMine());
 }
