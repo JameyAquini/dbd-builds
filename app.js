@@ -858,5 +858,5 @@ addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)e.preventDefault()},{passiv
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','_','0'].includes(e.key))e.preventDefault()});
 ['gesturestart','gesturechange'].forEach(t=>addEventListener(t,e=>e.preventDefault(),{passive:false}));
 
-document.addEventListener('click',e=>{if(e.target.closest('[data-mylist]')){mtab='mine';if(location.hash=='#my-builds')show()}},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-mylist]')){mtab='mine';ed=null;mside='';if(location.hash=='#my-builds')show()}},true);
 }

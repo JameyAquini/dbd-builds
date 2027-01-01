@@ -820,3 +820,4 @@ body>header.site,body>footer{flex:none}
 .yourlink{min-height:46px;height:46px;padding:0 18px;font-size:16px;text-decoration:none;flex:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:640px){.tools .yourlink{order:-1;flex:1;margin-left:0}.tools .mylink{flex:1;width:auto}}
 @media(max-width:640px){.tools .yourlink,.tools .mylink{order:-1;flex:1 1 calc(50% - 7px);width:auto;min-width:0;padding:0 10px;margin:0}}
+#v-my-builds:has(#maker:not([hidden])) #mtab{display:none}
