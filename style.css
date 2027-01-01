@@ -859,3 +859,8 @@ body>header.site,body>footer{flex:none}
 @media(max-width:900px){#maker .who{min-height:240px}}
 @media(min-width:901px){#maker .lo>.slot,#maker .lo>.slot .hold,#maker .who{min-height:0;height:100%}#maker .lo>.slot{position:relative}#maker .lo>.slot .hold{position:absolute;inset:0}}
 @media(max-width:640px){#maker .row.g .hold{min-height:0;padding:12px 14px}#maker .row.g{gap:8px}}
+/* switches: no ring after a click, only when moving with the keyboard */
+#maker .epub input,#maker .epub input:focus{border:0;outline:none;box-shadow:none}
+#maker .epub input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vsw:focus,.vsw:focus-within{outline:none;box-shadow:none}
+.vsw:focus-visible{outline:2px solid #fff;outline-offset:2px}
