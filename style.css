@@ -788,3 +788,27 @@ body>header.site,body>footer{flex:none}
 #bn .nbox .ncol div{grid-template-columns:repeat(6,36px);gap:8px;justify-content:space-between}
 #bn .nbox .ncol svg{width:18px;height:18px}
 #bn .nbox .ncol button[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px #fff}
+
+/* notification rows */
+.nrow{position:relative;display:flex;gap:12px;align-items:flex-start;margin:0 -8px;padding:11px 8px;border-radius:10px;color:inherit;text-decoration:none;transition:background .15s}
+.nrow+.nrow::before{content:"";position:absolute;left:8px;right:8px;top:0;border-top:1px solid var(--line)}
+.nrow.nlink:hover,.nrow.nlink:focus-visible{background:#ffffff08}
+.nrow.nlink:hover::before,.nrow.nlink:hover+.nrow::before{opacity:0}
+.nav{position:relative;flex:none;width:38px;height:38px}
+.nav .fav{width:38px;height:38px;font-size:16px}
+.nav .fav img{width:100%;height:100%;object-fit:cover}
+.nav .nplain{display:grid;place-items:center;background:color-mix(in oklab,var(--bc) 18%,transparent);color:var(--bc)}
+.nav .nplain .ic,.nav .nplain svg{width:19px;height:19px}
+.nbadge{position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:var(--bc);color:#0b0c0f;box-shadow:0 0 0 2.5px var(--card)}
+.nbadge .ic,.nbadge svg{width:11px;height:11px;stroke-width:2.6}
+.nbody{flex:1;min-width:0;display:grid;gap:3px}
+.ntop{display:flex;gap:10px;align-items:baseline;margin:0!important;font-size:14px;line-height:1.35;color:var(--soft)}
+.ntop span{flex:1;min-width:0}.ntop b{color:var(--ink)}
+.ntop time{flex:none;font-size:12px;color:var(--dim)}
+.nq{margin:0!important;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nq code{font:700 14px ui-monospace,Consolas,monospace;letter-spacing:.06em;color:var(--hot)}
+.nacts{display:flex;gap:6px;margin-top:6px}
+.nacts button{min-height:30px;padding:0 12px;font-size:13px;border-radius:7px;margin:0}
+.nav .fav{display:grid;place-items:center;padding:0;line-height:1}
+.nav .fav b{margin:0;font-size:16px;line-height:1}
+.nrow{align-items:center}.nrow:has(.nq,.nacts){align-items:flex-start}
