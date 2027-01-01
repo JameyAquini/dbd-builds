@@ -930,3 +930,9 @@ body>header.site,body>footer{flex:none}
 /* pre-built builds: the site's hook instead of a person's picture */
 .cby.csite{cursor:default}
 .cby.csite img{background:#1f1012;object-fit:contain;padding:3px;box-sizing:border-box}
+/* cards in a row line up: every description takes at least two lines */
+.grid>article .meta{min-height:3em;min-height:2lh}
+.meta.notip{font-style:italic;opacity:.8}
+/* pre-built: an empty spot where the maker would be */
+.cby.csite{flex:1;min-height:26px}
+.bphead>.cby.csite{display:none!important}
