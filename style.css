@@ -883,3 +883,47 @@ body>header.site,body>footer{flex:none}
 
 .none .msignbtn{margin-top:16px;display:inline-flex;min-height:44px;padding:0 20px}
 #msign .none,#fr .none{padding:60px 20px}
+/* friends view */
+#fr .fwrap{grid-template-columns:300px minmax(0,1fr);gap:24px}
+#fr .fside{gap:0;padding:0;overflow:hidden;max-height:calc(100vh - 110px);display:flex;flex-direction:column}
+#fr .fside>*{padding:16px 18px}
+#fr .fside>*+*{border-top:1px solid var(--line)}
+#fr .fgrp{padding-top:16px;border-top:0;gap:6px}
+#fr .fgrp:has(.flist){flex:1;min-height:0;display:flex;flex-direction:column}
+.flab{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.flab .fct{margin-left:4px;color:#ffffff55;font-weight:600}
+.ffadd{display:grid;gap:6px}
+.frow{display:flex;gap:6px}
+.ffadd input,.ffq{min-width:0;flex:1;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:#fff;font:inherit;font-size:15px}
+.ffadd input{font-weight:700;letter-spacing:.12em;text-transform:uppercase}.ffadd input::placeholder{letter-spacing:0;text-transform:none;font-weight:500}
+.ffadd .go{min-height:40px;padding:0 16px}
+.ffq{flex:none;width:100%;margin-bottom:4px}
+#fr .flist{display:grid;gap:2px;padding:0;border:0;overflow-y:auto;min-height:0;margin:0 -8px;padding:0 8px;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+#fr .fitem{display:flex;width:100%;padding:7px 8px;border-radius:10px;background:none}
+#fr .fitem:hover{background:#ffffff08}
+#fr .fitem[aria-pressed=true]{background:#ffffff10;box-shadow:inset 3px 0 0 var(--acc)}
+#fr .fitem[hidden]{display:none}
+#fr .fitem .fav{width:36px;height:36px;font-size:16px}
+#fr .fnm b{font-size:15px}#fr .fnm small{font-size:13px;color:var(--dim)}
+.fall .fav,.fallic{display:grid;place-items:center;background:#ffffff14!important;color:var(--soft)}
+.fall .fav .ic{width:18px;height:18px}.fallic .ic{width:28px;height:28px}
+.freq2{display:flex;align-items:center;gap:10px;padding:4px 0}
+.freq2 .fav{width:36px;height:36px;font-size:16px}.freq2 .fnm{flex:1}
+.fic{width:34px;height:34px;display:grid;place-items:center;flex:none;padding:0;border:1px solid var(--line);border-radius:8px;background:#ffffff0a;color:var(--soft);cursor:pointer}
+.fic:hover{background:#ffffff18;color:#fff}.fic .ic{width:17px;height:17px}
+.fic.ok{background:#2fbf71;border-color:#2fbf71;color:#fff}.fic.ok:hover{background:#27a862}
+.fhd2{display:flex;align-items:center;gap:16px;margin:0 0 18px}
+.fhd2 .fav.big{width:64px;height:64px;font-size:28px}
+.fhdt{flex:1;min-width:0}.fhdt h2{margin:0;line-height:1.05}.fhdt small{color:var(--dim);font-size:14px}
+.fhda{display:flex;align-items:center;gap:8px}
+.fhda a.sm{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;text-decoration:none}
+.fhda .fic{width:40px;height:40px}
+.fmore{position:relative}
+.fmenu2{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:230px;display:grid;gap:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 40px #000c;animation:drop .15s}
+.fmenu2 p{margin:4px 6px;font-size:14px;color:var(--soft)}
+.fmi{padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.fmi:hover{background:#ffffff0a}
+.fdangert{color:#ff7a72}
+.fmenu2 .frow .sm{flex:1;margin:0;min-height:36px}
+.fdanger{background:#d8362f!important;color:#fff!important}
+@media(max-width:900px){#fr .fwrap{grid-template-columns:1fr}#fr .fside{max-height:none}#fr .flist{max-height:300px}}
