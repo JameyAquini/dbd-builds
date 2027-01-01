@@ -812,3 +812,5 @@ body>header.site,body>footer{flex:none}
 .nav .fav{display:grid;place-items:center;padding:0;line-height:1}
 .nav .fav b{margin:0;font-size:16px;line-height:1}
 .nrow{align-items:center}.nrow:has(.nq,.nacts){align-items:flex-start}
+.nq:has(code){display:flex;align-items:center;gap:10px;overflow:visible}
+.ncp{padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:#ffffff0a;color:var(--soft);font:600 12px inherit;cursor:pointer}.ncp:hover{color:#fff;background:#ffffff14}
