@@ -927,3 +927,6 @@ body>header.site,body>footer{flex:none}
 .fmenu2 .frow .sm{flex:1;margin:0;min-height:36px}
 .fdanger{background:#d8362f!important;color:#fff!important}
 @media(max-width:900px){#fr .fwrap{grid-template-columns:1fr}#fr .fside{max-height:none}#fr .flist{max-height:300px}}
+/* pre-built builds: the site's hook instead of a person's picture */
+.cby.csite{cursor:default}
+.cby.csite img{background:#1f1012;object-fit:contain;padding:3px;box-sizing:border-box}

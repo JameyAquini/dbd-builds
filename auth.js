@@ -133,13 +133,15 @@ const SB_PROVIDERS = ['discord'];
     const row = b => ({ build: b, role: b[5] ? 'k' : 's', name: String(b[0]).slice(0, 40), key: String(b[7] || b[0]).slice(0, 300), search: [b[0], b[5], b[6], ...b[1]].filter(Boolean).join(' ').toLowerCase().slice(0, 500) });
     window.dbdCom = {
       list: async ({ role = '', sort = 'top', q = '', from = 0, size = 30 } = {}) => {
-        let r = sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at');
+        let r = sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at').not('user_id', 'is', null); // pre-built builds show as the site's own
         if (role) r = r.eq('role', role);
         if (q) r = r.ilike('search', '%' + q.replace(/[%_]/g, '') + '%');
         r = sort == 'new' ? r.order('created_at', { ascending: false }) : r.order('score', { ascending: false }).order('created_at', { ascending: false });
         const { data, error } = await r.range(from, from + size - 1); if (error) throw error; return data || [];
       },
       get: async id => { const { data, error } = await sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at').eq('id', id).maybeSingle(); if (error) throw error; return data },
+      // the pre-built builds' ids, likes and comments (they have no owner)
+      site: async () => { const out = []; for (let f = 0; f < 5000; f += 1000) { const { data, error } = await sb.from('community_builds').select('id,key,score,comments').is('user_id', null).range(f, f + 999); if (error) throw error; out.push(...(data || [])); if (!data || data.length < 1000) break } return out },
       me: () => uid,
       share: async b => { clean(b[0], b[4]); const { data, error } = await sb.from('community_builds').insert(row(b)).select('id').single(); if (error) throw error; return data.id },
       update: async (id, b) => { clean(b[0], b[4]); const { error } = await sb.from('community_builds').update(row(b)).eq('id', id); if (error) throw error },
