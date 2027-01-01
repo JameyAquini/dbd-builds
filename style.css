@@ -762,3 +762,9 @@ body>header.site,body>footer{flex:none}
 #bn .nbox .nsec .ncol{margin:0}
 #bn .nsec .ncol>span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
 #bn .nsec .nname>span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+
+/* lots of friends: search box and a list that scrolls after about five */
+#bn .nbox .nlab small{margin-left:4px;font-weight:600;color:#ffffff55}
+.nfq{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#0a0b0e;color:#fff;font:inherit;font-size:15px}
+.nfr.big{max-height:232px;overflow-y:auto;padding-right:6px;margin-right:-6px;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+.ninvr[hidden]{display:none}
