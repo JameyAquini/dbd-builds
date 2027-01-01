@@ -882,4 +882,4 @@ body>header.site,body>footer{flex:none}
 .ntier.t-easy{background:#4fd18b22;color:#4fd18b}.ntier.t-medium{background:#ffc53d22;color:#ffc53d}.ntier.t-hard{background:#ff5a5222;color:#ff7a72}
 
 .none .msignbtn{margin-top:16px;display:inline-flex;min-height:44px;padding:0 20px}
-#msign .none{padding:40px 20px}
+#msign .none,#fr .none{padding:60px 20px}
