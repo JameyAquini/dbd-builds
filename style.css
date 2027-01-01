@@ -821,3 +821,48 @@ body>header.site,body>footer{flex:none}
 @media(max-width:640px){.tools .yourlink{order:-1;flex:1;margin-left:0}.tools .mylink{flex:1;width:auto}}
 @media(max-width:640px){.tools .yourlink,.tools .mylink{order:-1;flex:1 1 calc(50% - 7px);width:auto;min-width:0;padding:0 10px;margin:0}}
 #v-my-builds:has(#maker:not([hidden])) #mtab{display:none}
+
+/* Your builds dropdown on the Builds page */
+.ydd{position:relative;margin-left:auto;flex:none}
+.tools .ydd+.mylink{margin-left:0}
+.ydd .yourlink{margin:0;gap:8px}.ydd .yourlink .ic{width:16px;height:16px;transition:rotate .15s}
+.ydd .yourlink[aria-expanded=true] .ic{rotate:180deg}
+.ymenu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:250px;display:grid;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 40px #000c;animation:drop .15s}
+.ymenu a{display:grid;gap:2px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none}
+.ymenu a:hover,.ymenu a:focus-visible{background:#ffffff0a}
+.ymenu b{font-size:15px}.ymenu small{font-size:13px;color:var(--dim)}
+@media(max-width:640px){.tools .ydd{order:-1;flex:1 1 calc(50% - 7px);margin:0}.ydd .yourlink{width:100%}.ymenu{left:0;right:auto}}
+
+/* the build maker */
+#v-my-builds:has(#maker:not([hidden]))>.back,#v-my-builds:has(#maker:not([hidden])) .mtop{display:none}
+.ehead{margin-bottom:18px}
+.eback{padding:0;margin:0 0 18px;border:0;background:none;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ehead h1{margin:0}
+.ehead .lead{margin:6px 0 0}
+#maker .efields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:14px;align-items:end;margin:0 0 16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#maker .efields label{display:grid;gap:7px;font-size:14px;font-weight:700}
+#maker .efields label small{font-weight:500;color:var(--dim)}
+#maker .efields input:not([type=checkbox]){height:46px;background:var(--bg)}
+#maker .epub{grid-column:auto;display:flex!important;align-items:center;gap:12px;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#maker .epub span{display:grid;gap:1px;color:var(--dim)}
+#maker .epub b{margin:0;font-size:14px}#maker .epub span small{font-size:12px;font-weight:500}
+#maker .epub input{appearance:none;-webkit-appearance:none;position:relative;width:40px;height:23px;margin:0;border-radius:99px;background:#ffffff24;cursor:pointer;transition:background .15s}
+#maker .epub input::before{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:translate .15s}
+#maker .epub input:checked{background:#2fbf71}#maker .epub input:checked::before{translate:17px 0}
+#maker .epub input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#maker .lo{grid-template-columns:minmax(260px,300px) minmax(0,1fr)}
+#maker .lo>.slot .hold{height:100%}
+#maker .s-p .hold{padding:20px 12px 16px}
+#maker .efoot{position:sticky;bottom:0;z-index:3;justify-content:flex-end;margin-top:16px;padding:14px 0;border-top:1px solid var(--line);background:var(--bg)}
+#maker .efoot button{flex:none;min-width:120px}
+#maker .efoot .go{min-width:170px}
+#maker .efoot p{flex:1 1 auto;flex-basis:auto;color:#ff8a80}
+@media(max-width:900px){#maker .efields{grid-template-columns:minmax(0,1fr)}#maker .lo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#maker .efoot button{flex:1;min-width:0}#maker .efoot p{flex-basis:100%}}
+#maker .ehead{padding-top:10px}
+#maker .lo>div:not(.slot){grid-template-rows:auto auto;align-content:start}
+#maker .lo>.slot{align-self:stretch}
+#maker .s-p .hold{min-height:0}
+@media(max-width:900px){#maker .who{min-height:240px}}
+@media(min-width:901px){#maker .lo>.slot,#maker .lo>.slot .hold,#maker .who{min-height:0;height:100%}#maker .lo>.slot{position:relative}#maker .lo>.slot .hold{position:absolute;inset:0}}
+@media(max-width:640px){#maker .row.g .hold{min-height:0;padding:12px 14px}#maker .row.g{gap:8px}}
