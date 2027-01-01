@@ -154,7 +154,14 @@ const SB_PROVIDERS = ['discord'];
       comments: async id => { const q = c => sb.from('build_comments').select(c).eq('build_id', id).order('created_at', { ascending: false }).limit(200); let { data, error } = await q('id,user_id,author,avatar,body,created_at,reply_to,reply_id'); if (error) ({ data, error } = await q('id,user_id,author,avatar,body,created_at')); if (error) throw error; return data || [] },
       comment: async (id, body, re) => { clean(body); const row = { build_id: id, body }; if (re) { row.reply_to = re.uid; row.reply_id = re.id } const { error } = await sb.from('build_comments').insert(row); if (error) throw error },
       byUser: async u => { const { data, error } = await sb.from('community_builds').select('id,user_id,author,avatar,build,role,name,score,comments,created_at').eq('user_id', u).order('score', { ascending: false }).order('created_at', { ascending: false }).limit(60); if (error) throw error; return data || [] },
-      profile: async u => { if (!uid) return null; const { data } = await sb.from('profiles').select('user_id,name,avatar,code').eq('user_id', u).maybeSingle(); return data || null },
+      profile: async u => { if (!uid) return null; let r = await sb.from('profiles').select('user_id,name,avatar,code,bio,fav_s,fav_k').eq('user_id', u).maybeSingle(); if (r.error) r = await sb.from('profiles').select('user_id,name,avatar,code').eq('user_id', u).maybeSingle(); return r.data || null },
+      // your bio and favourites (bad words are blocked by the database)
+      saveProfile: async o => { if (!uid) throw new Error('signed out'); const { error } = await sb.from('profiles').update({ bio: o.bio || null, fav_s: o.fav_s || null, fav_k: o.fav_k || null }).eq('user_id', uid); if (error) throw error },
+      // builds you have liked: their ids, and the builds themselves
+      likedIds: async () => { if (!uid) return []; const { data, error } = await sb.from('build_votes').select('build_id').eq('user_id', uid).eq('value', 1).limit(2000); if (error) throw error; return (data || []).map(r => +r.build_id) },
+      liked: async () => { if (!uid) return []; const { data, error } = await sb.from('build_votes').select('build_id,community_builds(id,user_id,author,avatar,build,role,name,score,comments,created_at)').eq('user_id', uid).eq('value', 1).limit(300); if (error) throw error; return (data || []).map(r => r.community_builds).filter(Boolean) },
+      // flag a build or a comment: reason is rude, spam or other
+      report: async o => { if (!uid) throw new Error('signed out'); const { error } = await sb.from('reports').insert({ build_id: o.build || null, comment_id: o.comment || null, reason: o.reason }); if (error) throw error },
       // what's happened since `ts`: likes/comments on your builds, replies to you, new builds from friends
       activity: async (ts, mine, friends) => {
         if (!uid) return {}; const out = { likes: [], coms: [], reps: [], fbs: [] }, safe = async p => { try { const { data, error } = await p; return error ? [] : data || [] } catch { return [] } };
