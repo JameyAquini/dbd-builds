@@ -740,3 +740,25 @@ body>header.site,body>footer{flex:none}
 .njoin .neye:hover{color:#fff}.njoin .neye .ic{width:20px;height:20px}
 .njoin .go{min-height:44px;padding:0 18px}
 .nnot{justify-self:center;padding:6px 10px;border:0;background:none;color:var(--dim);font-size:14px;text-decoration:underline;text-underline-offset:3px}.nnot:hover{color:#fff}
+
+/* one clean style for both bingo panels: flat sections split by a thin line */
+#bn .nbox .nsec{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+#bn .nbox h2+.nsec{border-top:0;padding-top:0}
+#bn .nbox .nlab{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+#bn .nbox .nsub{margin:-4px 0 0;font-size:14px;color:var(--dim)}
+#bn .nbox .nsec .nname{margin:0}
+.nfr{display:grid;gap:8px}
+.nfr .nrule{margin:0}
+.njoin,.ncode2{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+.njoin input{height:44px}
+.njoin .sm{min-height:44px;padding:0 18px;margin:0}
+.neye{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:#ffffff0a;color:var(--dim);cursor:pointer}
+.neye:hover{color:#fff;background:#ffffff14}.neye .ic,.neye svg{width:19px;height:19px}
+.npeek2{height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#0a0b0e;color:var(--dim);font-weight:600;text-align:left;cursor:pointer}
+.npeek2 b{color:#fff;font:700 18px var(--show);letter-spacing:.14em}
+.nrow2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.nsec .nrow2{padding-top:0;border-top:0}
+.nrow2 button{margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#bn .nbox .nsec .ncol{margin:0}
+#bn .nsec .ncol>span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+#bn .nsec .nname>span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
