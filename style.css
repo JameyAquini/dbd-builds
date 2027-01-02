@@ -1133,3 +1133,8 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
 #upd textarea#upbio{min-height:84px;height:84px}
 @media(max-width:640px){.upside{flex-wrap:wrap}}
 @media(max-width:640px){.upside{flex-wrap:nowrap;gap:8px}.upeditb+.uplinks{padding-left:0;border-left:0}.upside .uplinks{gap:6px}.upside .uplink{width:38px;height:38px}.upeditb{height:38px;padding:0 14px}}
+/* profile card: everything lines up along the top, so a long bio just grows downward */
+.uphd{align-items:flex-start}
+.uphd .upav,.uphd .upnm,.upside{align-self:flex-start}
+.upside{margin-top:4px}
+.uphd .upbio{line-height:1.45}
