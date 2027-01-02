@@ -1138,3 +1138,10 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
 .uphd .upav,.uphd .upnm,.upside{align-self:flex-start}
 .upside{margin-top:4px}
 .uphd .upbio{line-height:1.45}
+/* back to the corner icon buttons; links are small square buttons under the bio */
+.upside{flex-direction:row;gap:6px;margin:0;position:absolute;top:16px;right:16px}
+.uphd .upnm{padding-right:96px}
+.upnm .uplinks{display:flex;gap:6px;margin-top:2px}
+.upnm .uplink{width:36px;height:36px;border-radius:10px}
+.upnm .uplink .lkg{width:16px;height:16px}
+@media(max-width:640px){.upside{top:12px;right:12px}.uphd .upnm{padding-right:0}.uphd h1{padding-right:90px}.upnm .uplink{width:36px;height:36px}}
