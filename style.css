@@ -1033,3 +1033,17 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
 .ppick .ppq:focus{outline:2px solid var(--acc);outline-offset:-1px}
 .upfavs{align-items:start}
 .uphd .upbtn>*{white-space:nowrap}@media(max-width:640px){.uphd .upbtn>*{flex:1 1 auto}}
+/* favourites as small chips under the stats */
+.upmains{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--dim)}
+.upmains>span{margin-right:2px}
+.upchip{display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 3px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--soft);font-weight:600;text-decoration:none}
+.upchip:hover{border-color:#ffffff30;color:#fff}
+.upchip .upfi{width:28px;height:28px;border-radius:50%}
+.upchip .upfi .sp{width:31px!important}.upchip .upfi .sp.char{width:36px!important;margin-top:6px!important}
+@media(max-width:640px){
+ .uphd{display:grid;grid-template-columns:64px 1fr;gap:12px 14px;align-items:center}
+ .uphd .upnm{display:contents}
+ .uphd .upnm>:not(h1){grid-column:1/-1}
+ .upmains>span{display:none}
+}
+@media(max-width:640px){.uphd .upbtn>*{width:auto;flex:1 1 0}}
