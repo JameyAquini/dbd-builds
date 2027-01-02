@@ -1108,3 +1108,16 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
  .upedit .uplk{grid-template-columns:1fr}
  .upedit textarea#upbio{min-height:250px}
 }
+/* compact edit form with plain icons */
+.upedit{gap:14px;padding:20px 22px}
+.upedit h3{font-size:18px}
+.uplk{gap:8px}
+.uplki{gap:10px!important;height:40px;padding:0 12px!important;border-radius:8px;color:var(--dim)}
+.uplki .lkg{width:16px;height:16px}
+.uplki:focus-within{color:#fff}
+.uplki input{height:38px;font-size:14px}
+.upedit textarea#upbio{min-height:100px;font-size:14px}
+@media(min-width:761px){.upedit textarea#upbio{min-height:184px;height:184px}}
+.upfoot .go,.upfoot .sm{min-height:40px;padding:0 20px}
+.uplink:hover,.uplink[style*="1b2838"]:hover{background:#ffffff18;border-color:#ffffff40}
+.upedit .uplki input{flex:1;min-width:0;width:auto;height:38px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;color:#fff;font:500 14px Barlow,sans-serif}
