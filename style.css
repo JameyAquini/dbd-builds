@@ -1062,3 +1062,14 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
  #v-builds .tools select#cat,#v-builds .tools select#bsort{flex:1 1 0;min-width:0;max-width:none}
  #v-builds .tools .ydd{margin-left:0}
 }
+/* profile links */
+.uplinks{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.uplink{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 10px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:var(--soft);font:600 13px Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.uplink:hover{background:#ffffff14;color:#fff}
+.uplink svg,.uplki svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.uplk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uplki{display:flex!important;align-items:center;gap:10px!important;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--dim)}
+.uplki:focus-within{border-color:var(--acc);color:#fff}
+.uplki input{flex:1;min-width:0;height:42px;border:0;background:none;color:#fff;font:500 15px Barlow,sans-serif;outline:0}
+@media(max-width:640px){.uplk{grid-template-columns:1fr}}
+.uplkw{display:grid;gap:6px}.uplkh{font-size:14px;font-weight:700}.uplkh small{font-weight:500;color:var(--dim)}
