@@ -1062,14 +1062,42 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
  #v-builds .tools select#cat,#v-builds .tools select#bsort{flex:1 1 0;min-width:0;max-width:none}
  #v-builds .tools .ydd{margin-left:0}
 }
-/* profile links */
-.uplinks{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.uplink{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 10px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:var(--soft);font:600 13px Barlow,sans-serif;text-decoration:none;cursor:pointer}
-.uplink:hover{background:#ffffff14;color:#fff}
-.uplink svg,.uplki svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+/* profile links: round brand buttons on the right of the card */
+.uphd{align-items:center}
+.uphd .upnm{padding-right:0}
+.upside{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:none;margin-left:auto}
+.uplinks{display:flex;gap:8px}
+.uplink{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;color:#fff;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.uplink:hover{background:var(--b);border-color:var(--b);transform:translateY(-1px)}
+.uplink[style*="1b2838"]:hover{background:#2a475e;border-color:#66c0f4}
+.lkg{width:19px;height:19px;fill:currentColor}
+/* small edit pencil next to your name */
+.upnm h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+.upedb{align-self:center;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:8px;border:1px solid transparent;background:none;color:var(--dim);cursor:pointer}
+.upedb:hover{background:#ffffff10;color:#fff;border-color:var(--line)}
+.upedb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.upadd{justify-self:start;padding:0;border:0;background:none;color:var(--dim);font:600 14px Barlow,sans-serif;cursor:pointer}
+.upadd:hover{color:#fff;text-decoration:underline}
+/* Public builds heading with Manage link on the right */
+.uph2r{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:30px}
+.uph2r .uph2{margin:0 0 14px}
+.uph2a{font-weight:600;font-size:14px;color:var(--soft);text-decoration:none}.uph2a:hover{color:#fff;text-decoration:underline}
+/* edit profile form */
+.upedit{display:grid;gap:18px;margin:14px 0 0;padding:22px 24px;border-radius:14px;background:var(--card)}
+.upedit h3{margin:0;font:800 22px var(--show);text-transform:uppercase;letter-spacing:.02em}
+.upf1{display:grid;gap:8px}.upf1>span{display:flex;justify-content:space-between;font-size:14px;font-weight:700}.upf1>span small{font-weight:500;color:var(--dim)}
 .uplk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.uplki{display:flex!important;align-items:center;gap:10px!important;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--dim)}
-.uplki:focus-within{border-color:var(--acc);color:#fff}
-.uplki input{flex:1;min-width:0;height:42px;border:0;background:none;color:#fff;font:500 15px Barlow,sans-serif;outline:0}
-@media(max-width:640px){.uplk{grid-template-columns:1fr}}
-.uplkw{display:grid;gap:6px}.uplkh{font-size:14px;font-weight:700}.uplkh small{font-weight:500;color:var(--dim)}
+.uplki{display:flex!important;align-items:center;gap:12px!important;padding:6px 12px 6px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:text}
+.uplki:focus-within{border-color:#ffffff55}
+.uplkt{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:8px;background:var(--b);color:#fff}
+.uplkt .lkg{width:18px;height:18px}
+.uplkb{display:grid;flex:1;min-width:0}
+.uplkb small{font-size:11px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.uplkb input{min-width:0;height:24px;padding:0;border:0;background:none;color:#fff;font:500 15px Barlow,sans-serif;outline:0}
+.upfoot{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:640px){
+ .uplk{grid-template-columns:1fr}
+ .upside{grid-column:1/-1;align-items:flex-start;margin:0}
+ .upedit{padding:18px}
+}
+@media(max-width:640px){.uphd h1{padding-right:0}}
