@@ -1121,3 +1121,15 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
 .upfoot .go,.upfoot .sm{min-height:40px;padding:0 20px}
 .uplink:hover,.uplink[style*="1b2838"]:hover{background:#ffffff18;border-color:#ffffff40}
 .upedit .uplki input{flex:1;min-width:0;width:auto;height:38px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;color:#fff;font:500 14px Barlow,sans-serif}
+/* right side of the profile card: Edit profile then the link buttons, on one line */
+.upside{flex-direction:row;align-items:center;gap:10px}
+.upeditb{height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#ffffff0a;color:var(--soft);font:600 14px Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+.upeditb:hover{background:#ffffff18;color:#fff}
+.upeditb+.uplinks{padding-left:10px;border-left:1px solid var(--line)}
+/* edit profile pop-up */
+#upd{width:min(460px,calc(100vw - 24px))}
+#upd .upedit{margin:0;grid-template-columns:1fr;background:none}
+#upd .uplk{grid-template-columns:1fr}
+#upd textarea#upbio{min-height:84px;height:84px}
+@media(max-width:640px){.upside{flex-wrap:wrap}}
+@media(max-width:640px){.upside{flex-wrap:nowrap;gap:8px}.upeditb+.uplinks{padding-left:0;border-left:0}.upside .uplinks{gap:6px}.upside .uplink{width:38px;height:38px}.upeditb{height:38px;padding:0 14px}}
