@@ -1057,3 +1057,8 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
 .uphd>.upbtn>:not(.upic){width:auto}
 @media(max-width:640px){.uphd>.upbtn{top:12px;right:12px}.uphd>.upbtn>*{flex:none;width:auto}.uphd .upnm{padding-right:0}.uphd h1{padding-right:96px}}
 .uphd>.upbtn>.upic{width:40px;height:40px;flex:none}
+/* medium screens: the menus stretch to fill the first row so there is no gap before Your builds */
+@media(min-width:961px) and (max-width:1260px){
+ #v-builds .tools select#cat,#v-builds .tools select#bsort{flex:1 1 0;min-width:0;max-width:none}
+ #v-builds .tools .ydd{margin-left:0}
+}
