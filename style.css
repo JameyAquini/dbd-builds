@@ -1101,3 +1101,10 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
  .upedit{padding:18px}
 }
 @media(max-width:640px){.uphd h1{padding-right:0}}
+/* edit profile: bio on the left, links listed down the right */
+@media(min-width:761px){
+ .upedit{grid-template-columns:1fr 1fr;column-gap:24px;align-items:start}
+ .upedit h3,.upedit .upfoot{grid-column:1/-1}
+ .upedit .uplk{grid-template-columns:1fr}
+ .upedit textarea#upbio{min-height:250px}
+}
