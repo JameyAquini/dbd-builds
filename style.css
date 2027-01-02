@@ -1009,3 +1009,15 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
  #v-builds .tools .ydd{order:11;margin-left:0}
  #v-builds .tools .mylink{order:12}
 }
+/* profile: the bio and favourites sit in the same card as the name, lined up under it */
+.uphd:has(+.upex:not(.empty)),.uphd:has(+.upedit){border-radius:14px 14px 0 0}
+.uphd+.upex:not(.empty),.uphd+.upedit{margin:0 0 30px;border-radius:0 0 14px 14px;border-top:1px solid var(--line);padding:18px 24px 22px 128px;gap:14px}
+.uphd+.upex .upbio{padding-right:70px;font-size:15px;color:var(--soft)}
+.uphd+.upex .upeb{top:16px;right:24px}
+.uphd+.upex .upf{background:var(--bg);border:1px solid var(--line);padding:6px 16px 6px 6px}
+.uphd+.upex .upf:hover{border-color:#ffffff30}
+.uphd+.upex .upfi{width:42px;height:42px}
+.uphd+.upex.empty{margin:12px 0 26px}
+.uph2{margin-top:0}
+@media(max-width:640px){.uphd+.upex:not(.empty),.uphd+.upedit{padding:16px 18px 18px}.uphd+.upex .upeb{top:12px;right:14px}}
+@media(max-width:640px){.uphd+.upex .upf{flex:1 1 100%}}
