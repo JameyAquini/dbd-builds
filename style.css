@@ -1009,15 +1009,27 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
  #v-builds .tools .ydd{order:11;margin-left:0}
  #v-builds .tools .mylink{order:12}
 }
-/* profile: the bio and favourites sit in the same card as the name, lined up under it */
-.uphd:has(+.upex:not(.empty)),.uphd:has(+.upedit){border-radius:14px 14px 0 0}
-.uphd+.upex:not(.empty),.uphd+.upedit{margin:0 0 30px;border-radius:0 0 14px 14px;border-top:1px solid var(--line);padding:18px 24px 22px 128px;gap:14px}
-.uphd+.upex .upbio{padding-right:70px;font-size:15px;color:var(--soft)}
-.uphd+.upex .upeb{top:16px;right:24px}
-.uphd+.upex .upf{background:var(--bg);border:1px solid var(--line);padding:6px 16px 6px 6px}
-.uphd+.upex .upf:hover{border-color:#ffffff30}
-.uphd+.upex .upfi{width:42px;height:42px}
-.uphd+.upex.empty{margin:12px 0 26px}
-.uph2{margin-top:0}
-@media(max-width:640px){.uphd+.upex:not(.empty),.uphd+.upedit{padding:16px 18px 18px}.uphd+.upex .upeb{top:12px;right:14px}}
-@media(max-width:640px){.uphd+.upex .upf{flex:1 1 100%}}
+/* profile: one card with name, stats, bio, buttons and favourite portraits */
+.uphd{align-items:flex-start;flex-wrap:wrap}
+.uphd .upnm{display:grid;gap:10px;align-self:center}.uphd .upst{margin:0}
+.uphd .upbio{margin:0;padding:0;font-size:15px;line-height:1.5;color:var(--soft);white-space:pre-line;max-width:60ch}
+.uphd .upbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.upfv{display:flex;gap:12px;flex:none;align-self:center}
+.upfc{display:grid;justify-items:center;gap:2px;width:112px;padding:10px 8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:inherit;text-decoration:none;text-align:center}
+.upfc:hover{border-color:#ffffff30}
+.upfc .upfi{width:72px;height:72px;margin-bottom:6px}
+.upfc .upfi .sp{width:78px!important}.upfc .upfi .sp.char{width:90px!important;margin-top:16px!important}
+.upfc small{font-size:11px;color:var(--dim)}.upfc b{font-size:14px;line-height:1.2}
+.upedit{margin:14px 0 26px}
+.ppick{display:grid;gap:8px;min-width:0;align-content:start}.pplab{font-size:14px;font-weight:700}
+.ppick .ppq{height:44px;box-sizing:border-box;width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:#fff;font:inherit;font-size:15px}
+.ppg{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;max-height:250px;overflow:auto;padding:2px;scrollbar-width:thin}
+.ppo{display:grid;justify-items:center;gap:6px;padding:8px 4px;border-radius:10px;border:1px solid transparent;background:#ffffff06;color:var(--soft);font:inherit;cursor:pointer}
+.ppo:hover{background:#ffffff10}.ppo.on{border-color:var(--acc);background:#ffffff10;color:#fff}
+.ppo[hidden]{display:none}
+.ppo b{font-size:12px;font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ppo.ppnone .upfi{font-size:18px;color:var(--dim);background:#ffffff08}
+@media(max-width:640px){.upfv{width:100%}.upfc{flex:1;width:auto}.uphd .upbtn>*{flex:1;justify-content:center}}
+.ppick .ppq:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.upfavs{align-items:start}
+.uphd .upbtn>*{white-space:nowrap}@media(max-width:640px){.uphd .upbtn>*{flex:1 1 auto}}
