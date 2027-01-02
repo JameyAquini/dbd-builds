@@ -993,3 +993,20 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
 #bsort,#bsort *{white-space:nowrap}#bsort{flex-shrink:0}#cat{min-width:0;flex:1 1 120px}
 #bsort{min-width:178px}
 .tools select#bsort{flex:0 0 auto;min-width:178px;max-width:none}@media(max-width:640px){.tools select#bsort{flex:1 1 100%}}
+#sreel .qhit{box-shadow:0 0 0 2px var(--acc);border-radius:var(--r)}
+/* medium screens: the search gets its own full-width row under the other controls */
+@media(min-width:641px) and (max-width:1260px){
+ #v-builds .tools{flex-wrap:wrap}
+ #v-builds .tools .find{order:10;flex:1 1 100%;max-width:none}
+ #v-builds .tools select#cat{flex:0 1 auto;min-width:190px;max-width:260px}
+ #v-builds .tools .ydd{margin-left:auto}
+ #v-builds .tools .mylink{flex:0 0 auto}
+}
+.tools #cat,.tools #cat *{white-space:nowrap}
+/* narrower still: side, builds and sort fill the first row; search, Your builds and Make a build share the second */
+@media(min-width:641px) and (max-width:960px){
+ #v-builds .tools select#cat,#v-builds .tools select#bsort{flex:1 1 30%;min-width:0;max-width:none}
+ #v-builds .tools .find{flex:1 1 0;min-width:180px}
+ #v-builds .tools .ydd{order:11;margin-left:0}
+ #v-builds .tools .mylink{order:12}
+}
