@@ -977,3 +977,19 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
 .upeb{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#ffffff0a;color:var(--soft);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
 .upeb:hover{background:#ffffff14;color:#fff}
 .rpopts .lnk{background:none!important;border:0;padding:0 6px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.rpopts .lnk:hover{color:#fff}
+/* sort sits in the toolbar, styled like the builds menu */
+#bsort{flex:0 0 auto;width:auto;max-width:none;padding:0 14px 0 40px;cursor:pointer;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4'/%3E%3C/svg%3E") no-repeat 14px center/18px}
+#bsort:hover{border-color:var(--up2)}
+#bsort,#bsort::picker(select){appearance:base-select}
+#bsort{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#bsort::picker(select){margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:0 18px 44px #000c}
+#bsort option{min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink)}
+#bsort option:hover,#bsort option:focus-visible{background:var(--up)}
+#bsort option:checked{background:var(--up);box-shadow:inset 0 0 0 2px var(--acc)}
+#bsort option::checkmark{display:none}
+#bsort::picker-icon{color:var(--dim);transition:rotate .2s}
+#bsort:open::picker-icon{rotate:180deg}
+@media(max-width:640px){#bsort{flex:1 1 45%}}
+#bsort,#bsort *{white-space:nowrap}#bsort{flex-shrink:0}#cat{min-width:0;flex:1 1 120px}
+#bsort{min-width:178px}
+.tools select#bsort{flex:0 0 auto;min-width:178px;max-width:none}@media(max-width:640px){.tools select#bsort{flex:1 1 100%}}
