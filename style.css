@@ -993,7 +993,6 @@ button.cstat.clike.on .ic{fill:currentColor;fill-opacity:.25}
 #bsort,#bsort *{white-space:nowrap}#bsort{flex-shrink:0}#cat{min-width:0;flex:1 1 120px}
 #bsort{min-width:178px}
 .tools select#bsort{flex:0 0 auto;min-width:178px;max-width:none}@media(max-width:640px){.tools select#bsort{flex:1 1 100%}}
-#sreel .qhit{box-shadow:0 0 0 2px var(--acc);border-radius:var(--r)}
 /* medium screens: the search gets its own full-width row under the other controls */
 @media(min-width:641px) and (max-width:1260px){
  #v-builds .tools{flex-wrap:wrap}
